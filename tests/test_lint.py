@@ -227,8 +227,15 @@ class ReviewFindings(unittest.TestCase):
     def test_strict_counts_the_site_limits_in_a_line(self):
         rc, _ = run("--strict", "line", "tu e ji. / tumi.")
         self.assertEqual(rc, 1)
-        rc, _ = run("--strict", "line", " ".join(["mi"] * 120))
+        rc, out = run("--strict", "line", " ".join(["mi"] * 500))
         self.assertEqual(rc, 1)
+        self.assertIn("the site takes 1200", out)
+
+    def test_a_line_longer_than_the_old_limit_is_fine(self):
+        # 359 characters: over the 280 the site took until 2026-12-12.
+        rc, out = run("--strict", "line", " ".join(["mi"] * 120))
+        self.assertEqual(rc, 0)
+        self.assertNotIn("the site takes", out)
 
     def test_strict_counts_a_tried_line_with_made_up_words(self):
         rc, _ = run("--strict", "coin", "zzolu", "a thing with no match",

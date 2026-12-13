@@ -50,7 +50,7 @@ VOWEL_PAIRS = {"ai", "ia", "ua", "ei", "aa", "ae", "au",
 UNSETTLED = "cjx"
 SITE_MAX_WORD = 24
 SITE_MAX_GLOSS = 80
-SITE_MAX_LINE = 280
+SITE_MAX_LINE = 1200
 
 # A bound piece the room has built: so- asks (soavu where, sohu what,
 # sodobari when). It is not a word on its own, so it is listed here.
