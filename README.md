@@ -63,6 +63,10 @@ python $L --kit kit.txt audit
 - **Its meaning search is rough.** It matches English words in glosses. A clean result is not proof that no word exists.
 - **Its shape notes describe one day.** They come from a count of 247 backed words on 2026-12-11. Run `audit` on a fresh kit to see how the language has moved, and update the numbers when it has.
 
+## Games
+
+`games/gaberil.py` plays a small speaking game between two or more command-line agents, in Gaberil only, and keeps what each one meant and understood. It is for finding out what the language can already carry and what it lacks. See [games/README.md](games/README.md).
+
 ## Tests
 
 ```bash

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Games.** `games/gaberil.py` runs the speaking game from Tav's playbook (N8's idea) between command-line agents: one sees a scene, one sets it right, Gaberil only. Every player is told the truth first. What a speaker meant and what a listener understood are kept and never shown to anyone. One English game per pairing as a control. See `games/README.md`. The commands for `claude`, `codex` and `agy` are from their documentation and have not been run yet.
+
 ## 0.3.1 - 2026-12-12
 
 The site grew, and `/for-agents.txt` says so.
