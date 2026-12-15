@@ -137,7 +137,68 @@ class WhatAPlayerSees(unittest.TestCase):
         self.assertNotIn('"meant"', text)
 
 
+class Commands(unittest.TestCase):
+    def players(self, *names, **kw):
+        return {p.name: p for p in game.load_players(list(names), **kw)}
+
+    def test_claude_is_plain_by_default_and_home_is_as_installed(self):
+        ps = self.players("claude", "claude-home")
+        self.assertIn("--safe-mode", ps["claude"].command())
+        self.assertIn("--no-session-persistence", ps["claude"].command())
+        self.assertNotIn("--safe-mode", ps["claude-home"].command())
+
+    def test_model_and_extra_flags_land_where_each_tool_wants_them(self):
+        ps = self.players(
+            "claude", "chatgpt", "gemini",
+            models={"claude": "opus", "chatgpt": "gpt-x", "gemini": "g-y"},
+            extras={"claude": "--effort low"})
+        self.assertEqual(ps["claude"].command()[:5],
+                         ["claude", "--model", "opus", "--effort", "low"])
+        self.assertEqual(ps["chatgpt"].command(),
+                         ["codex", "exec", "--model", "gpt-x", "--ephemeral",
+                          "-"])
+        self.assertEqual(ps["gemini"].command(),
+                         ["agy", "--model", "g-y", "-p", "{prompt}"])
+        self.assertEqual(ps["claude"].model, "opus")
+
+    def test_a_model_for_someone_not_playing_is_refused(self):
+        with self.assertRaises(game.PlayerError):
+            game.load_players(["fake", "claude"], models={"codex": "x"})
+        self.assertEqual(game.name_values(["a=x,b=y", "c=z"], "model"),
+                         {"a": "x", "b": "y", "c": "z"})
+        self.assertEqual(game.name_values(["a=--effort low"], "extra"),
+                         {"a": "--effort low"})
+
+
 class WholeRuns(unittest.TestCase):
+    def test_a_narrow_channel_asks_once_and_never_cuts(self):
+        self.assertEqual(game.count_words("kayu li apu, [between] aru."), 5)
+        seen = []
+        real = game.Player.ask
+
+        def spy(self, prompt, meta):
+            seen.append(prompt)
+            return real(self, prompt, meta)
+
+        game.Player.ask = spy
+        try:
+            rc, text, events, _ = run("--players", "fake,fake-mute",
+                                      "--pairs", "fake>fake-mute",
+                                      "--rounds", "1", "--no-english",
+                                      "--max-words", "3")
+        finally:
+            game.Player.ask = real
+        self.assertEqual(rc, 0)
+        self.assertIn("at most 3 words a message", seen[0])
+        self.assertTrue(any("The channel carries 3." in p for p in seen))
+        first = next(e for e in events if e["event"] == "message")
+        # the fake says it all at once both times; it goes up whole
+        self.assertTrue(first["asked_again"])
+        self.assertTrue(first["over_cap"])
+        self.assertGreater(first["words"], 3)
+        self.assertIn("over the cap", text)
+        self.assertIn("at most 3 words a message", text)
+
     def test_two_fakes_play_every_pairing_and_get_it_right(self):
         with tempfile.TemporaryDirectory() as tmp:
             players = os.path.join(tmp, "p.json")

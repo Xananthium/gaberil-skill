@@ -50,12 +50,15 @@ python games/gaberil.py --players fake,fake-stop --kit tests/fixtures/kit-2026-1
 
 | Flag | What it does |
 |---|---|
-| `--players a,b,c` | `claude`, `codex` (or `chatgpt`), `agy` (or `gemini`), `fake`, or your own from `--players-file` |
+| `--players a,b,c` | `claude`, `claude-home`, `codex` (or `chatgpt`), `agy` (or `gemini`), `fake`, or your own from `--players-file` |
 | `--rounds N` | Gaberil games per pairing (default 3) |
 | `--output FILE` | the report; `.jsonl` and `.kit.txt` land beside it |
 | `--kit FILE` | play with this kit; otherwise a fresh one is fetched |
 | `--things N` | things in a scene, 3 to 8 (default 5) |
 | `--max-turns N` | messages before the setter must answer (default 8) |
+| `--max-words N` | the channel carries at most N words a message, so a scene cannot be sent as one list. A longer message is asked for again once, then goes up as it is |
+| `--model name=MODEL` | the model a player runs, e.g. `--model claude=opus,chatgpt=...` |
+| `--extra name='FLAGS'` | more flags for one player's command, e.g. `--extra claude='--effort low'` |
 | `--pairs "a>b" ...` | only these pairings, seer first |
 | `--no-memory` | players are not shown their earlier games |
 | `--carry` | players are shown their earlier games with every partner, which lets a habit travel |
@@ -69,7 +72,13 @@ python games/gaberil.py --players fake,fake-stop --kit tests/fixtures/kit-2026-1
 
 ## Your own players
 
-The built-in commands are `claude -p --output-format text` and `codex exec --ephemeral -` with the prompt piped in, and `agy -p <prompt>` under a pseudo-terminal. They were taken from each tool's documentation on 2026-12-14 and **have not been run**: the script was written where none of the three is installed. If one is wrong for your version, or you want a model or a thinking level set, give your own:
+The built-in commands:
+
+- `claude`: `claude -p --output-format text --safe-mode --no-session-persistence`, prompt piped in. Safe mode turns off CLAUDE.md, skills, plugins, hooks and MCP servers, so the player is a plain Claude and not whoever lives on that machine. `claude-home` is the same command with the machine's own setup left on.
+- `codex` / `chatgpt`: `codex exec --ephemeral -`, prompt piped in.
+- `agy` / `gemini`: `agy -p <prompt>` under a pseudo-terminal.
+
+`--model` and `--extra` put flags right after the program's name (after `exec` for codex). The script was written where none of the three is installed. J ran `claude` and `agy` on 2026-12-14 and they played; the safe-mode, model and extra flags are from the documentation and have not been run. `--dry-run` prints the command as well as the prompt. If something is wrong for your version, give your own:
 
 ```json
 {

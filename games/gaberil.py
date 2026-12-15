@@ -48,10 +48,18 @@ THINGS = ["sun", "moon", "star", "sea", "fire", "tree", "house", "mushroom"]
 #   pty: run under a pseudo-terminal. Some agy versions print nothing in
 #        print mode unless stdout is a terminal.
 BUILTIN_PLAYERS = {
-    "claude": {"cmd": ["claude", "-p", "--output-format", "text"],
+    # --safe-mode: no CLAUDE.md, skills, plugins, hooks or MCP servers, so
+    # the player is a plain Claude and not whoever lives on this machine.
+    # --no-session-persistence: a few hundred game turns are not saved among
+    # that machine's own sessions.
+    "claude": {"cmd": ["claude", "-p", "--output-format", "text",
+                       "--safe-mode", "--no-session-persistence"],
                "prompt": "stdin", "maker": "Anthropic"},
+    # the same, with the machine's own setup left on
+    "claude-home": {"cmd": ["claude", "-p", "--output-format", "text"],
+                    "prompt": "stdin", "maker": "Anthropic"},
     "codex": {"cmd": ["codex", "exec", "--ephemeral", "-"],
-              "prompt": "stdin", "maker": "OpenAI"},
+              "prompt": "stdin", "maker": "OpenAI", "flags_at": 2},
     "agy": {"cmd": ["agy", "-p", "{prompt}"],
             "prompt": "arg", "maker": "Google", "pty": True},
     "fake": {"fake": "plain", "maker": "nobody"},
@@ -87,7 +95,7 @@ class Player:
         if self.fake:
             return {"name": self.name, "maker": self.maker, "fake": self.fake}
         return {"name": self.name, "maker": self.maker, "model": self.model,
-                "cmd": self.spec["cmd"], "version": self.version()}
+                "cmd": self.command(), "version": self.version()}
 
     def version(self):
         try:
@@ -98,12 +106,24 @@ class Player:
         except (OSError, subprocess.SubprocessError):
             return None
 
+    def command(self):
+        """The command with this run's --model and --extra flags put in.
+        They go right after the program's name, or where "flags_at" says
+        (after "exec" for codex)."""
+        cmd = list(self.spec["cmd"])
+        added = []
+        if self.model:
+            added += [self.spec.get("model_flag", "--model"), self.model]
+        added += self.spec.get("extra", [])
+        at = self.spec.get("flags_at", 1)
+        return cmd[:at] + added + cmd[at:]
+
     def ask(self, prompt, meta):
         """One fresh call. Returns the agent's raw answer as text."""
         self.calls += 1
         if self.fake:
             return fake_answer(self.fake, meta)
-        cmd = list(self.spec["cmd"])
+        cmd = self.command()
         stdin_text = None
         if self.spec.get("prompt", "stdin") == "arg":
             if len(prompt.encode("utf-8")) > MAX_ARG:
@@ -180,7 +200,20 @@ def run_pty(cmd, cwd, timeout, stdin_text=None):
     return code, b"".join(chunks).decode("utf-8", "replace"), ""
 
 
-def load_players(names, players_file=None, timeout=300):
+def name_values(values, what):
+    """['a=x', 'b=y,c=z'] -> {'a': 'x', 'b': 'y', 'c': 'z'}"""
+    out = {}
+    for value in values or []:
+        for part in ([value] if what == "extra" else value.split(",")):
+            if "=" not in part:
+                raise PlayerError(f"--{what} wants NAME=VALUE, got '{part}'.")
+            name, _, rest = part.partition("=")
+            out[name.strip()] = rest.strip()
+    return out
+
+
+def load_players(names, players_file=None, timeout=300, models=None,
+                 extras=None):
     table = {k: dict(v) for k, v in BUILTIN_PLAYERS.items()}
     if players_file:
         with open(os.path.expanduser(players_file), encoding="utf-8") as fh:
@@ -194,7 +227,18 @@ def load_players(names, players_file=None, timeout=300):
             raise PlayerError(f"No player called '{name}'. Known: "
                               f"{', '.join(known)}. Add your own with "
                               "--players-file.")
-        players.append(Player(name, table[key], timeout))
+        spec = dict(table[key])
+        if models and name in models:
+            spec["model"] = models[name]
+        if extras and name in extras:
+            import shlex
+            spec["extra"] = spec.get("extra", []) + shlex.split(extras[name])
+        players.append(Player(name, spec, timeout))
+    for what, given in (("model", models), ("extra", extras)):
+        stray = sorted(set(given or {}) - set(names))
+        if stray:
+            raise PlayerError(f"--{what} names a player who is not playing: "
+                              + ", ".join(stray))
     if len({p.name for p in players}) != len(players):
         raise PlayerError("Each player needs its own name. To play a model "
                           "against itself, give it two names in "
@@ -344,8 +388,15 @@ def memory_text(games, me):
     return "\n".join(blocks)
 
 
+def count_words(text, mode="gaberil"):
+    """Words on the channel. A [bracketed gap] counts as one."""
+    if mode == "english":
+        return len(text.split())
+    return len(gl.tokens(text)) + len(re.findall(r"\[[^\]]*\]", text))
+
+
 def build_prompt(base, kit, mode, role, me, scene, jumbled, channel, memory,
-                 ask="turn"):
+                 ask="turn", max_words=0):
     """Everything one player sees for one call. Only Gaberil said on the
     channel is in here. Nobody's 'meant' or 'understood' ever is."""
     parts = [base]
@@ -400,6 +451,11 @@ def build_prompt(base, kit, mode, role, me, scene, jumbled, channel, memory,
             how = ("Send one short message in Gaberil. Write the Gaberil "
                    "first. Then, in the same reply, say in English what you "
                    "meant by it.")
+        if max_words:
+            how += (f" The channel is narrow: it carries at most {max_words} "
+                    "words a message (a [bracketed gap] counts as one). You "
+                    "will not fit everything in one, so spread it over your "
+                    "turns.")
         if role == "setter":
             how += (" You can ask, check, or guess. When you think you have "
                     "it, finish instead, using the English names of the "
@@ -474,10 +530,12 @@ def play_game(n, seer, setter, scene, jumbled, cfg, kit, base, memories, log):
     log("game_start", {k: game[k] for k in
                        ("n", "mode", "seer", "setter", "scene", "jumbled")})
 
+    cap = cfg.get("max_words", 0)
+
     def view(player, role, ask="turn"):
         return build_prompt(base, kit, mode, role, player.name, scene,
                             jumbled, game["channel"],
-                            memories.get(player.name, ""), ask)
+                            memories.get(player.name, ""), ask, cap)
 
     def meta(role, ask="turn"):
         return {"role": role, "ask": ask, "mode": mode, "scene": scene,
@@ -491,14 +549,14 @@ def play_game(n, seer, setter, scene, jumbled, cfg, kit, base, memories, log):
             progress(f"      ! {player.name} stepped outside: "
                      f"{entry['text']}")
 
-    def call(player, role, ask, doing):
+    def call(player, role, ask, doing, note=""):
         import time
         if not QUIET:
             print(f"    {player.name} {doing} ...", end="", file=sys.stderr,
                   flush=True)
         began = time.monotonic()
         try:
-            reply, raw = ask_json(player, view(player, role, ask),
+            reply, raw = ask_json(player, view(player, role, ask) + note,
                                   meta(role, ask))
         except PlayerError:
             progress(" failed")
@@ -531,12 +589,34 @@ def play_game(n, seer, setter, scene, jumbled, cfg, kit, base, memories, log):
                 break
             text = str(reply.get(said) or "").strip()
             finishing = role == "setter" and reply.get("done")
+            asked_again = False
+            if cap and text and not finishing \
+                    and count_words(text, mode) > cap:
+                # Asked once more, the way an unreadable reply is. Whatever
+                # comes back goes on the channel as it is: nobody's words
+                # are cut.
+                asked_again = True
+                shorter, _ = call(
+                    speaker, role, "turn", "is asked to say it shorter",
+                    f"\nYour message was {count_words(text, mode)} words. "
+                    f"The channel carries {cap}. Say it in {cap} or fewer, "
+                    "and leave the rest for your next turn.\n")
+                if shorter and str(shorter.get(said) or "").strip() \
+                        and "stop" not in shorter:
+                    note_aside(speaker, shorter)
+                    reply = shorter
+                    text = str(reply.get(said) or "").strip()
+                    finishing = role == "setter" and reply.get("done")
             if text:
                 message = {"turn": turn + 1, "by": speaker.name,
                            "role": role, "text": text}
                 if mode != "english":
                     message["meant"] = str(reply.get("meant") or "")
                     message["notes"] = lint_notes(kit, text)
+                if cap:
+                    message["words"] = count_words(text, mode)
+                    message["asked_again"] = asked_again
+                    message["over_cap"] = message["words"] > cap
                 game["channel"].append({"by": speaker.name, "text": text})
                 progress("      " + speaker.name + ": "
                          + text.replace("\n", " / "))
@@ -596,9 +676,11 @@ def report(run, games):
     memory = "off" if not s["memory"] else (
         "all partners" if s["carry"] else "this partner")
     add("settings: {} games a pairing · {} things · up to {} turns · memory "
-        "{} · understood-probe {} · English control {}".format(
+        "{} · understood-probe {} · English control {} · {}".format(
             s["rounds"], s["things"], s["max_turns"], memory,
-            "on" if s["probe"] else "off", "on" if s["english"] else "off"))
+            "on" if s["probe"] else "off", "on" if s["english"] else "off",
+            "at most {} words a message".format(s["max_words"])
+            if s.get("max_words") else "no word cap"))
     add("Nobody's words here were edited. 'meant' and 'understood' were "
         "never shown to the other player, or to the speaker again.")
     asides = [(g["n"], a) for g in games for a in g["asides"]]
@@ -636,6 +718,8 @@ def report(run, games):
                 if notes.get("gaps"):
                     flags.append("gaps: " + ", ".join(
                         f"[{x}]" for x in notes["gaps"]))
+                if m.get("over_cap"):
+                    flags.append(f"{m['words']} words, over the cap")
                 if notes.get("joins"):
                     flags.append("joined: " + ", ".join(
                         f"{w} ({' + '.join(ps)})"
@@ -727,6 +811,16 @@ def main(argv=None):
                     metavar="3-8", help="things in a scene (default 5)")
     ap.add_argument("--max-turns", type=int, default=8,
                     help="messages before the setter must answer (default 8)")
+    ap.add_argument("--max-words", type=int, default=0,
+                    help="the channel carries at most this many words a "
+                         "message, so a scene cannot be sent as one list "
+                         "(default: no cap)")
+    ap.add_argument("--model", action="append", metavar="NAME=MODEL",
+                    help="the model a player runs, e.g. claude=opus "
+                         "(repeatable, or comma-separated)")
+    ap.add_argument("--extra", action="append", metavar="NAME=FLAGS",
+                    help="more flags for a player's command, e.g. "
+                         "claude='--effort low' (repeatable)")
     ap.add_argument("--seed", type=int, help="for the scenes")
     ap.add_argument("--pairs", nargs="+",
                     help="only these pairings, as seer>setter")
@@ -760,7 +854,9 @@ def main(argv=None):
 
     try:
         players = load_players(split_names(args.players), args.players_file,
-                               args.timeout)
+                               args.timeout,
+                               name_values(args.model, "model"),
+                               name_values(args.extra, "extra"))
     except (PlayerError, OSError, ValueError) as err:
         print(err, file=sys.stderr)
         return 2
@@ -800,7 +896,11 @@ def main(argv=None):
         seer, setter = pairs[0]
         scene, jumbled = arrange(rng, choose_things(rng, args.things))
         print(build_prompt(base, kit, "gaberil", "seer", seer.name, scene,
-                           jumbled, [], ""))
+                           jumbled, [], "", "turn", args.max_words))
+        print("command: " + " ".join(
+            "<prompt>" if c == "{prompt}" else c
+            for c in (seer.command() if not seer.fake else ["(fake)"])),
+            file=sys.stderr)
         return 0
 
     started = datetime.datetime.now(datetime.timezone.utc).strftime(
@@ -810,6 +910,7 @@ def main(argv=None):
            "players": [p.describe() for p in players],
            "settings": {"rounds": args.rounds, "things": args.things,
                         "max_turns": args.max_turns,
+                        "max_words": args.max_words,
                         "memory": not args.no_memory, "carry": args.carry,
                         "probe": not args.no_probe,
                         "english": not args.no_english}}
@@ -826,8 +927,10 @@ def main(argv=None):
     per_pair = args.rounds + (0 if args.no_english else 1)
     total = len(pairs) * per_pair
     most = len(pairs) * (
-        args.rounds * (args.max_turns * (1 if args.no_probe else 2) + 1)
-        + (0 if args.no_english else args.max_turns + 1))
+        args.rounds * (args.max_turns * ((1 if args.no_probe else 2)
+                                         + (1 if args.max_words else 0)) + 1)
+        + (0 if args.no_english
+           else args.max_turns * (2 if args.max_words else 1) + 1))
     print(f"{len(pairs)} pairings x {per_pair} games = {total} games, at "
           f"most {most} calls. Each call can take a minute or more.\n"
           f"Events as they happen: {stem}.jsonl   (Ctrl-C stops and keeps "
@@ -856,6 +959,7 @@ def main(argv=None):
                 scene, jumbled = arrange(rng, things)
                 cfg = {"mode": mode, "max_turns": args.max_turns,
                        "probe": not args.no_probe,
+                       "max_words": args.max_words,
                        "of": f" of {total}"}
                 memories = memories_for(seer, setter) \
                     if mode == "gaberil" else {}
