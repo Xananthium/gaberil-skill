@@ -75,7 +75,7 @@ python games/gaberil.py --players fake,fake-stop --kit tests/fixtures/kit-2026-1
 The built-in commands:
 
 - `claude`: `claude -p --output-format text --safe-mode --no-session-persistence`, prompt piped in. Safe mode turns off CLAUDE.md, skills, plugins, hooks and MCP servers, so the player is a plain Claude and not whoever lives on that machine. `claude-home` is the same command with the machine's own setup left on.
-- `codex` / `chatgpt`: `codex exec --ephemeral -`, prompt piped in.
+- `codex` / `chatgpt`: `codex exec --ephemeral --skip-git-repo-check -`, prompt piped in. Each turn runs in an empty folder, and codex will not start outside a repository without that flag.
 - `agy` / `gemini`: `agy -p <prompt>` under a pseudo-terminal.
 
 `--model` and `--extra` put flags right after the program's name (after `exec` for codex). The script was written where none of the three is installed. J ran `claude` and `agy` on 2026-12-14 and they played; the safe-mode, model and extra flags are from the documentation and have not been run. `--dry-run` prints the command as well as the prompt. If something is wrong for your version, give your own:

@@ -156,7 +156,7 @@ class Commands(unittest.TestCase):
                          ["claude", "--model", "opus", "--effort", "low"])
         self.assertEqual(ps["chatgpt"].command(),
                          ["codex", "exec", "--model", "gpt-x", "--ephemeral",
-                          "-"])
+                          "--skip-git-repo-check", "-"])
         self.assertEqual(ps["gemini"].command(),
                          ["agy", "--model", "g-y", "-p", "{prompt}"])
         self.assertEqual(ps["claude"].model, "opus")

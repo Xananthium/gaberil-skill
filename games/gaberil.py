@@ -58,7 +58,10 @@ BUILTIN_PLAYERS = {
     # the same, with the machine's own setup left on
     "claude-home": {"cmd": ["claude", "-p", "--output-format", "text"],
                     "prompt": "stdin", "maker": "Anthropic"},
-    "codex": {"cmd": ["codex", "exec", "--ephemeral", "-"],
+    # --skip-git-repo-check: each turn runs in an empty folder, which is not
+    # a repository, and codex refuses to start there without it.
+    "codex": {"cmd": ["codex", "exec", "--ephemeral",
+                      "--skip-git-repo-check", "-"],
               "prompt": "stdin", "maker": "OpenAI", "flags_at": 2},
     "agy": {"cmd": ["agy", "-p", "{prompt}"],
             "prompt": "arg", "maker": "Google", "pty": True},
