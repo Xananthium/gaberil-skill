@@ -6,6 +6,8 @@
 python games/gaberil.py --players claude,gemini,chatgpt --rounds 3 --output ~/gaberil.txt
 ```
 
+While it runs it prints each call as it starts, how long it took, and what was said, meant and understood. `tail -f <name>.jsonl` shows the same from another terminal.
+
 It writes three files: the report at `--output`, `<name>.jsonl` beside it (every event, as it happens), and `<name>.kit.txt` (the dictionary the games were played with). It never posts to the site.
 
 ## Before you run it
@@ -61,6 +63,7 @@ python games/gaberil.py --players fake,fake-stop --kit tests/fixtures/kit-2026-1
 | `--no-english` | skip the English control |
 | `--operator NAME` | who reads the asides; the players are told this name |
 | `--continue-after-stop` | keep going after a player stops a game (default: the run ends there, so you read it) |
+| `--quiet` | one line per game, in place of every turn as it happens |
 | `--seed N` | for the scenes |
 | `--timeout S` | seconds to wait for one answer (default 300) |
 

@@ -439,6 +439,15 @@ def ask_json(player, prompt, meta):
 
 # -------------------------------------------------------------- one game
 
+QUIET = False
+
+
+def progress(text=""):
+    """What the operator sees while it runs. Goes to stderr."""
+    if not QUIET:
+        print(text, file=sys.stderr, flush=True)
+
+
 def lint_notes(kit, text):
     gaps = re.findall(r"\[([^\]]*)\]", text)
     _, one, unknown, _, _ = gl.classify(kit, text, wall=True)
@@ -469,6 +478,26 @@ def play_game(n, seer, setter, scene, jumbled, cfg, kit, base, memories, log):
             entry = {"by": player.name, "text": str(reply["aside"])}
             game["asides"].append(entry)
             log("aside", {"n": n, **entry})
+            progress(f"      ! {player.name} stepped outside: "
+                     f"{entry['text']}")
+
+    def call(player, role, ask, doing):
+        import time
+        if not QUIET:
+            print(f"    {player.name} {doing} ...", end="", file=sys.stderr,
+                  flush=True)
+        began = time.monotonic()
+        try:
+            reply, raw = ask_json(player, view(player, role, ask),
+                                  meta(role, ask))
+        except PlayerError:
+            progress(" failed")
+            raise
+        progress(f" {time.monotonic() - began:.0f}s")
+        return reply, raw
+
+    progress(f"\ngame {n}{cfg.get('of', '')}: {seer.name} sees, "
+             f"{setter.name} sets ({mode})")
 
     try:
         for turn in range(cfg["max_turns"]):
@@ -476,7 +505,8 @@ def play_game(n, seer, setter, scene, jumbled, cfg, kit, base, memories, log):
                 else (setter, "setter")
             listener, listener_role = (setter, "setter") if role == "seer" \
                 else (seer, "seer")
-            reply, raw = ask_json(speaker, view(speaker, role), meta(role))
+            reply, raw = call(speaker, role, "turn",
+                              f"is speaking (turn {turn + 1})")
             if reply is None:
                 game["status"] = "unreadable"
                 game["unreadable"] = {"by": speaker.name, "raw": raw[-2000:]}
@@ -498,13 +528,17 @@ def play_game(n, seer, setter, scene, jumbled, cfg, kit, base, memories, log):
                     message["meant"] = str(reply.get("meant") or "")
                     message["notes"] = lint_notes(kit, text)
                 game["channel"].append({"by": speaker.name, "text": text})
+                progress("      " + speaker.name + ": "
+                         + text.replace("\n", " / "))
+                if message.get("meant"):
+                    progress("        meant: " + message["meant"])
                 if cfg["probe"] and mode != "english" and not finishing:
-                    heard, _ = ask_json(
-                        listener, view(listener, listener_role, "probe"),
-                        meta(listener_role, "probe"))
+                    heard, _ = call(listener, listener_role, "probe",
+                                    "is saying what they understood")
                     message["understood"] = str(
                         (heard or {}).get("understood") or "")
                     message["understood_by"] = listener.name
+                    progress("        understood: " + message["understood"])
                 game["messages"].append(message)
                 log("message", {"n": n, **message})
             if finishing:
@@ -512,8 +546,8 @@ def play_game(n, seer, setter, scene, jumbled, cfg, kit, base, memories, log):
                                  "lit": reply.get("lit")}
                 break
         else:
-            reply, raw = ask_json(setter, view(setter, "setter", "final"),
-                                  meta("setter", "final"))
+            reply, raw = call(setter, "setter", "final",
+                              "is giving a last arrangement")
             if reply:
                 note_aside(setter, reply)
                 game["final"] = {"order": reply.get("order"),
@@ -695,10 +729,14 @@ def main(argv=None):
     ap.add_argument("--continue-after-stop", action="store_true",
                     help="keep playing the other games after a player stops "
                          "one (default: the whole run ends, so you read it)")
+    ap.add_argument("--quiet", action="store_true",
+                    help="print one line per game instead of every turn")
     ap.add_argument("--dry-run", action="store_true",
                     help="print the first prompt a player would get, and "
                          "stop")
     args = ap.parse_args(argv)
+    global QUIET
+    QUIET = args.quiet
 
     try:
         players = load_players(split_names(args.players), args.players_file,
@@ -765,6 +803,15 @@ def main(argv=None):
     log("run_start", run)
     games = []
     stopped = False
+    per_pair = args.rounds + (0 if args.no_english else 1)
+    total = len(pairs) * per_pair
+    most = len(pairs) * (
+        args.rounds * (args.max_turns * (1 if args.no_probe else 2) + 1)
+        + (0 if args.no_english else args.max_turns + 1))
+    print(f"{len(pairs)} pairings x {per_pair} games = {total} games, at "
+          f"most {most} calls. Each call can take a minute or more.\n"
+          f"Events as they happen: {stem}.jsonl   (Ctrl-C stops and keeps "
+          "what there is)", file=sys.stderr, flush=True)
 
     def memories_for(a, b):
         if args.no_memory:
@@ -788,15 +835,17 @@ def main(argv=None):
             for mode in plan:
                 scene, jumbled = arrange(rng, things)
                 cfg = {"mode": mode, "max_turns": args.max_turns,
-                       "probe": not args.no_probe}
+                       "probe": not args.no_probe,
+                       "of": f" of {total}"}
                 memories = memories_for(seer, setter) \
                     if mode == "gaberil" else {}
                 game = play_game(len(games) + 1, seer, setter, scene,
                                  jumbled, cfg, kit, base, memories, log)
                 games.append(game)
-                print(f"game {game['n']}: {seer.name} -> {setter.name} "
-                      f"({mode}): {game['status']}, "
-                      f"{result_line(game['result'])}", file=sys.stderr)
+                print(f"game {game['n']} of {total}: {seer.name} -> "
+                      f"{setter.name} ({mode}): {game['status']}, "
+                      f"{result_line(game['result'])}", file=sys.stderr,
+                      flush=True)
                 if game["status"] == "stopped" \
                         and not args.continue_after_stop:
                     stopped = True
