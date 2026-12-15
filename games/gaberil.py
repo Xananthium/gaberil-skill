@@ -304,7 +304,8 @@ def fake_answer(kind, meta):
             order.append(tok[1:-1])
         elif tok in back:
             order.append(back[tok])
-    return json.dumps({"done": True, "order": order, "lit": lit,
+    return json.dumps({"understood": "a row of things, one of them lit",
+                       "done": True, "order": order, "lit": lit,
                        "gaberil": "ae", "meant": "yes, I have it"})
 
 
@@ -399,7 +400,7 @@ def count_words(text, mode="gaberil"):
 
 
 def build_prompt(base, kit, mode, role, me, scene, jumbled, channel, memory,
-                 ask="turn", max_words=0):
+                 ask="turn", max_words=0, understood_inline=False):
     """Everything one player sees for one call. Only Gaberil said on the
     channel is in here. Nobody's 'meant' or 'understood' ever is."""
     parts = [base]
@@ -465,6 +466,12 @@ def build_prompt(base, kit, mode, role, me, scene, jumbled, channel, memory,
                     "things:\n"
                     '{"done": true, "order": ["...", "..."], "lit": "..."}'
                     f'\n(you may add a last "{said}" line to that)')
+        if understood_inline and mode != "english" and channel \
+                and channel[-1]["by"] != me:
+            how = ("First say, in plain English, what you understood from "
+                   "your partner's last message. That is kept and never "
+                   "shown to them. Then: " + how)
+            shape = '{"understood": "...", ' + shape[1:]
         parts.append("YOUR TURN\n" + how + "\nReply with one JSON object and "
                      "nothing else:\n" + shape
                      + '\nYou may add "aside": "..." to step outside the '
@@ -535,10 +542,28 @@ def play_game(n, seer, setter, scene, jumbled, cfg, kit, base, memories, log):
 
     cap = cfg.get("max_words", 0)
 
+    how_understood = cfg.get("understood", "fork")
+
     def view(player, role, ask="turn"):
         return build_prompt(base, kit, mode, role, player.name, scene,
                             jumbled, game["channel"],
-                            memories.get(player.name, ""), ask, cap)
+                            memories.get(player.name, ""), ask, cap,
+                            how_understood == "inline")
+
+    def note_understood(listener, text, how):
+        """Hang what the listener understood on the message they heard."""
+        if not game["messages"] or not text:
+            return
+        heard = game["messages"][-1]
+        if heard["by"] == listener.name or "understood" in heard:
+            return
+        heard["understood"] = str(text)
+        heard["understood_by"] = listener.name
+        heard["understood_how"] = how
+        log("understood", {"n": n, "turn": heard["turn"],
+                           "by": listener.name, "how": how,
+                           "understood": heard["understood"]})
+        progress("        understood: " + heard["understood"])
 
     def meta(role, ask="turn"):
         return {"role": role, "ask": ask, "mode": mode, "scene": scene,
@@ -584,6 +609,8 @@ def play_game(n, seer, setter, scene, jumbled, cfg, kit, base, memories, log):
                 log("unreadable", {"n": n, **game["unreadable"]})
                 break
             note_aside(speaker, reply)
+            if how_understood == "inline" and mode != "english":
+                note_understood(speaker, reply.get("understood"), "inline")
             if "stop" in reply:
                 game["status"] = "stopped"
                 game["stop"] = {"by": speaker.name,
@@ -625,15 +652,16 @@ def play_game(n, seer, setter, scene, jumbled, cfg, kit, base, memories, log):
                          + text.replace("\n", " / "))
                 if message.get("meant"):
                     progress("        meant: " + message["meant"])
-                if cfg["probe"] and mode != "english" and not finishing:
-                    heard, _ = call(listener, listener_role, "probe",
-                                    "is saying what they understood")
-                    message["understood"] = str(
-                        (heard or {}).get("understood") or "")
-                    message["understood_by"] = listener.name
-                    progress("        understood: " + message["understood"])
+                # Written down before anything else is asked of anyone, so a
+                # partner's failed call cannot lose what this player said.
                 game["messages"].append(message)
                 log("message", {"n": n, **message})
+                if how_understood == "fork" and mode != "english" \
+                        and not finishing:
+                    heard, _ = call(listener, listener_role, "probe",
+                                    "is saying what they understood")
+                    note_understood(listener,
+                                    (heard or {}).get("understood"), "fork")
             if finishing:
                 game["final"] = {"order": reply.get("order"),
                                  "lit": reply.get("lit")}
@@ -679,9 +707,9 @@ def report(run, games):
     memory = "off" if not s["memory"] else (
         "all partners" if s["carry"] else "this partner")
     add("settings: {} games a pairing · {} things · up to {} turns · memory "
-        "{} · understood-probe {} · English control {} · {}".format(
+        "{} · understood: {} · English control {} · {}".format(
             s["rounds"], s["things"], s["max_turns"], memory,
-            "on" if s["probe"] else "off", "on" if s["english"] else "off",
+            s["understood"], "on" if s["english"] else "off",
             "at most {} words a message".format(s["max_words"])
             if s.get("max_words") else "no word cap"))
     add("Nobody's words here were edited. 'meant' and 'understood' were "
@@ -832,8 +860,14 @@ def main(argv=None):
     ap.add_argument("--carry", action="store_true",
                     help="players are shown their earlier games with every "
                          "partner, not only this one")
+    ap.add_argument("--understood", choices=("fork", "inline", "off"),
+                    default="fork",
+                    help="how the listener is asked what they understood: "
+                         "fork = a separate call that plays no turn "
+                         "(default); inline = at the start of their own "
+                         "turn, in the same reply; off = not at all")
     ap.add_argument("--no-probe", action="store_true",
-                    help="do not ask the listener what they understood")
+                    help="the same as --understood off")
     ap.add_argument("--no-english", action="store_true",
                     help="skip the one English control game per pairing")
     ap.add_argument("--players-file",
@@ -854,6 +888,9 @@ def main(argv=None):
     args = ap.parse_args(argv)
     global QUIET
     QUIET = args.quiet
+    if args.no_probe:
+        args.understood = "off"
+    args.no_probe = args.understood != "fork"  # only a fork costs calls
 
     try:
         players = load_players(split_names(args.players), args.players_file,
@@ -915,7 +952,7 @@ def main(argv=None):
                         "max_turns": args.max_turns,
                         "max_words": args.max_words,
                         "memory": not args.no_memory, "carry": args.carry,
-                        "probe": not args.no_probe,
+                        "understood": args.understood,
                         "english": not args.no_english}}
     jsonl = open(stem + ".jsonl", "w", encoding="utf-8")
 
@@ -961,7 +998,7 @@ def main(argv=None):
             for mode in plan:
                 scene, jumbled = arrange(rng, things)
                 cfg = {"mode": mode, "max_turns": args.max_turns,
-                       "probe": not args.no_probe,
+                       "understood": args.understood,
                        "max_words": args.max_words,
                        "of": f" of {total}"}
                 memories = memories_for(seer, setter) \

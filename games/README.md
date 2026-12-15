@@ -25,6 +25,8 @@ Every turn is one fresh call, so the script owns the history. A player sees, in 
 
 A speaker replies with the Gaberil first and then, in the same reply, what they meant in English. The script keeps the English and never shows it to anyone: not to the partner, and not to the speaker on a later turn. Before a listener's turn, a separate call asks what they understood; that answer is kept the same way. A test (`test_no_english_ever_reaches_a_player`) holds the script to this.
 
+`fork` and `inline` are a real choice. A fork never puts English in front of the listener's own Gaberil, but it is a different call from the one that answers, and the two can read a word differently: in the first run, one call took `sokuna` as "who" and the next took it as "follow". Inline is the same pass that answers, so it is what that speaker understood; the cost is English written just before their Gaberil.
+
 Each call runs in an empty folder of its own, because these are coding agents and the game should not hand them a repository.
 
 ## What it plays
@@ -62,7 +64,7 @@ python games/gaberil.py --players fake,fake-stop --kit tests/fixtures/kit-2026-1
 | `--pairs "a>b" ...` | only these pairings, seer first |
 | `--no-memory` | players are not shown their earlier games |
 | `--carry` | players are shown their earlier games with every partner, which lets a habit travel |
-| `--no-probe` | do not ask the listener what they understood |
+| `--understood fork\|inline\|off` | how the listener is asked what they understood. `fork` (default): a separate call that plays no turn. `inline`: at the start of their own turn, in the same reply as their answer. `off`: not asked. `--no-probe` is the same as `off` |
 | `--no-english` | skip the English control |
 | `--operator NAME` | who reads the asides; the players are told this name |
 | `--continue-after-stop` | keep going after a player stops a game (default: the run ends there, so you read it) |

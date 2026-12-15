@@ -255,6 +255,75 @@ class WholeRuns(unittest.TestCase):
         self.assertTrue(any("EARLIER GAMES" in p and "sadixi" in p
                             for p in seen))
 
+    def test_what_a_player_said_survives_their_partner_failing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            players = os.path.join(tmp, "p.json")
+            with open(players, "w") as fh:
+                json.dump({"broken": {
+                    "cmd": [sys.executable, "-c",
+                            "import sys; sys.stderr.write('no'); "
+                            "sys.exit(1)"],
+                    "prompt": "stdin"}}, fh)
+            rc, text, events, _ = run("--players", "fake,broken", "--pairs",
+                                      "fake>broken", "--rounds", "1",
+                                      "--no-english", "--players-file",
+                                      players, out_dir=tmp)
+        self.assertEqual(rc, 0)
+        kinds = [e["event"] for e in events]
+        self.assertIn("error", kinds)
+        self.assertLess(kinds.index("message"), kinds.index("error"))
+        self.assertIn("  1 fake: ", text)
+        self.assertIn("meant: " + MEANT, text)
+
+    def test_understood_can_be_asked_in_the_listeners_own_turn(self):
+        seen = []
+        real = game.Player.ask
+
+        def spy(self, prompt, meta):
+            seen.append((meta["ask"], prompt))
+            return real(self, prompt, meta)
+
+        game.Player.ask = spy
+        try:
+            rc, text, events, _ = run("--players", "fake,fake-mute",
+                                      "--pairs", "fake>fake-mute",
+                                      "--rounds", "1", "--no-english",
+                                      "--understood", "inline")
+            rc2, text2, events2, _ = run("--players", "fake,fake-stop",
+                                         "--pairs", "fake-stop>fake",
+                                         "--rounds", "1", "--no-english",
+                                         "--understood", "inline",
+                                         "--continue-after-stop")
+        finally:
+            game.Player.ask = real
+        self.assertEqual((rc, rc2), (0, 0))
+        self.assertFalse(any(ask == "probe" for ask, _ in seen))
+        setter_prompts = [p for _, p in seen if "partner: " in p]
+        self.assertTrue(setter_prompts)
+        self.assertTrue(all('{"understood": "...", "gaberil"' in p
+                            for p in setter_prompts))
+        # the opening speaker has heard nothing yet, and is not asked
+        self.assertNotIn('"understood"', seen[0][1])
+        for _, prompt in seen:
+            self.assertNotIn(UNDERSTOOD, prompt)
+
+    def test_inline_understood_lands_on_the_message_that_was_heard(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            players = os.path.join(tmp, "p.json")
+            with open(players, "w") as fh:
+                json.dump({"one": {"fake": "plain"},
+                           "two": {"fake": "plain"}}, fh)
+            rc, text, events, _ = run("--players", "one,two", "--pairs",
+                                      "one>two", "--rounds", "1",
+                                      "--no-english", "--understood",
+                                      "inline", "--players-file", players,
+                                      out_dir=tmp)
+        heard = [e for e in events if e["event"] == "understood"]
+        self.assertEqual(len(heard), 1)
+        self.assertEqual((heard[0]["by"], heard[0]["how"], heard[0]["turn"]),
+                         ("two", "inline", 1))
+        self.assertIn("understood (two): " + UNDERSTOOD, text)
+
     def test_a_stop_ends_the_game_and_the_run(self):
         rc, text, events, err = run("--players", "fake-stop,fake",
                                     "--rounds", "2")
