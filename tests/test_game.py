@@ -77,6 +77,14 @@ class Pieces(unittest.TestCase):
         words = game.thing_words(game.gl.Kit(KIT))
         self.assertEqual(sorted(words), sorted(game.THINGS))
 
+    def test_a_join_of_known_words_is_not_called_unknown(self):
+        kit = game.gl.Kit(KIT)
+        notes = game.lint_notes(
+            kit, "mi ha metu sab lo gabidalu, zorbu [between] aru")
+        self.assertEqual(notes["joins"], {"gabidalu": ["gabi", "dalu"]})
+        self.assertEqual(notes["not_in_kit"], ["zorbu"])
+        self.assertEqual(notes["gaps"], ["between"])
+
     def test_pty_runner_returns_what_was_printed(self):
         code, out, _ = game.run_pty(["sh", "-c", "printf hello"],
                                     tempfile.gettempdir(), 10)

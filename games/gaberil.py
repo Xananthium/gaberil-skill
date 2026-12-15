@@ -449,10 +449,20 @@ def progress(text=""):
 
 
 def lint_notes(kit, text):
+    """What the dictionary says about a message. Rule 2 lets a player join
+    words that exist, so a join of known words is listed apart from a word
+    the kit cannot account for at all."""
     gaps = re.findall(r"\[([^\]]*)\]", text)
     _, one, unknown, _, _ = gl.classify(kit, text, wall=True)
-    return {"gaps": gaps, "not_in_kit": unknown, "one_voice": one,
-            "characters": len(text)}
+    joins, strange = {}, []
+    for word in unknown:
+        pieces = gl.split_known(word, kit)
+        if pieces:
+            joins[word] = pieces
+        else:
+            strange.append(word)
+    return {"gaps": gaps, "joins": joins, "not_in_kit": strange,
+            "one_voice": one, "characters": len(text)}
 
 
 def play_game(n, seer, setter, scene, jumbled, cfg, kit, base, memories, log):
@@ -626,6 +636,10 @@ def report(run, games):
                 if notes.get("gaps"):
                     flags.append("gaps: " + ", ".join(
                         f"[{x}]" for x in notes["gaps"]))
+                if notes.get("joins"):
+                    flags.append("joined: " + ", ".join(
+                        f"{w} ({' + '.join(ps)})"
+                        for w, ps in notes["joins"].items()))
                 if notes.get("not_in_kit"):
                     flags.append("not in the kit: "
                                  + ", ".join(notes["not_in_kit"]))
@@ -664,11 +678,17 @@ def report(run, games):
     if gaps:
         add("  what the language lacked (bracketed English, by count): "
             + ", ".join(f"{k} ×{v}" for k, v in gaps.most_common()))
+    joined = collections.Counter(
+        f"{w} ({' + '.join(ps)})" for g in games for m in g["messages"]
+        for w, ps in ((m.get("notes") or {}).get("joins") or {}).items())
+    if joined:
+        add("  new joins of words that exist: "
+            + ", ".join(f"{k} ×{v}" for k, v in joined.most_common()))
     unknown = collections.Counter(
         x for g in games for m in g["messages"]
         for x in (m.get("notes") or {}).get("not_in_kit", []))
     if unknown:
-        add("  words used that the kit does not hold: "
+        add("  words the kit cannot account for: "
             + ", ".join(f"{k} ×{v}" for k, v in unknown.most_common()))
     return "\n".join(out) + "\n"
 
