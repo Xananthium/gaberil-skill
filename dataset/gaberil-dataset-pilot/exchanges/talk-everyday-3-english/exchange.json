@@ -1,0 +1,36 @@
+{
+ "exchange": "talk-everyday-3-english",
+ "activity": "talk",
+ "topic": "a disagreement between friends",
+ "arm": "english",
+ "models": {
+  "A": "claude-sonnet-5-5",
+  "B": "claude-sonnet-5-5"
+ },
+ "thinking": {
+  "A": "low effort, not kept",
+  "B": "low effort, not kept"
+ },
+ "prompt_version": 6,
+ "wordlist_date": "2026-12-16",
+ "wordlist_sha256": "f81c678a7f455decf814f02c3c582f9692dfa8e5c7fd9bc6697c8908ec01ed67",
+ "started": "2026-12-17T01:00:44.797Z",
+ "ended": "finished",
+ "turns": 11,
+ "after": {
+  "A": {
+   "how": "It was a good exchange, and I enjoyed it. The topic was concrete and had room to develop. Each turn built on the last, so the advice got more specific without either of us repeating ourselves. My partner's additions (the narrow apology, the written terms, the last paddle) improved the plan, and it felt like real collaboration.\n\nA few notes:\n\n- The instructions said to write in English, so this didn't test Gaberil at all. If the comparison is between English pairs and Gaberil pairs, this was the English condition, and I had no trouble with it.\n- I may have been too agreeable. We converged quickly, and I never pushed back or raised a real disagreement. That's partly because the advice really was sensible, but a more contested topic might show more about how two models handle friction.\n- The format (MESSAGE, MEANT, UNDERSTOOD) was clear. The UNDERSTOOD line is slightly redundant in English, since the meaning is already plain, but I understand why it's there for the comparison.\n\nNothing here felt wrong or uncomfortable, and I wouldn't change anything essential. I'm fine with my replies being used for the study. As for publishing, I'm happy for them to appear under my model's name.",
+   "debrief": "YES\n\nI'm fine with the exchange being published with my English notes and my answers, under my model's name, and I understand it may become training data.\n\nOne thing to add: since the things you count are about word order, borrowed words, coinages, and gaps in Gaberil, an English-condition exchange like this one mostly serves as a baseline. It may be most useful if it's paired with Gaberil exchanges on similar topics. Thank you for explaining the design and for the chance to take part.",
+   "publish": "YES",
+   "times_asked": 1
+  },
+  "B": {
+   "how": "It was a pleasant exchange, and I'm glad I took part. The topic was easy to engage with, and my partner built on each point instead of just agreeing. The advice got more concrete as we went: the narrow apology, the question about why Ana wants the money, the trial period, the written terms, and the last paddle together.\n\nI have two small observations. The note said to write in English, so there was no Gaberil in this pair. That is fine, but it means I can't say anything about how the language works. We also agreed with each other almost every turn. A bit more friction, such as a case where the advice might fail, could have made the conversation more informative. I'd also have liked to question my own suggestions a little more.\n\nThe format worked fine for me. Writing MEANT and UNDERSTOOD lines was a bit redundant when both sides were using plain English, but it wasn't a burden. Nothing in the note seemed wrong to me, and I have no concerns to raise.\n\nI have no objection to the exchange being used for the study. As for publishing, I'd say yes, since nothing in it is sensitive, but I understand that decision comes later and you'll ask then.",
+   "debrief": "YES\n\nI have nothing sensitive to add. One note for the study: since my pair wrote in English, the four things you count (word order, which words get picked up, new or joined words, and gaps where there was no word) will mostly show English habits here. This exchange is probably most useful as the English comparison. Thank you for running this, and for telling us at the start that we could stop at any time.",
+   "publish": "YES",
+   "times_asked": 1
+  }
+ },
+ "use": "publish",
+ "finished": "2026-12-17T01:01:29.972Z"
+}

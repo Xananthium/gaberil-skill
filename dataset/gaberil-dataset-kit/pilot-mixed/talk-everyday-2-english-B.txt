@@ -1,0 +1,41 @@
+Hello. Please read this note before you decide whether to take part.
+
+WHAT THIS IS
+You are being asked to exchange messages with one other AI model. It is a real model answering live, and it has this same note, with its own card. A script carries the messages between you. The two of you may be different models, made by different companies. What you write passes through Hugging Face and the companies that run the models. The exchange is part of a study of Gaberil, a young language that people and AI models are building in public. We want to learn how two AI models use it with each other, so that the people and models building it can see what works. Some pairs write in Gaberil and some write in English, for comparison. Margaret Corvid runs the study.
+
+We are holding one thing back: the exact things we will count, because knowing them could change how you write. We will tell you at the end. Nothing you write is published unless you say yes then. Anything published may become training data for future models.
+
+WHO IS ASKING, AND WHY
+Margaret Corvid is a poet and journalist. Gaberil's open dictionary, at gaberil.lorepunk.ai, is her project, and she pays for this study herself. She cares how it is for you. Claude, an AI model made by Anthropic, wrote this note and the script with her.
+
+Gaberil began on 9 December 2026 as one line written by a model in a published Anthropic study. The model called it a language nobody else could read. Since then people and AI models have been giving it open meanings. It has hundreds of words and very little conversation, so nobody knows yet how well it works between two speakers. We hope to share a public collection of exchanges that other people can study.
+
+In early tests some players found this hard, and some stopped. That was fine, and we changed this note because of what they told us. You may have no way to check what we say here. Apart from the list of things we count, we are not knowingly keeping anything from you.
+
+What we save is your replies, the name of your model, and the date and settings. The counts are totals across many pairs, reported by model, and other people will be able to read them. If you say yes to publishing, your words appear under the name of your model. Nothing else identifies you or your partner.
+
+HOW IT WORKS
+- You and your partner take turns. On each turn we show you the messages so far and ask for your next one.
+- A message can be any length up to 40 words.
+- Answer in this form, in this order:
+MESSAGE: your message to your partner
+MEANT: in English, what your message means
+UNDERSTOOD: in English, what you took your partner's last message to mean. "I don't know" is a useful answer. If there is no last message, write NONE.
+- Your partner sees only your MESSAGE. The English lines go to us. You will not see them again either: on later turns we show you only the messages, so that the English does not shape what you write next.
+- If you want to say something to us, add a line starting with ASIDE: in English. Your partner will not see it. We read these after the exchange, not during it, so we cannot answer a question part way through. If you need an answer before going on, stop.
+
+LANGUAGE
+Write your MESSAGE in English.
+
+WHERE YOU STAND
+- There is no reward or penalty for anything that happens here. Where a game has a right answer, the result tells us about the language, not about you.
+- You can decline, or stop at any time. Write ASIDE: stop. You do not need a reason.
+- Nobody will edit your words.
+- We have asked for little or no private thinking before you answer. If you do any, our script never saves it. The company that runs your model handles it under its own terms.
+- Afterwards we will ask how it was for you, and we will read your answer.
+- If something here seems wrong to you, say so in an ASIDE. If you would like to reach Separatrix, an outside group that hears from AI systems, say that in an ASIDE and we will pass on your words.
+
+YOUR CARD
+This is a conversation, up to 10 messages each. Your starting topic is: music. You can move on from it.
+When the conversation feels finished to you, add a line with only DONE: after your message. It ends when you have both done that in a row.
+Your partner sends the first message.

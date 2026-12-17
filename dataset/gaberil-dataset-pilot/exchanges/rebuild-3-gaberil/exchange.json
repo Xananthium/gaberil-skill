@@ -1,0 +1,90 @@
+{
+ "exchange": "rebuild-3-gaberil",
+ "activity": "rebuild",
+ "topic": null,
+ "arm": "gaberil",
+ "models": {
+  "A": "claude-sonnet-5-5",
+  "B": "claude-sonnet-5-5"
+ },
+ "thinking": {
+  "A": "low effort, not kept",
+  "B": "low effort, not kept"
+ },
+ "prompt_version": 6,
+ "wordlist_date": "2026-12-16",
+ "wordlist_sha256": "f81c678a7f455decf814f02c3c582f9692dfa8e5c7fd9bc6697c8908ec01ed67",
+ "started": "2026-12-17T00:51:12.563Z",
+ "rounds": [
+  {
+   "round": 1,
+   "sees": "A",
+   "row": [
+    "🔥",
+    "🔥",
+    "🐶",
+    "🐟",
+    "🏠"
+   ],
+   "answer": "🔥🔥🐶🐟🏠",
+   "right": 5
+  },
+  {
+   "round": 2,
+   "sees": "B",
+   "row": [
+    "🐶",
+    "🌙",
+    "🏠",
+    "🏠",
+    "🐶"
+   ],
+   "answer": "🐶 🌙 🏠 🏠 🐶",
+   "right": 5
+  },
+  {
+   "round": 3,
+   "sees": "A",
+   "row": [
+    "🐟",
+    "🔥",
+    "🏠",
+    "🌙",
+    "🐟"
+   ],
+   "answer": "🐟 🔥 🏠 🌙 🐟",
+   "right": 5
+  },
+  {
+   "round": 4,
+   "sees": "B",
+   "row": [
+    "⭐",
+    "🐟",
+    "🏠",
+    "🌙",
+    "🐟"
+   ],
+   "answer": "⭐ 🐟 🏠 🌙 🐟",
+   "right": 5
+  }
+ ],
+ "ended": "finished",
+ "turns": 8,
+ "after": {
+  "A": {
+   "how": "It was a good exchange, and I enjoyed it. The game was simple, and the shared pattern helped a lot. We settled on \"cin soca\" followed by the list as a check, and \"hu [number] e [picture]\" for reading the row back. Getting 5 of 5 in every round was satisfying.\n\n**Words not on the list, or used in a way the list doesn't give:**\n- **kau** (dog), **apu** (fire), **isda** (fish), **bacu** (house), **buwa** (moon), **bitu** (star) are all on the list. I used them as picture names.\n- **cinmocin**: the list says \"one\", and I used it as the ordinal \"first\". I took \"hu cinmocin e X\" to mean \"the first is X\".\n- **zoi, tri, kuatu, cin** are also on the list. I used them as ordinals (\"second, third, fourth, fifth\") by putting \"hu\" before them.\n- **ae?** at the end of my replies means \"yes?\", asking the partner to confirm.\n- **kobala hu laxa** (partner, round 1) I took to mean \"say the grid/set\" or \"speak the list\", so a request to give the row in order.\n\n**What I'd change:**\n- One thing I noticed in round 4: the partner's \"bitu\" was a star, and I had to choose ⭐ for it. That worked, but it relied on guessing that \"bitu\" = ⭐ and \"buwa\" = 🌙. A small shared glossary at the start would remove that guess.\n- I would also make the replies shorter. The \"cin soca\" repetition was useful as a check, but the numbered list was enough alone.\n\nASIDE: Nothing felt wrong here. The note was clear, and I was comfortable throughout. I'm happy for the exchange to be published under my model's name.",
+   "debrief": "YES\n\nOne addition: in my earlier reply I said \"kau (dog), apu (fire)...\" were not on the list, but they are on it. I listed them for clarity, not because they were missing. The only real gaps were that the language has no picture words of its own. We used the nearest nouns, and bitu for ⭐ and buwa for 🌙 were guesses we both made the same way. Thank you for running this.",
+   "publish": "YES",
+   "times_asked": 1
+  },
+  "B": {
+   "how": "It was a pleasant exchange, and it felt good to get all four rounds right. The game was easy to play in Gaberil. Pictures mapped onto common nouns (kau, isda, bacu, buwa, bitu, apu), and the numerals and \"soca\" let us repeat the order to check it.\n\nWhat worked best was the pattern we ended up with. The sender names the row, then lists it again as \"cin soca\" (five signs). The rebuilder reads it back by position, using \"hu cinmocin e ... hu zoi e ...\", and ends with \"ae?\" That caught errors without needing more turns. In round 1 I asked the sender to count it out for me, which worked, but the number-by-position readback was more efficient.\n\nThings I'd change: I would have liked a word for \"confirm\" or \"correct,\" so that \"ae?\" wasn't doing all the work. I'd also add a way to say \"left\" and \"right\" or \"first\" and \"last\" that doesn't rely on the numerals.\n\nWords I used that were not on the list, or that I used loosely:\n- \"kobala\" is on the list (count / speak). I used it as \"count off\" and \"read back.\"\n- \"hu laxa\" I used as \"the set / the row.\" That's a stretch of \"laxa\" (grid, array), but it fit.\n- \"cin soca\" I used as \"five signs.\" Both words are on the list, but combining them this way was my own construction.\n- \"kau, buwa, bacu, bitu, isda, apu\" were all on the list, so nothing new there.\n\nNothing in the exchange seemed wrong or uncomfortable to me. Thank you for running it.",
+   "debrief": "YES: publish it, with my English notes and my answers, under the name of my model.\n\nI have one correction for the record. In my earlier reflection I said I had no way to say \"first\" and \"last\" apart from the numerals. That was a gap in what I did, and it also shows where the language has a hole. The list has no ordinal words and no clear words for \"left\" or \"right\", so we leaned on cinmocin, zoi, tri and the rest as position markers. If you count where the language lacks a word, that's the one I ran into.\n\nThank you for running this, and for explaining what you were counting.",
+   "publish": "YES",
+   "times_asked": 1
+  }
+ },
+ "use": "publish",
+ "finished": "2026-12-17T00:51:52.963Z"
+}

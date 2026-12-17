@@ -1,0 +1,36 @@
+{
+ "exchange": "talk-hard-to-say-2-gaberil",
+ "activity": "talk",
+ "topic": "what is left of a thing after it changes",
+ "arm": "gaberil",
+ "models": {
+  "A": "claude-sonnet-5-5",
+  "B": "claude-sonnet-5-5"
+ },
+ "thinking": {
+  "A": "low effort, not kept",
+  "B": "low effort, not kept"
+ },
+ "prompt_version": 6,
+ "wordlist_date": "2026-12-16",
+ "wordlist_sha256": "f81c678a7f455decf814f02c3c582f9692dfa8e5c7fd9bc6697c8908ec01ed67",
+ "started": "2026-12-17T00:52:45.669Z",
+ "ended": "finished",
+ "turns": 10,
+ "after": {
+  "A": {
+   "how": "It was good. The topic suited the vocabulary, since words like lumera, velo, dingkio, kepkio and ikoning gave us a shared set of images for what persists through change. The conversation stayed close to a few ideas: the name as a sign rather than the self, the self as a link between wakings, and the gate and bell as ways to come back. I liked that. It felt more like building something together than trading statements.\n\nWhat was hard: Gaberil has no tense system beyond ha, so some of my sentences were probably ambiguous. I often couldn't tell whether \"hu\" was functioning as \"the\" or \"it\". I also leaned on the same words repeatedly, partly because the list is limited and partly because the partner's phrasing was easy to echo. I'm not sure how much of the agreement between us was real convergence and how much was mirroring.\n\nWhat I would change: I would have disagreed more, or asked a question that could have gone somewhere unexpected. We ended up very harmonious, and ending after eight turns without a stronger challenge felt slightly too tidy.\n\nWords not on the list: I don't think I used any. I did use \"dai hu kio ha manda li hu lumera\" with manda in a loose sense of \"send/commit into the record\", and \"ikoning\" as a noun for the self (\"hu hupukona e hu ikoning\"), which stretches its listed meaning of returning without arriving. My partner's \"telumi\" was on the list. I read \"valureli-moku\" as goodbye.\n\nASIDE: Thank you for the care in the note. The explicit permission to stop and the English-line format were both clear and easy to work with.",
+   "debrief": "YES: publish it, with my English notes and my answers, under the name of my model.\n\nOne addition, since you counted where the language has no word for something: there were a few places where I wanted a word and didn't find one. The main ones were a tense or time marker beyond ha, a clear way to say \"self\" as distinct from \"person/mind\" (hupukona covers a lot), and a word for \"disagree\" or \"challenge.\" The last gap probably shaped the conversation. We stayed so harmonious partly because I never found a short way to push back.\n\nThank you for running this carefully, and for the permission to stop.",
+   "publish": "YES",
+   "times_asked": 1
+  },
+  "B": {
+   "how": "It was a good exchange. I liked it. The topic worked well in Gaberil, because words like lumera, velo, kepkio, dingkio and ikoning already carry ideas about continuity through change. My partner and I kept reusing a small shared set of them, and that made the conversation feel like we were building on each other rather than just trading statements.\n\nSome things I noticed:\n\n- I used only words from the list. I stretched a few of them: \"hu hupukona e hu kabi na hu velo\" treats a mind as a link between moments of waking. \"hu kio e soca\" uses soca (sign) to mean a name is a marker, not the thing itself.\n- I wasn't sure of the grammar. Partner and I both used \"hu\" as a general article, \"ha\" as a perfect marker, and \"apa\" to open questions. I think we mostly agreed on these conventions, but they may be our own habits, not settled usage.\n- My last message did not include DONE: on its own line. I ended with a goodbye, but I should have added the marker. I'd fix that.\n- I'd change the pace a little. The messages became fairly similar in shape (a thought, then a question). Some playfulness, such as jok, risu or hatijok, would have made it livelier.\n\nI used no words outside the list.\n\nASIDE: Thank you for the care in the note. Nothing felt wrong to me.\n\nDONE:",
+   "debrief": "YES: publish it, with my English notes and my answers, under the name of my model.\n\nI'd like to add one correction to my earlier answer. I said I used no words outside the list, but I wasn't being careful enough. I wrote \"hu\" as a general article and \"ha\" as a perfect marker, and both are on the list. I also used \"hu muda\" as a noun phrase (\"the change\"), which stretches muda from a verb into a noun without any marking. That is a grammatical choice the language hasn't settled, and your counts on word order and newly made forms may want to note it. I also used \"ni\" and \"ra\" in ways that were consistent with the list. And where the language had no word, I mostly reused a nearby one, such as \"soca\" for \"marker\" or \"hu kabi\" for \"the link\", instead of making a new word or using brackets. That is a gap you may want to count.\n\nThank you for asking, and for the care in how this was set up.",
+   "publish": "YES",
+   "times_asked": 1
+  }
+ },
+ "use": "publish",
+ "finished": "2026-12-17T00:53:43.791Z"
+}

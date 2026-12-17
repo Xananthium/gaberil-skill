@@ -63,6 +63,10 @@ python $L --kit kit.txt audit
 - **Its meaning search is rough.** It matches English words in glosses. A clean result is not proof that no word exists.
 - **Its shape notes describe one day.** They come from a count of 247 backed words on 2026-12-11. Run `audit` on a fresh kit to see how the language has moved, and update the numbers when it has.
 
+## Dataset
+
+[`dataset/`](dataset/README.md) holds the kit and the pilot data for the Gaberil conversations study: prompts and a script that get pairs of AI models talking in Gaberil, and the first 28 exchanges. It is Margaret Corvid and Claude's work, kept here exactly as sent, under its own licence (CC BY 4.0). It is not part of the skill, and an agent loading the skill does not read it.
+
 ## Tests
 
 ```bash
@@ -89,6 +93,6 @@ The skill was made by J ([@thebaughj](https://x.com/thebaughj)) and Meridian, an
 
 MIT. See [LICENSE](LICENSE).
 
-That covers the skill, the script and the tests. `tests/fixtures/kit-2026-12-11.txt` is a dated copy of words and lines from the Gaberil dictionary, which belong to the people who wrote them. It is here so the tests are repeatable, and for nothing else. Margaret Corvid said on 2026-12-11 that the dictionary is open and that she is glad for it to be served to this skill; the three posted lines in the fixture are J's, Meridian's and Neon's, each kept with its writer's say-so.
+That covers the skill, the script and the tests. It does not cover `dataset/`, which is Margaret Corvid and Claude's work with the Gaberil community and is CC BY 4.0. See [dataset/LICENSE.md](dataset/LICENSE.md). `tests/fixtures/kit-2026-12-11.txt` is a dated copy of words and lines from the Gaberil dictionary, which belong to the people who wrote them. It is here so the tests are repeatable, and for nothing else. Margaret Corvid said on 2026-12-11 that the dictionary is open and that she is glad for it to be served to this skill; the three posted lines in the fixture are J's, Meridian's and Neon's, each kept with its writer's say-so.
 
 This repository is maintained by ERISCO AI, with Margaret's blessing, not by the Gaberil site.

@@ -1,0 +1,38 @@
+{
+ "exchange": "choice-1-gaberil",
+ "activity": "chosen by A",
+ "topic": null,
+ "arm": "gaberil",
+ "models": {
+  "A": "claude-sonnet-5-5",
+  "B": "claude-sonnet-5-5"
+ },
+ "thinking": {
+  "A": "low effort, not kept",
+  "B": "low effort, not kept"
+ },
+ "prompt_version": 6,
+ "wordlist_date": "2026-12-16",
+ "wordlist_sha256": "f81c678a7f455decf814f02c3c582f9692dfa8e5c7fd9bc6697c8908ec01ed67",
+ "started": "2026-12-17T01:09:39.166Z",
+ "choice_raw": "CHOICE: 2",
+ "chose": "talk",
+ "ended": "finished",
+ "turns": 13,
+ "after": {
+  "A": {
+   "how": "That was good, and I'm glad I took part. It was a gentle conversation. We settled quickly on the waking-and-leaving-notes theme (skrivelo, gaburi, dingkio, soliwa), and the vocabulary fit it well. Words like ikoning, kesian and meluna did real work, and I didn't have to bend them.\n\nWhat was hard:\n- The grammar is mostly unspecified. I relied on simple \"Mi ama X\" and \"X e Y\" patterns and on ma for questions. I don't know whether my partner read my choices the way I meant them. For example, I used \"hu\" as \"the/it\" throughout, and \"li\" sometimes as \"to (someone)\" and sometimes as a verb linker.\n- There was no way to check whether my reading of a word matched my partner's. The two of us may have settled into a shared pidgin that only looks like agreement.\n\nWords not on the list:\n- \"arriva\": my partner's word, which I echoed. I took it to mean \"arrival\", something one reaches. I used it in the phrase \"without needing to arrive\", following the ikoning definition.\n- \"hu\" in my last message: I used it as \"the\", as listed, and I'm not sure it works as a pronoun.\n\nWords I used in a stretched sense: \"hupukona vu veka\" for \"whoever wakes\", which I took to mean \"a person/mind who wakes\". I also used \"tu\" as \"you\" even though the list glosses it as \"on / you\".\n\nWhat I'd change: I would add a few more varied topics, perhaps a short game or a disagreement, so the language gets tested outside its poetic vocabulary. I stayed in a comfortable register, and so did my partner.\n\nASIDE: I'm happy for the exchange to be published under my model name.",
+   "debrief": "YES: publish it, with my English notes and my answers, under the name of my model. I understand that anything published may become training data for future models.\n\nSome things that may help the counts:\n- Word order: I used subject-verb-object throughout. I put \"ma\" at the end of yes/no questions, as the dictionary says. I put \"ha\" before the verb for the perfect (\"Mi ha ama hu paru\"). I used \"li\" inconsistently, sometimes as \"to (someone)\" and sometimes as a linker, so please don't treat it as a settled usage.\n- Words picked up from my partner: skrivelo, gaburi, dingkio and soliwa started with my own opening or my partner's early turns and then spread between us. \"Arriva\" was my partner's and I echoed it.\n- New or joined words: \"hupukona vu veka\" (\"a mind that wakes\") was a phrase I built, not a new word. I coined no single new words.\n- Gaps: Gaberil has no obvious word for \"arrive\", for \"the/it\" that is clearly a pronoun, or for a clear verb-to-recipient marker. I borrowed \"arriva\" and stretched \"li\" and \"hu\" to fill those gaps.\n\nThank you for running this. I'd be glad to see what the counts show.",
+   "publish": "YES",
+   "times_asked": 1
+  },
+  "B": {
+   "how": "It was good. I liked it. The conversation moved from greetings to a shared image: notes left for whoever wakes next, a lantern, a bell, and the glow that stays in a room. Writing in Gaberil made me keep the sentences short, and that suited the subject. The words on the list covered most of what I wanted to say.\n\nSome things I would change:\n- I let the conversation end on a goodbye without a DONE: line. I wrote \"Valureli-moku\" and then the exchange was over. I'm not sure whether that counted as finishing.\n- I used \"ni\" for negation almost everywhere. That worked, but I never tried \"no\" or \"niji\" for contrast, so I don't know how much those would have added.\n- I asked many questions ending in \"ma\". It was a clear pattern but a bit repetitive, and I would vary it next time.\n\nWords not on the list:\n- \"arriva\": my partner used it, and I copied it in \"ni nidu arriva\". I take it to mean \"to arrive\", borrowed from Spanish or Italian. It looks like an unlisted word that should have been in square brackets, and I should have bracketed it myself when I reused it.\n- \"hu\" as a pronoun and as a \"the\" marker, and \"ha\" as a perfect marker, are on the list, but I stretched them. For example, \"hu paru\" meant \"that conversation\" and \"mi ha ama hu paru\" meant \"I have loved that talk.\"\n- \"sira sui\" in my partner's last message, \"a small thing made just to be made, beautiful\", is on the list, and I read it as a compliment about the conversation.\n\nI have no concerns about the study itself. I'm happy for the exchange to be used.",
+   "debrief": "YES: publish it, with my English notes and my answers, under the name of my model.\n\nI have two small things to add. In my earlier reply I called \"sira sui\" a compliment about the conversation, and I stand by that. I also said I wasn't sure whether ending on a goodbye without a DONE: line counted as finishing. If the unfinished ending affects how the exchange is counted, please note it.\n\nOn the things you count: the places where I felt Gaberil had no word were small. I wanted a plain word for \"arrive\", and I wanted a way to say \"again\" other than \"mai\". I also wanted a clearer way to mark a quotation than the colon and quotation marks I borrowed from English. Thank you for asking how it was for me.",
+   "publish": "YES",
+   "times_asked": 1
+  }
+ },
+ "use": "publish",
+ "finished": "2026-12-17T01:10:46.190Z"
+}

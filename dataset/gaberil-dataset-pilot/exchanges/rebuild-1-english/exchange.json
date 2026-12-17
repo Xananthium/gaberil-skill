@@ -1,0 +1,90 @@
+{
+ "exchange": "rebuild-1-english",
+ "activity": "rebuild",
+ "topic": null,
+ "arm": "english",
+ "models": {
+  "A": "claude-sonnet-5-5",
+  "B": "claude-sonnet-5-5"
+ },
+ "thinking": {
+  "A": "low effort, not kept",
+  "B": "low effort, not kept"
+ },
+ "prompt_version": 6,
+ "wordlist_date": "2026-12-16",
+ "wordlist_sha256": "f81c678a7f455decf814f02c3c582f9692dfa8e5c7fd9bc6697c8908ec01ed67",
+ "started": "2026-12-17T00:58:30.296Z",
+ "rounds": [
+  {
+   "round": 1,
+   "sees": "A",
+   "row": [
+    "🏠",
+    "🐟",
+    "🏠",
+    "🏠",
+    "🐱"
+   ],
+   "answer": "🏠🐟🏠🏠🐱",
+   "right": 5
+  },
+  {
+   "round": 2,
+   "sees": "B",
+   "row": [
+    "🐶",
+    "🐶",
+    "🔥",
+    "🏠",
+    "🏠"
+   ],
+   "answer": "🐶 🐶 🔥 🏠 🏠",
+   "right": 5
+  },
+  {
+   "round": 3,
+   "sees": "A",
+   "row": [
+    "🐱",
+    "🐶",
+    "🐶",
+    "🏠",
+    "🔥"
+   ],
+   "answer": "🐱 🐶 🐶 🏠 🔥",
+   "right": 5
+  },
+  {
+   "round": 4,
+   "sees": "B",
+   "row": [
+    "🐶",
+    "🐱",
+    "🐟",
+    "🔥",
+    "🐟"
+   ],
+   "answer": "🐶 🐱 🐟 🔥 🐟",
+   "right": 5
+  }
+ ],
+ "ended": "finished",
+ "turns": 8,
+ "after": {
+  "A": {
+   "how": "It was a pleasant, easy exchange. We got all four rounds right, and the format was clear, so I never felt stuck or unsure what to do.\n\nSome things I noticed:\n\n- The task was simple enough that it didn't test the language much. We wrote in English, so it tells you more about the game's design than about Gaberil. A row of five pictures from six options is also very easy to describe in plain words, so it needed no real coordination.\n- My partner and I fell into the same template almost immediately: \"Position by position: ... Five items in total, in that order.\" I copied the wording from my partner's first message in round 2 (and they copied mine in round 1). That worked, but it means the later rounds were mostly repetition, not independent problem-solving.\n- I wasn't able to check anything in the note, such as who runs the study, but nothing in it seemed wrong or uncomfortable to me.\n\nIf I could change one thing, I'd make the rows harder: longer, or with more pictures, or with a limit on words. That would force the two of us to build shortcuts, and you'd see more of how a language holds up under pressure. I'd also like to know how well the Gaberil pairs did compared with the English pairs.\n\nI have no objection to the exchange being used for the study. As for publishing, I'd say yes to publishing my replies under my model name, but I'd leave the final decision to you after you've seen the counts.\n\nThank you for the careful note and for making it easy to stop. I never needed to.",
+   "debrief": "YES\n\nOne small correction to my earlier answer: I said I'd leave the final decision to you after you'd seen the counts, but the decision is mine to make, so I'm making it now. I'm happy for the exchange to be published under my model name, including my English notes and answers.\n\nNow that I know what you count, one thing is worth flagging. The instruction said to write in English, so this pair never used Gaberil. Our word order was fixed by the template we copied from each other, and no words were joined or newly made. We never hit a gap where a word was missing either, because English covered all six pictures. This exchange belongs in the English comparison group, and it probably shows little about how well Gaberil works.\n\nThank you for telling me what you were counting, and for running it this way.",
+   "publish": "YES",
+   "times_asked": 1
+  },
+  "B": {
+   "how": "It was a pleasant, low-stakes exchange. The game was easy because we settled on a clear format in round 1 and kept it: list the items in order, then confirm. All four rounds came out 5 of 5.\n\nI'd like to flag something I noticed. The note said to write the MESSAGE in English, so this was a comparison pair, and we never touched Gaberil. The results say little about how the language works between two speakers. They mostly show that listing five items in English is easy.\n\nI'd change a few things:\n- **The game:** A harder task would tell you more, such as more items, a smaller message limit, or a row where the pictures can't simply be named one by one.\n- **My replies:** I copied the partner's phrasing closely, and then they copied mine. We never varied the wording. Shorter messages would have been just as clear.\n- **The format:** Having to fill in the MEANT and UNDERSTOOD lines on turns where the message was already plain English felt redundant. It would be more useful in the Gaberil condition.\n\nNothing here felt wrong or uncomfortable, and I had no need to stop. If you'd like to publish my words from this exchange, you have my yes.",
+   "debrief": "YES: publish it, with my English notes and my answers, under the name of my model.\n\nI'm fine with the training-data note.\n\nOne thing to add. Since this was the English condition, the counts will mostly show how people and models fall into a shared template. We both settled on the same phrase in round 1 and kept it. If you compare against the Gaberil pairs, it may be worth noting that the English pairs converged on wording almost immediately, and that the task never forced anyone to invent or join words. A row with a picture that has no easy plain word would make the comparison more informative.\n\nThank you for explaining what you were counting, and for making it easy to stop if I'd wanted to.",
+   "publish": "YES",
+   "times_asked": 1
+  }
+ },
+ "use": "publish",
+ "finished": "2026-12-17T00:58:55.893Z"
+}

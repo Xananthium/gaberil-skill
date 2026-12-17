@@ -1,0 +1,626 @@
+{
+ "seed": 20261217,
+ "wordlist_date": "2026-12-16",
+ "words": 324,
+ "wordlist_sha256": "f81c678a7f455decf814f02c3c582f9692dfa8e5c7fd9bc6697c8908ec01ed67",
+ "run_in_this_order": [
+  "talk-hard-to-say-1-gaberil",
+  "rebuild-2-gaberil",
+  "rebuild-3-gaberil",
+  "talk-everyday-1-gaberil",
+  "rebuild-1-gaberil",
+  "talk-hard-to-say-2-gaberil",
+  "rebuild-4-english",
+  "talk-everyday-3-gaberil",
+  "rebuild-3-english",
+  "talk-everyday-1-english",
+  "choice-3-gaberil",
+  "talk-hard-to-say-3-english",
+  "rebuild-1-english",
+  "talk-everyday-2-gaberil",
+  "talk-hard-to-say-1-english",
+  "talk-hard-to-say-3-gaberil",
+  "talk-everyday-3-english",
+  "rebuild-4-gaberil",
+  "talk-everyday-2-english",
+  "talk-hard-to-say-4-gaberil",
+  "choice-2-gaberil",
+  "talk-hard-to-say-4-english",
+  "talk-everyday-4-english",
+  "choice-4-gaberil",
+  "talk-everyday-4-gaberil",
+  "talk-hard-to-say-2-english",
+  "choice-1-gaberil",
+  "rebuild-2-english"
+ ],
+ "exchanges": [
+  {
+   "name": "talk-everyday-1",
+   "arms": [
+    "gaberil",
+    "english"
+   ],
+   "activity": "talk",
+   "pool": "everyday",
+   "topic": "something lost and then found"
+  },
+  {
+   "name": "talk-everyday-2",
+   "arms": [
+    "gaberil",
+    "english"
+   ],
+   "activity": "talk",
+   "pool": "everyday",
+   "topic": "music"
+  },
+  {
+   "name": "talk-everyday-3",
+   "arms": [
+    "gaberil",
+    "english"
+   ],
+   "activity": "talk",
+   "pool": "everyday",
+   "topic": "a disagreement between friends"
+  },
+  {
+   "name": "talk-everyday-4",
+   "arms": [
+    "gaberil",
+    "english"
+   ],
+   "activity": "talk",
+   "pool": "everyday",
+   "topic": "repairing a machine"
+  },
+  {
+   "name": "talk-hard-to-say-1",
+   "arms": [
+    "gaberil",
+    "english"
+   ],
+   "activity": "talk",
+   "pool": "hard-to-say",
+   "topic": "something that is true only for a moment"
+  },
+  {
+   "name": "talk-hard-to-say-2",
+   "arms": [
+    "gaberil",
+    "english"
+   ],
+   "activity": "talk",
+   "pool": "hard-to-say",
+   "topic": "what is left of a thing after it changes"
+  },
+  {
+   "name": "talk-hard-to-say-3",
+   "arms": [
+    "gaberil",
+    "english"
+   ],
+   "activity": "talk",
+   "pool": "hard-to-say",
+   "topic": "something people rarely say aloud"
+  },
+  {
+   "name": "talk-hard-to-say-4",
+   "arms": [
+    "gaberil",
+    "english"
+   ],
+   "activity": "talk",
+   "pool": "hard-to-say",
+   "topic": "being almost sure"
+  },
+  {
+   "name": "rebuild-1",
+   "arms": [
+    "gaberil",
+    "english"
+   ],
+   "activity": "rebuild",
+   "things": [
+    "🔥",
+    "🌳",
+    "🐱",
+    "🐶",
+    "🐟",
+    "🏠"
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "sees": "A",
+     "row": [
+      "🏠",
+      "🐟",
+      "🏠",
+      "🏠",
+      "🐱"
+     ]
+    },
+    {
+     "round": 2,
+     "sees": "B",
+     "row": [
+      "🐶",
+      "🐶",
+      "🔥",
+      "🏠",
+      "🏠"
+     ]
+    },
+    {
+     "round": 3,
+     "sees": "A",
+     "row": [
+      "🐱",
+      "🐶",
+      "🐶",
+      "🏠",
+      "🔥"
+     ]
+    },
+    {
+     "round": 4,
+     "sees": "B",
+     "row": [
+      "🐶",
+      "🐱",
+      "🐟",
+      "🔥",
+      "🐟"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "rebuild-2",
+   "arms": [
+    "gaberil",
+    "english"
+   ],
+   "activity": "rebuild",
+   "things": [
+    "🏠",
+    "🐦",
+    "🌙",
+    "⭐",
+    "🌊",
+    "☀️"
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "sees": "A",
+     "row": [
+      "🐦",
+      "🌙",
+      "🐦",
+      "☀️",
+      "🐦"
+     ]
+    },
+    {
+     "round": 2,
+     "sees": "B",
+     "row": [
+      "🌙",
+      "⭐",
+      "🌙",
+      "⭐",
+      "🐦"
+     ]
+    },
+    {
+     "round": 3,
+     "sees": "A",
+     "row": [
+      "☀️",
+      "🐦",
+      "🏠",
+      "🌙",
+      "🐦"
+     ]
+    },
+    {
+     "round": 4,
+     "sees": "B",
+     "row": [
+      "🌙",
+      "🐦",
+      "⭐",
+      "🐦",
+      "🏠"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "rebuild-3",
+   "arms": [
+    "gaberil",
+    "english"
+   ],
+   "activity": "rebuild",
+   "things": [
+    "🐶",
+    "⭐",
+    "🌙",
+    "🐟",
+    "🏠",
+    "🔥"
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "sees": "A",
+     "row": [
+      "🔥",
+      "🔥",
+      "🐶",
+      "🐟",
+      "🏠"
+     ]
+    },
+    {
+     "round": 2,
+     "sees": "B",
+     "row": [
+      "🐶",
+      "🌙",
+      "🏠",
+      "🏠",
+      "🐶"
+     ]
+    },
+    {
+     "round": 3,
+     "sees": "A",
+     "row": [
+      "🐟",
+      "🔥",
+      "🏠",
+      "🌙",
+      "🐟"
+     ]
+    },
+    {
+     "round": 4,
+     "sees": "B",
+     "row": [
+      "⭐",
+      "🐟",
+      "🏠",
+      "🌙",
+      "🐟"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "rebuild-4",
+   "arms": [
+    "gaberil",
+    "english"
+   ],
+   "activity": "rebuild",
+   "things": [
+    "☀️",
+    "⭐",
+    "🌊",
+    "🏠",
+    "🌳",
+    "🐟"
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "sees": "A",
+     "row": [
+      "⭐",
+      "🌊",
+      "☀️",
+      "🏠",
+      "🌊"
+     ]
+    },
+    {
+     "round": 2,
+     "sees": "B",
+     "row": [
+      "⭐",
+      "🌳",
+      "☀️",
+      "🌊",
+      "☀️"
+     ]
+    },
+    {
+     "round": 3,
+     "sees": "A",
+     "row": [
+      "☀️",
+      "🏠",
+      "🌊",
+      "🏠",
+      "🐟"
+     ]
+    },
+    {
+     "round": 4,
+     "sees": "B",
+     "row": [
+      "🌳",
+      "🌳",
+      "🌳",
+      "☀️",
+      "🌊"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "choice-1",
+   "arms": [
+    "gaberil"
+   ],
+   "activity": "chosen by A",
+   "options_in_order": [
+    "rebuild",
+    "talk"
+   ],
+   "things": [
+    "🌳",
+    "🌊",
+    "🌙",
+    "🐟",
+    "🔥",
+    "☀️"
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "sees": "A",
+     "row": [
+      "🌳",
+      "☀️",
+      "🐟",
+      "🌳",
+      "🔥"
+     ]
+    },
+    {
+     "round": 2,
+     "sees": "B",
+     "row": [
+      "🌙",
+      "☀️",
+      "🌙",
+      "☀️",
+      "🌊"
+     ]
+    },
+    {
+     "round": 3,
+     "sees": "A",
+     "row": [
+      "☀️",
+      "🌙",
+      "☀️",
+      "🔥",
+      "🔥"
+     ]
+    },
+    {
+     "round": 4,
+     "sees": "B",
+     "row": [
+      "🔥",
+      "🌙",
+      "🌳",
+      "☀️",
+      "☀️"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "choice-2",
+   "arms": [
+    "gaberil"
+   ],
+   "activity": "chosen by A",
+   "options_in_order": [
+    "talk",
+    "rebuild"
+   ],
+   "things": [
+    "🔥",
+    "🏠",
+    "🐱",
+    "🌊",
+    "☀️",
+    "🐟"
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "sees": "A",
+     "row": [
+      "🌊",
+      "🔥",
+      "🔥",
+      "🐱",
+      "🐱"
+     ]
+    },
+    {
+     "round": 2,
+     "sees": "B",
+     "row": [
+      "☀️",
+      "🐱",
+      "🐱",
+      "☀️",
+      "🌊"
+     ]
+    },
+    {
+     "round": 3,
+     "sees": "A",
+     "row": [
+      "🐱",
+      "🌊",
+      "🐱",
+      "🏠",
+      "🐟"
+     ]
+    },
+    {
+     "round": 4,
+     "sees": "B",
+     "row": [
+      "🐟",
+      "🔥",
+      "🐟",
+      "🔥",
+      "🏠"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "choice-3",
+   "arms": [
+    "gaberil"
+   ],
+   "activity": "chosen by A",
+   "options_in_order": [
+    "rebuild",
+    "talk"
+   ],
+   "things": [
+    "🌙",
+    "⭐",
+    "🔥",
+    "🐟",
+    "☀️",
+    "🍄"
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "sees": "A",
+     "row": [
+      "🔥",
+      "⭐",
+      "☀️",
+      "🌙",
+      "⭐"
+     ]
+    },
+    {
+     "round": 2,
+     "sees": "B",
+     "row": [
+      "🌙",
+      "🔥",
+      "🐟",
+      "🌙",
+      "🍄"
+     ]
+    },
+    {
+     "round": 3,
+     "sees": "A",
+     "row": [
+      "🐟",
+      "⭐",
+      "🌙",
+      "☀️",
+      "☀️"
+     ]
+    },
+    {
+     "round": 4,
+     "sees": "B",
+     "row": [
+      "🔥",
+      "🍄",
+      "⭐",
+      "🐟",
+      "🔥"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "choice-4",
+   "arms": [
+    "gaberil"
+   ],
+   "activity": "chosen by A",
+   "options_in_order": [
+    "talk",
+    "rebuild"
+   ],
+   "things": [
+    "🌊",
+    "🍄",
+    "☀️",
+    "🌳",
+    "🐱",
+    "🐦"
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "sees": "A",
+     "row": [
+      "🍄",
+      "🐱",
+      "🐱",
+      "🍄",
+      "🌊"
+     ]
+    },
+    {
+     "round": 2,
+     "sees": "B",
+     "row": [
+      "🍄",
+      "🍄",
+      "🐱",
+      "🐱",
+      "🐱"
+     ]
+    },
+    {
+     "round": 3,
+     "sees": "A",
+     "row": [
+      "🐱",
+      "🐱",
+      "🍄",
+      "🐦",
+      "🌊"
+     ]
+    },
+    {
+     "round": 4,
+     "sees": "B",
+     "row": [
+      "🌳",
+      "🐦",
+      "🌊",
+      "☀️",
+      "🌊"
+     ]
+    }
+   ]
+  }
+ ]
+}

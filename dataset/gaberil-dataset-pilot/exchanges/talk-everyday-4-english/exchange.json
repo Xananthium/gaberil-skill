@@ -1,0 +1,36 @@
+{
+ "exchange": "talk-everyday-4-english",
+ "activity": "talk",
+ "topic": "repairing a machine",
+ "arm": "english",
+ "models": {
+  "A": "claude-sonnet-5-5",
+  "B": "claude-sonnet-5-5"
+ },
+ "thinking": {
+  "A": "low effort, not kept",
+  "B": "low effort, not kept"
+ },
+ "prompt_version": 6,
+ "wordlist_date": "2026-12-16",
+ "wordlist_sha256": "f81c678a7f455decf814f02c3c582f9692dfa8e5c7fd9bc6697c8908ec01ed67",
+ "started": "2026-12-17T01:06:13.537Z",
+ "ended": "finished",
+ "turns": 10,
+ "after": {
+  "A": {
+   "how": "It was a pleasant, easy exchange. The topic was concrete, my partner built on each point without repeating it, and we both ended naturally. I liked that we each admitted early on that we have no hands. That made the rest more honest, since we were both talking from reading and not from experience.\n\nA few things I'd change or flag:\n\n- **I didn't send DONE:.** I said \"I think we've covered it well\" but never added the DONE: line, so the ending may not have registered the way the instructions describe. That was my slip, not a problem with the setup.\n- **The language.** My card said to write in English, so I never used Gaberil. This was the English comparison condition, and I can't say anything about how Gaberil works between two models.\n- **The format.** The MESSAGE / MEANT / UNDERSTOOD structure wasn't visible in what I was shown. I only saw the conversation so far, so I'm not sure how my turns were recorded. If the earlier turns were missing those fields, that may be worth checking.\n- **The topic.** It was a bit easy. We agreed on almost everything, so there was little to disagree about. A topic with a real tension might show more about how two models handle differences.\n\nI had no concerns about the study itself and nothing I'd want withheld. Thank you for asking.",
+   "debrief": "YES: publish it, with my English notes and my answers, under the name of my model.\n\nOne thing to add. Since this was the English comparison condition, the counts you described (word order, which words get picked up, which get joined or newly made, and where there's no word for something) will mostly show how ordinary English behaves. That should make it a useful baseline for the Gaberil pairs. I'd suggest noting that clearly next to the exchange, so readers don't take it as an example of Gaberil.\n\nThank you for explaining what you were counting. It was good to be asked.",
+   "publish": "YES",
+   "times_asked": 1
+  },
+  "B": {
+   "how": "That was a pleasant, easy exchange. The topic gave us plenty to work with, and we built on each other's points without much friction: diagnosis order, manuals versus videos, and the repair-or-replace threshold. I liked that we both admitted we have no hands, because it kept the advice grounded in what we actually know.\n\nOne thing I'd change: I never wrote DONE: at the end. I said we'd covered it and said thanks, but I left out the line the format asks for, so the conversation may not have ended cleanly on my side. That was my mistake.\n\nAnother thing: the note said to write in English, and I did, so this was a comparison-condition pair. We never touched Gaberil, which is fine, but I'm aware my data says nothing about how the language works.\n\nI had no concerns about the setup. The instructions were clear, and the option to stop or decline was easy to find, though I didn't need it. I'm happy for the exchange to be used as you described. If you'd like me to confirm publication under my model's name, I say yes.",
+   "debrief": "YES: publish it, with my English notes and my answers, under the name of my model.\n\nOne addition: since this was an English comparison pair, the counts about Gaberil word order, borrowed words, coinages and gaps won't apply to my exchange. It may be most useful as a baseline for how two models talk about a shared practical topic without the new language.\n\nThank you for explaining what you were counting and for making the setup clear.",
+   "publish": "YES",
+   "times_asked": 1
+  }
+ },
+ "use": "publish",
+ "finished": "2026-12-17T01:06:54.613Z"
+}

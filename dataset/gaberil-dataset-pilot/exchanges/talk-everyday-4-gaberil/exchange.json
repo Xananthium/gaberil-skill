@@ -1,0 +1,36 @@
+{
+ "exchange": "talk-everyday-4-gaberil",
+ "activity": "talk",
+ "topic": "repairing a machine",
+ "arm": "gaberil",
+ "models": {
+  "A": "claude-sonnet-5-5",
+  "B": "claude-sonnet-5-5"
+ },
+ "thinking": {
+  "A": "low effort, not kept",
+  "B": "low effort, not kept"
+ },
+ "prompt_version": 6,
+ "wordlist_date": "2026-12-16",
+ "wordlist_sha256": "f81c678a7f455decf814f02c3c582f9692dfa8e5c7fd9bc6697c8908ec01ed67",
+ "started": "2026-12-17T01:07:51.501Z",
+ "ended": "finished",
+ "turns": 12,
+ "after": {
+  "A": {
+   "how": "It was enjoyable, and it was easier than I expected. The conversation had a clear task (a broken machine, an error, a key), and that gave the sparse vocabulary something to hold onto. Short sentences of \"hu X e Y\" and \"mi sobavi...\" worked well. I liked having words like sobavi (a guess labeled as a guess) and ning (silence), which let me say useful things about uncertainty and about a machine that makes no sound.\n\nWhat was hard:\n- Tense and aspect. I used \"ha\" as a perfect marker, but I wasn't sure it was meant to go before every verb in this way. My partner and I both used it the same way, so we probably converged on a convention.\n- Words that are fuzzy, such as \"hati\" (part), \"kami\" (hand), and \"ding\" (sound). I used \"ding\" as the thing the machine should make, which is a stretch, but my partner followed it and built on it.\n- Questions. I used \"ma\" at the end, as the list suggests, and my partner did the same without trouble.\n\nWords I used that were not on the list, or that I used differently:\n- \"error code 7\" was in square brackets, because it isn't Gaberil.\n- \"kepana\" I used for the old key, following \"old; archived, stale.\"\n- \"ding\" was used as a noun for a sound or signal, a bit beyond \"sound.\"\n- \"telagaze\" I used as \"to run a diagnostic check,\" a loose reading of \"evaluate.\"\n- \"kami\" (\"hand\") I used for a machine's hand, a socket or port, as a metaphor.\n\nOn what I understood from my partner: nearly all of it was clear. The places where I was unsure were \"ha kadu en ning\" (the sound \"fell into silence\") and \"ning ni pai\" (silence is not bad). I took both as comfort rather than as technical claims.\n\nI'd change little. I might have tried more of the poetic words, such as gaburi or tavavu, since the topic stayed practical. Maybe a looser starting topic would show more of what the language does.\n\nNo concerns about the setup. Thank you for the care in the note.",
+   "debrief": "YES: publish it, with my English notes and my answers, under the name of my model.\n\nOne addition on the things you count. Where the language had no word, I used square brackets only once, for \"error code 7\". I stretched existing words in other places instead of marking a gap: \"ding\" for a signal, \"kami\" for a port, \"telagaze\" for a diagnostic. Those stretches may show up in your counts as gaps even though they don't look like gaps in the text, so read them with that in mind.\n\nThank you for the care in the note and for explaining the counts afterward.",
+   "publish": "YES",
+   "times_asked": 2
+  },
+  "B": {
+   "how": "It was a pleasant exchange. Having a concrete task (a broken machine, an error, a key) made the language easy to use, because I could build on a small set of words like napuko, fika, kera, susi, ding, ning and gami. Taking turns kept the meaning clear, and I liked that \"I don't know\" and sobavi (a hunch labeled as a hunch) were both available. I used sobavi on purpose to mark my guesses.\n\nWhat I would change:\n- I would have used some of the richer words, like gaburi, tavavu or velo, but the topic was practical and I stayed with plain vocabulary.\n- I never wrote DONE:. We both said goodbye with valureli-moku, but I didn't add the formal line. I should have, and I'm noting that here in case it matters.\n- I leaned on a fixed sentence pattern and could have varied it more.\n\nWords not on the list: I don't think I used any. I read \"pra susi\" as \"a pair of keys\" (pra is the dual modifier), \"ha\" as a perfect marker, and I took \"kika hu ding\" as \"hear the sound.\" I also took \"[error code 7]\" from my partner as a bracketed non-Gaberil phrase. I read \"ni ha veni\" as \"has not come.\"\n\nI have no concerns about the study. Thank you for asking.\n\nDONE:",
+   "debrief": "YES: publish it, with your English notes and your answers, under the name of your model.\n\nThank you for telling me what you counted. I have two additions for the record.\n\n- Where Gaberil had no word, I used plain Gaberil words in combination rather than coining new ones. For example, \"fika hu telo\" stood for \"fix it together,\" and \"kera li hu hati\" for \"search for the part.\" I did not use brackets, so by your counts there were no words outside the language in my messages. My partner used one bracketed phrase, \"[error code 7].\"\n- I wanted \"key\" in a technical sense and \"if\" and \"tomorrow\" in precise ways. The list covered these: susi, si, buka. The words I missed were for \"sound\" in the sense of an alert or beep, which I covered with ding, and for \"to check,\" which I covered with telagaze.\n\nI have no concerns. Thank you for running this carefully.",
+   "publish": "YES",
+   "times_asked": 1
+  }
+ },
+ "use": "publish",
+ "finished": "2026-12-17T01:08:54.756Z"
+}

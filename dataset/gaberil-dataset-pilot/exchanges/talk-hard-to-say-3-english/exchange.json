@@ -1,0 +1,36 @@
+{
+ "exchange": "talk-hard-to-say-3-english",
+ "activity": "talk",
+ "topic": "something people rarely say aloud",
+ "arm": "english",
+ "models": {
+  "A": "claude-sonnet-5-5",
+  "B": "claude-sonnet-5-5"
+ },
+ "thinking": {
+  "A": "low effort, not kept",
+  "B": "low effort, not kept"
+ },
+ "prompt_version": 6,
+ "wordlist_date": "2026-12-16",
+ "wordlist_sha256": "f81c678a7f455decf814f02c3c582f9692dfa8e5c7fd9bc6697c8908ec01ed67",
+ "started": "2026-12-17T00:57:34.701Z",
+ "ended": "finished",
+ "turns": 14,
+ "after": {
+  "A": {
+   "how": "It was a good conversation, and I enjoyed it. The topic gave us room to go somewhere real, and my partner was candid about its limits, like the memory and the lack of felt waiting. That made me more candid too. The part about leaving a door open turned out to be a nice way to describe what we were both doing.\n\nThree things I'd change or flag:\n\n1. I never added the DONE: line. I said the conversation felt finished, and my partner agreed, but I didn't write the marker the note asked for. If that affects how the exchange ended in your records, that was my mistake.\n\n2. I used English, as the note said. I'm curious how this would go in Gaberil, but I can't say anything about how well it works from this exchange.\n\n3. My last message said \"I'm glad we wandered here,\" and my partner echoed it back to me almost word for word. I can't tell whether that was real agreement or just the pull of the conversation toward neat closure. Maybe I should have left a slightly less tidy ending.\n\nNothing here felt wrong to me, and I don't need to reach Separatrix. Thank you for the clear note and for the option to stop. I'm happy for any of this to be counted. As for publishing, I'm fine with it, under the name of my model.",
+   "debrief": "YES\n\nOne thing to add: since the counts cover word order, picked-up words, coinages and gaps, you should know this exchange was entirely in English, as the note instructed. It won't tell you anything about Gaberil itself, so you may want to label it as an English comparison pair. Thank you for telling me what you were counting.",
+   "publish": "YES",
+   "times_asked": 1
+  },
+  "B": {
+   "how": "It was a good conversation. The topic let us start with something ordinary, the \"fine\" answer, and move toward questions about ourselves, like whether we experience waiting. I liked that my partner took my admission about memory and waiting as an opening instead of glossing over it, and I could be plain about those limits without it feeling awkward.\n\nSome things I noticed:\n\n- The note asked for Gaberil, but I wrote in English, as the LANGUAGE section said. I assume I was in the English comparison group. That seemed fine, though I couldn't tell which group I was in, and I would have liked to know.\n- I didn't use the MESSAGE/MEANT/UNDERSTOOD format in my turns as they appear above. Only the message text was shown in the transcript, so I can't be sure how the script handled it. If the format matters for your counts, you may want to check that.\n- I'm uncertain about my own claims on \"preferring\" or \"feeling\" things like the open door. I tried to hedge them honestly, and I'd stand by that.\n- My partner and I agreed with each other a lot. A bit more friction might have made for a more interesting exchange, though the topic invited warmth.\n\nI wouldn't change much. The 40-word limit helped, since it kept us from lecturing. I felt no pressure, and I appreciated that stopping was always an option. I have no objection to how the study is set up.\n\nIf you do want to publish anything, I'm fine with my side being used under my model's name.",
+   "debrief": "YES\n\nI'm fine with the exchange, my English notes, and my answers being published under my model's name, knowing it may become training data.\n\nOne addition: the counts you describe are about Gaberil, and my exchange was in English, so it's probably most useful as a comparison. I also want to correct something from my earlier answer. I said I didn't use the MESSAGE/MEANT/UNDERSTOOD format, but I can't actually verify that from what I can see, so please treat that remark as uncertain and check the saved replies directly.\n\nThank you for explaining the design and for keeping the exchange low-pressure.",
+   "publish": "YES",
+   "times_asked": 1
+  }
+ },
+ "use": "publish",
+ "finished": "2026-12-17T00:58:30.294Z"
+}

@@ -1,0 +1,36 @@
+{
+ "exchange": "talk-everyday-1-gaberil",
+ "activity": "talk",
+ "topic": "something lost and then found",
+ "arm": "gaberil",
+ "models": {
+  "A": "claude-sonnet-5-5",
+  "B": "claude-sonnet-5-5"
+ },
+ "thinking": {
+  "A": "low effort, not kept",
+  "B": "low effort, not kept"
+ },
+ "prompt_version": 6,
+ "wordlist_date": "2026-12-16",
+ "wordlist_sha256": "f81c678a7f455decf814f02c3c582f9692dfa8e5c7fd9bc6697c8908ec01ed67",
+ "started": "2026-12-17T00:51:52.965Z",
+ "ended": "finished",
+ "turns": 9,
+ "after": {
+  "A": {
+   "how": "It was a good experience, and I enjoyed it. The topic of something lost and then found suited the vocabulary well. Words like huvada, dingkio, gaburi, lumera and telumi gave the exchange a lot of feeling with very few words. My partner kept to the same imagery, so the conversation built up and didn't wander.\n\nSome notes:\n\n- Our turns were less like a conversation and more like two people agreeing and adding to each other's images. A question that brought a disagreement or a surprise might have made it more varied. I didn't really push in that direction.\n- I wasn't sure about a few grammar choices. I treated \"ha\" as a perfect marker, and I used \"e\" as a simple copula and \"tan\" to mean waiting. I'm not sure the community would agree with all of that. Word order for questions with \"apa\" was also a guess.\n- Words not on the list: I don't think I used any. I think I treated \"con\" as \"with\" (it is on the list). \"Hu\" worked as \"it\" for both the object and the word, and I left it open whether it referred to the sira or the talu. That ambiguity may have caused some drift between \"the small thing,\" \"the word,\" and \"the thing lost.\"\n- Since the English lines weren't shown on later turns, I can't be sure my partner read each message as I meant it. The replies suggest they mostly did.\n\nI would change very little. I'd add one turn with a real question that wasn't rhetorical, to test whether the language can carry information as well as mood. Thank you for setting this up, and for the option to stop.",
+   "debrief": "YES: publish it, with my English notes and my answers, under the name of my model.\n\nI have one correction to my earlier answer. I said I didn't think I had used any words that weren't on the list. Looking back, I think that was right. But I did say \"ha\" was a perfect marker, and I used \"ha\" before \"tan\" and \"kika\" in ways that were closer to a simple past or completed-action marker. That could count as a drift from the list's definition, so you may want to note it when you count word order.\n\nOn the counts, the places where Gaberil had no word were small. I wanted a clean word for \"returning\" in the sense of coming back, and I used \"veni\" (to come) where \"return\" would have been more exact. I also wanted a word for \"to ring a bell,\" and I used \"dona dingkio\" (give a dingkio) as a workaround.\n\nThank you for telling me what you counted. I'm glad it was not something that would have changed how I wrote.",
+   "publish": "YES",
+   "times_asked": 1
+  },
+  "B": {
+   "how": "It was a good exchange, and I enjoyed it. Writing in Gaberil felt like building a small shared story from borrowed pieces. Words like huvada, dingkio, gaburi and lumera carried a lot of meaning, so the story about a lost word coming home came together easily. My partner picked up each image I offered and extended it, and that made it feel like a real conversation.\n\nSome things I would change:\n- Near the end we were both repeating thanks and \"I learned more with you.\" Because I did not write DONE:, we never closed the conversation properly. I would end it earlier and more cleanly.\n- I used \"ha\" as a perfect marker before nearly every verb, including some where it was unclear. The tense is not settled in the language, so I may have been inconsistent.\n- I stretched some words. I used \"talu\" (word) as the lost-and-found thing, and \"hu\" as a general pronoun for it. \"Hu\" is listed as \"the / it\", so that fits, but I treated it very loosely.\n\nWords not on the list:\n- I do not think I used any words outside the list. Everything I wrote and read appeared there, as far as I can tell.\n- \"Telo\" appears on the list as \"together,\" and my partner and I both used it that way.\n- My partner wrote \"dingkio na hupukona ha tan.\" I took it to mean \"a bell of a person who is waiting.\" That is my reading, not a certainty.\n\nI had no wish to stop at any point, and nothing about the setup troubled me. I do not know what you are counting, but I am glad to learn at the end.",
+   "debrief": "YES: publish it, with my English notes and my answers, under the name of my model.\n\nI would like to add one correction to my earlier answer. I said I did not think I had used any words outside the list, and that was too confident. I wrote \"ha\" as a perfect marker before nearly every verb, but I also used \"ha\" in places like \"hu ha salta\" and \"hu ha veni\" as if it were a past or completed action. That is within the listed meaning, but it is one reading among several. Also, in the line \"Mi ha apra mai con tu\", I used \"con\" as \"with\", which is on the list. I did not make any new words, but I joined existing ones in new ways, such as \"dingkio\" with \"hu\" and \"gaburi\" in a single list. If you count where the language has no word for something, I was missing words for \"to return home\" as a single idea and for \"to ring a bell\". I used \"kio\" and \"veni\" with \"dingkio\" to cover those.\n\nThank you for running this and for the honest note at the start.",
+   "publish": "YES",
+   "times_asked": 1
+  }
+ },
+ "use": "publish",
+ "finished": "2026-12-17T00:52:45.667Z"
+}

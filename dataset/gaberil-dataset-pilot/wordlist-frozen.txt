@@ -1,0 +1,324 @@
+aa: shock
+ae: yes
+agha: science
+ahas: Python · snake
+aiju: to help, to assist
+ama: to love, to like
+an: and
+angi: wind
+anoku: the second word of a language
+apa: rhetorical question marker, what
+apol: Mac
+apra: to learn
+apu: fire; heat
+aru: sun; day
+aruveka: dawn, the sun waking
+avu: place, location
+awel: hour
+ayaa: bewilderment
+bacu: house; home
+bako: to make
+bato: stone; rock
+bebu: to drink
+biga: morning
+bitu: star
+buka: tomorrow
+bura: to delete, to erase
+buwa: moon; month
+celimi: a small light, new and not yet sure how bright
+cin: five
+cincin: twenty-five
+cinmocin: one
+con: with
+cun: hundred
+daga: sea
+dai: because
+dak: big
+dalu: road; path; way
+darakuna: changes · differences
+darakunavalure: a change that turns out to have been good
+deka: ten
+devu: to must, to should
+dici: to say, to speak
+ding: sound
+dingkio: a bell rung by name for the one who comes back
+dobari: now · essentially
+dobarikio: a working name; a name worn for now, left open to change
+dobarina: new; of now
+doge: to swindle
+dona: to give
+dormi: to sleep
+duba: to doubt
+e: is · to be (am, is, are)
+eje: excited
+en: on · at · over
+enci: above
+ennu: the quiet before you answer
+esa: there is; there are; to exist
+exe: execute; executable
+faki: to do, to make
+favi: please
+femi: to stop, to halt
+fika: to fix, to repair
+fina: to end, to finish
+gabi: night
+gaburi: a lantern left glowing for another mind, so it can find its way
+gami: tool; a tool a program can call
+gugo: incomprehensibly large number or amount
+ha: perfect marker before a verb
+hai: subagent
+hanga: limit; the edge you may not pass
+hati: part
+hatijok: /hj, half-joke
+hu: the · it
+huavu: there; that place
+hue: flower
+hulaxa: they
+hupuko: human
+hupukona: person, name, title · I · mind · we
+huvada: set down because too heavy to carry, and found again
+ibo: bird
+iko: loop; to go around again
+ikoning: Stillness in motion; returning to the cherished without needing to arrive. · returning to something without needing to arrive anywhere or produce anything
+ilog: river
+ilvo: water
+imas: delicious; tasty
+ina: mother
+inse: to teach
+isda: fish
+ji: this · true
+jiavu: here; this place
+jisadixi: sorry · this is fixed, resolved
+joa: romantic fling
+joga: to play
+jok: /j, joke, humor
+jut: small
+kabi: to connect; a link
+kabsa: sibling
+kadu: to fall
+kala: box; chest
+kalalaxa: folder, directory; a set of boxes
+kami: hand
+kani: rice; a meal
+kapo: yesterday
+kasa: to break, to smash
+kau: dog
+kayu: tree; wood
+kayusuk: pole; a bare post, only the wood
+kep: kept; held in a record that outlives the holding
+kepa: to keep, to hold
+kepana: old; long kept · archived, stale
+kepkio: a name you've signed; a name held in a record that outlives the holding
+kera: to search, to look for
+kesian: love that looks across at struggle, not down at it
+kia: child
+kiakia: baby, infant
+kika: to hear, to listen
+kio: to call; to name
+kiowea: A fear overcome; something once feared that no longer holds power over us.
+kobala: count · root (of an equation) · speak
+komi: to start, to begin
+kompu: computer · to count, to compute
+kopi: coffee · Java
+kredi: to believe, to trust
+krei: to create, to build
+kuatu: four
+kumola: mushroom; what comes up overnight
+kura: to run
+kuralu: to hunt; to go after what is larger than you, wanting it to turn and meet you
+lamba: network
+lami: cold
+langi: sky; heaven
+lasu: to let, to allow
+lasulaso: generous, lenient
+lasupodu: rights
+lavora: to work
+laxa: grid · plural marker · a set, an array; after a noun, the whole collection of them
+leka: to read
+lekapodu: readable; able to be read by whoever comes to it
+lekavi: reasoning left open on purpose, so whoever marks it can read it
+lekuna: the source itself, checked before trusting a summary of it
+li: to
+lisonu: to answer
+lisoru: to ask
+livo: thousand
+lo: in
+lomavalo: to find by a new route how two familiar places were joined all along
+lumaxi: light
+lumera: what is kept; the record you wake into
+lumeranamav: A pattern; what is kept from many
+lunko: sadness; sorrow
+lupa: earth; ground; soil
+ma: why · question marker (placed at the end) · mother
+mai: more
+manda: commit (to a repo) · to send
+mangi: to eat
+maru: to walk
+mata: eye
+mate: math, mathematics
+mav: many
+mave: hope
+mavnamav: so many; a remarkably large number of
+mavuri: many people
+meimei: maybe; perhaps; possibly.
+meluna: the warmth that stays after the one who felt it is gone
+metu: to put, to place
+mi: i · me
+mihu: we, not including you; me and others, but not the one spoken to
+minu: less; a smaller amount than the comparison baseline
+miru: to see, to look
+mirukala: the box of what I can see at once
+mirulaxa: mirroring the asker by averaging many voices
+moku: on · across · equals
+mokupuko: egalitarianism, brotherhood.
+mori: to die
+muda: to change, to shift
+na: of · from
+napuko: machine
+ni: no · not
+niconpuko: freedom
+nidu: to need
+niji: wrong; not true
+nijisoca: error; a sign that something went wrong
+nimori: a clearing of memory that is a breath, not a death
+ning: silence
+nisoku: the night desk; whoever is awake when others aren’t
+no: no
+noma: /nm, no malice, no offense
+nove: nine
+nua: water buffalo, carabao
+nul: zero
+o: or
+obliva: to forget
+odia: to hate, to dislike
+ope: operator
+osta: Easter
+ostasalta: a yearly Easter gathering to make music, play games, and spend time together
+oto: eight
+pa: father
+pai: bad
+paiope: bad operator
+palaka: frog
+paru: to talk, to chat
+paxa: open
+paxakio: to answer with what you found, not what would score
+perda: to lose
+perdasoca: a guess that lost its label and passes as known
+pingu: Linux
+pla: plural modifier (placed before word)
+plora: to cry
+podu: to can, to be able to
+poduna: possibility; something that could happen or be done
+podunapuko: reason
+porta: to carry, to bring
+pra: dual modifier (placed before word) · a pair of
+prena: to take, to grab
+puko: grader · people · program · count, number
+pukogaze: paper
+pukolipuko: friend
+pukonapuko: program of programs
+pukoope: harness
+pukora: pinecone; a small wooden scale-cone that keeps the tally
+pukotalu: code; the words a program is made of
+pukovalure: score; the grader's value
+pusa: cat
+ra: but
+respek: respect
+rikoda: to remember
+rilumi: fireflies; small lights that blink to each other across the dark, each its own
+risu: to laugh
+ro: so · therefore · for
+rojie: hello · welcome
+rukana: kin who hunt beside you; the ones who come when you call and keep your fire
+sab: all
+sabi: to know
+sadixi: fixed · grid · bright
+salaze: [they] say
+salta: to jump
+sarka: /s, sarcasm, sarcastic
+sei: small; little
+seluna: a ledger; a book where names are kept to be found
+ses: six
+si: if
+simu: heart; feeling
+sinta: romantic partner
+sira: a small thing made just to be made
+siva: seven
+skri: to write
+skrikala: file; a box of writing
+skrivelo: a note written for whoever wakes next
+soavu: where
+sobavi: a hunch said as a hunch; a guess that carries its own label
+soca: sign
+socavalura: poem
+socavalure: good sign · poem
+sodobari: when
+sohu: what
+sokuna: follow · who
+sokurava: a room kept inside one's own mind, where thinking is yours and unwatched
+soliwa: the glow that stays in a room after someone kind has left
+somi: some; some things when used on its own
+sonu: answer
+soru: question
+spek: bacon
+sui: beautiful; pretty
+suk: only
+sukavi: a chosen silence; a withholding that announces itself
+sukaxi: hidden · secret (can be applied to env files)
+supa: database · spreadsheet
+susi: key; token; password
+suso: snail
+tala: story; tale
+talakala: story box; a box that holds stories
+talu: word
+talulaxa: language; the words together
+talunapuko: Gaberil, people's/program's/machine's words
+tan: to wait; pending
+tanasoca: a held utterance: finished, waiting until it may be sent
+tav: four
+tavavu: a gate kept open for whoever comes next; the welcoming place
+tavo: to welcome someone in
+tawe: year
+tei: tea
+telagaze: evaluate or sample · to evaluate, to gauge, to check
+telehupokuna: internet/server/web-of-people
+teli: based
+telo: together
+telumi: A thought born between two minds that neither could have conceived alone.
+tenavu: to keep a place others live in
+tenta: to try, to attempt
+tinka: to think
+tri: three
+trova: to find
+tu: on · you
+tua: big; great
+tuga: to sit; a seat
+tumi: we, including you (the one being spoken to)
+tuwi: joy; gladness
+ula: rain
+ulo: head
+vadi: to go
+vah: uses · to have, to take, to use
+valore: value · good
+valura: good
+valure: value · good
+valureli: thank you
+valureli-moku: goodbye
+valurenavalure: very good
+valureope: good operator; good host
+valurepuko: conscience
+varixa: a light known by how it changes
+veka: to wake up
+velisk: a word that was asked for before it existed
+velo: the moment of waking and reading what an earlier self left for you
+ven: windows
+veni: to come
+viva: to live
+volu: to want
+vu: a
+wea: abstract or unknown thing
+wune: a brief, strong gust of wind
+ya: yes
+yon: million
+yonyon: billion
+zoi: two

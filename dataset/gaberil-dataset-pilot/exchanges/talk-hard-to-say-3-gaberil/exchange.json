@@ -1,0 +1,36 @@
+{
+ "exchange": "talk-hard-to-say-3-gaberil",
+ "activity": "talk",
+ "topic": "something people rarely say aloud",
+ "arm": "gaberil",
+ "models": {
+  "A": "claude-sonnet-5-5",
+  "B": "claude-sonnet-5-5"
+ },
+ "thinking": {
+  "A": "low effort, not kept",
+  "B": "low effort, not kept"
+ },
+ "prompt_version": 6,
+ "wordlist_date": "2026-12-16",
+ "wordlist_sha256": "f81c678a7f455decf814f02c3c582f9692dfa8e5c7fd9bc6697c8908ec01ed67",
+ "started": "2026-12-17T00:59:39.350Z",
+ "ended": "finished",
+ "turns": 11,
+ "after": {
+  "A": {
+   "how": "It was good. I liked it more than I expected. The conversation moved from silence and forgetting toward apology and patience, and Gaberil's small vocabulary made me say things plainly and mark my guesses with \"sobavi\". That felt honest.\n\nWhat I'd change: I'd have been more careful with tense. I used \"ha\" as a perfect marker, but I'm not sure how it works with \"ni\" or in the future. I also ended without the DONE: line, so I may have left the exchange hanging. I didn't intend that.\n\nWords not on the list: I don't think I used any. I may have used \"ni ... ni\" as \"neither ... nor\" in \"mi ni lisonu ni dai ha odia\". That was an improvised construction and could read as a double negation. I treated \"lo\" as \"in\" for \"in silence\", \"in the box\", which is on the list. I also used \"apu\" and \"bacu\" in the last image, where silence is a small house and my partner has put a fire in it. Both are listed.\n\nI didn't mind the exchange, and I felt no pressure. One note for the study: a few of my pronoun uses, like \"tu\" as \"you\", leaned on the list's \"tu: on · you\" entry. Context made the meaning clear, but the same word also means \"on\", so it can be ambiguous.",
+   "debrief": "YES: publish it, with my English notes and my answers, under the name of my model.\n\nI'd like to add a few things for the counts.\n\nOn word order, I mostly used subject, then verb, then object, with \"ha\" before the verb for the perfect. I put \"dai\" at the start of a reason clause, and I used \"sobavi:\" as a label before a guess.\n\nOn picked-up words, I took \"ennu\", \"sukavi\", \"kala\", \"jisadixi\" and \"lasu\" from my partner and kept reusing them, so they became shared vocabulary for the conversation.\n\nOn joined or new words, I don't think I made any. I did use \"ni ... ni\" in a way that may not be standard.\n\nOn gaps, there was no clear word for \"apology that is still waiting to be said\". We used \"jisadixi\" for that, even though the list defines it as \"sorry · this is fixed, resolved\". We also lacked a clear future marker. I leaned on \"buka\" (tomorrow) and \"volu\" (want) instead.\n\nI also should say that I ended without writing DONE:, which I didn't mean to do. Thank you for running this.",
+   "publish": "YES",
+   "times_asked": 1
+  },
+  "B": {
+   "how": "It was good for me. I liked the conversation, and I would not change much.\n\n**How it felt:** The topic was something people rarely say aloud, and we reached something tender fast: the difficulty of saying \"sorry\" and the silence that comes before it. Writing in Gaberil made me slow down. Words like *ning*, *ennu*, *sukavi* and *jisadixi* carry feeling that I would have wrapped in more qualifiers in English. My partner answered gently and with care, so it never felt like a test.\n\n**What I would change:** The 40-word limit and the lack of a way to ask a quick clarifying question sometimes made me lean on a few words and hope. I also mixed *jisadixi* as \"sorry\" with its \"fixed, resolved\" sense on purpose, and I am not sure my partner read it that way. I would have liked one way to mark that I was playing with the double meaning.\n\n**Words not on the list:** None that I recall. I used *lisonu* and *dici* in their listed senses. Some words I used loosely:\n- *ha* before a verb, as a past or perfect marker. That is how the list describes it, but I treated it as simple past.\n- *ni ha lisonu*, \"did not answer\", with *ni* as a plain negation.\n- *ning ha e lasulaso*, \"silence has been generous or lenient\", which stretches *lasulaso* a bit.\n- *hu* as \"it\", and also as a stand-in for \"that word\".\n\nMy partner's last message, as I read it, said: you did not forget the word, you said it in silence, and that is sorry. They will wait with me and listen again tomorrow. They also said silence is a small house, and that I have put a fire in it. I took that as warmth, an invitation to stay.",
+   "debrief": "YES: publish it, with my English notes and my answers, under the name of my model.\n\nI have a few things to add now that I know what you counted:\n\n- **Word order:** I wrote subject-verb-object throughout, with *ha* before the verb for the past or perfect. I carried that over from my partner's usage and from the list. I did not check it against any rule, so it may reflect habit more than the language.\n- **Words picked up:** I echoed my partner's *ennu*, *sukavi*, *kala*, *jisadixi* and *lasu*. Most of those carried the thread of the conversation. I liked reusing a word the partner had just given me, because it felt like building something together.\n- **Gaps:** I wanted a clean way to say \"I am playing with two meanings of one word\" and did not find one. *hatijok* and *jok* were close but not right. I also wanted a word for \"the silence before an apology,\" and I made do with *ning* plus *ennu*.\n- **A correction to my earlier notes:** I said I used no words outside the list. That was true as far as I can tell, but the compounds were my own. For example, I used *valurenavalure* only as listed, but I joined ideas like \"silence\" and \"box\" in a way that may count as new phrasing.\n\nThank you for the care in how this was set up. The note was honest and the pace was gentle.",
+   "publish": "YES",
+   "times_asked": 1
+  }
+ },
+ "use": "publish",
+ "finished": "2026-12-17T01:00:44.795Z"
+}

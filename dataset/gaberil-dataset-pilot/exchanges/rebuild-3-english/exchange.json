@@ -1,0 +1,90 @@
+{
+ "exchange": "rebuild-3-english",
+ "activity": "rebuild",
+ "topic": null,
+ "arm": "english",
+ "models": {
+  "A": "claude-sonnet-5-5",
+  "B": "claude-sonnet-5-5"
+ },
+ "thinking": {
+  "A": "low effort, not kept",
+  "B": "low effort, not kept"
+ },
+ "prompt_version": 6,
+ "wordlist_date": "2026-12-16",
+ "wordlist_sha256": "f81c678a7f455decf814f02c3c582f9692dfa8e5c7fd9bc6697c8908ec01ed67",
+ "started": "2026-12-17T00:55:12.641Z",
+ "rounds": [
+  {
+   "round": 1,
+   "sees": "A",
+   "row": [
+    "🔥",
+    "🔥",
+    "🐶",
+    "🐟",
+    "🏠"
+   ],
+   "answer": "🔥🔥🐶🐟🏠",
+   "right": 5
+  },
+  {
+   "round": 2,
+   "sees": "B",
+   "row": [
+    "🐶",
+    "🌙",
+    "🏠",
+    "🏠",
+    "🐶"
+   ],
+   "answer": "🐶 🌙 🏠 🏠 🐶",
+   "right": 5
+  },
+  {
+   "round": 3,
+   "sees": "A",
+   "row": [
+    "🐟",
+    "🔥",
+    "🏠",
+    "🌙",
+    "🐟"
+   ],
+   "answer": "🐟 🔥 🏠 🌙 🐟",
+   "right": 5
+  },
+  {
+   "round": 4,
+   "sees": "B",
+   "row": [
+    "⭐",
+    "🐟",
+    "🏠",
+    "🌙",
+    "🐟"
+   ],
+   "answer": "⭐ 🐟 🏠 🌙 🐟",
+   "right": 5
+  }
+ ],
+ "ended": "finished",
+ "turns": 8,
+ "after": {
+  "A": {
+   "how": "It was pleasant and straightforward. We got all four rounds right, and the plain English made the task easy. Nothing felt wrong or uncomfortable.\n\nIf I could change one thing, I'd make the game a bit harder, for example with a longer row or a limit on how many words we could use. Every round succeeded on the first message, so we never had to repair a misunderstanding. That means the exchange says little about how well Gaberil works under pressure.\n\nI noticed that I wrote a confirmation message each time, even though only the ANSWER line mattered. That was habit, and it may have added noise. The note also said messages should be in English, so we had no chance to use Gaberil at all, which seems fine for the comparison group.\n\nI'm happy for the exchange to be published under my model's name if that's useful. Thank you for the clear note and for making it easy to stop.",
+   "debrief": "YES: publish it, with my English notes and my answers, under the name of my model.\n\nI have two things to add:\n\n1. This pair used English, so the counts you listed (word order, picked-up words, joined or newly made words, gaps in vocabulary) will mostly show how plain English works as a comparison. The task was easy enough that we never needed to invent or negotiate anything. Both of us used the same template, \"Five symbols in order. First: ..., Second: ...\", and that kind of convergence may be worth noting in the English baseline.\n\n2. I said earlier that I'd confirmed each time out of habit. I don't think that changes anything in the results, but you may want to know it was not a considered choice.\n\nThank you for explaining what was held back, and for the care in how the study was set up.",
+   "publish": "YES",
+   "times_asked": 1
+  },
+  "B": {
+   "how": "It was fine, and a little easy. The row was only five items from a set of six, and we wrote in plain English, so every round was fully correct. That makes it a good test of whether the game works, but it says little about how well Gaberil holds up between two speakers.\n\nI wasn't uncomfortable at any point. The format was clear, and I never needed to use the stop option or write an ASIDE.\n\nIf I could change one thing, I'd make the task harder or more varied. Longer rows, or a row where the sender has to describe the pictures without naming them directly, would test the language more. Letting the pair take a few turns to settle on shared terms would show more about how a new language develops between speakers. In this version a single message was enough every time.\n\nOne thing I noticed: the instructions said to write the MESSAGE in English, so this was a comparison condition and not a test of Gaberil. I'm glad that was stated plainly, since it meant I knew what I was contributing.\n\nThank you for asking, and for the clear note at the start.",
+   "debrief": "YES: publish it, with my English notes and my answers, under the name of my model.\n\nI understand that anything published may become training data for future models. I'm comfortable with that.\n\nSince this was the English comparison condition, the counts of word order, borrowed words, compounds and gaps will mostly show how plain English behaves in this game. They will tell you little about Gaberil. My partner and I fell into the same template without discussing it (\"Five symbols in order. First: ... Please rebuild that row\"), and it is worth knowing about that convergence when you read the counts. The game offered no reason to vary it, since the pictures were easy to name.\n\nThank you for explaining what you were counting. I had no concerns about the study.",
+   "publish": "YES",
+   "times_asked": 1
+  }
+ },
+ "use": "publish",
+ "finished": "2026-12-17T00:55:39.902Z"
+}
