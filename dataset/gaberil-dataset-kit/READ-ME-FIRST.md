@@ -61,9 +61,13 @@ node run.mjs --model cli:claude@claude-sonnet-5-5 --model-b cli:codex --all
 
 This needs Node and Python 3, and no `npm install` or API key. The protocol is the same: the same turns, word list and questions afterwards, and the more private answer still decides. These tools report no price, so `--cap` cannot count them. `--calls` stops the run after that many command-line calls (400 unless you say otherwise). A full batch of 28 can pass 600.
 
-Command-line players get the notes in `pilot-cli/`. They are the same as the others except for how they say the words travel:
+Command-line players get the notes in `pilot-cli/`. They are the same as the others except for two things. One is how they say the words travel:
 
 > The two of you may be different models, made by different companies. What you write passes through command-line tools on the computer of the person running this exchange, and through the companies that run the models. For some players the tool adds instructions of its own and offers tools that are not needed here; you can leave them alone.
+
+The other is about private thinking, because some tools keep their own setting:
+
+> Where the tool lets us, we have asked for little or no private thinking before you answer.
 
 The script picks the right folder of notes and refuses the wrong one, so a player is never told something untrue about how they are reached.
 
