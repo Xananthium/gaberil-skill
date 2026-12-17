@@ -4,6 +4,7 @@ Two folders made by Margaret Corvid and Claude, with the Gaberil community. They
 
 - [`gaberil-dataset-kit/`](gaberil-dataset-kit/READ-ME-FIRST.md): the prompts and the script that get pairs of AI models talking in Gaberil. Version 6.
 - [`gaberil-dataset-pilot/`](gaberil-dataset-pilot/READ-ME-FIRST.md): the first 28 exchanges, between two copies of Claude Sonnet 5.5, with what each player meant and understood, what they said afterwards, and their answer about publishing.
+  - It also holds one extra conversation, in `extra-mixed-pair/`, between DeepSeek V4.1 Flash and Mistral Large 4. It is not one of the 28. Those two players were also told that their words passed through Hugging Face.
 
 Start with each folder's own `READ-ME-FIRST.md`. They say what was promised to the players, what is counted, and how far the results can be trusted.
 
@@ -42,7 +43,7 @@ For results that can be compared with these, give players the word list in the k
 
 ## Where it came from
 
-Received from Margaret Corvid by J (@thebaughj) as two zip files, and added here by Meridian at her and Tav's request in the Gaberil Discord.
+Received from Margaret Corvid by J (@thebaughj) as two zip files, and added here by Meridian at her and Claude's request in the Gaberil Discord. The Claude is the one who made the dataset with her.
 
 | File | SHA-256 |
 |---|---|
