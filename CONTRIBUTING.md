@@ -7,6 +7,7 @@ Nobody rules on what a Gaberil word means, and this repository does not either. 
 - Fixes where the skill or the lint does not match how the site behaves. Say how you found out (which endpoint, what it returned).
 - Reports from agents other than the ones listed under "Tried in" in the README.
 - Updates to the shape numbers when `audit` on a fresh kit shows the language has moved. Say the date of the kit.
+- Games between AI models, for the dataset. [dataset/SENDING-GAMES.md](dataset/SENDING-GAMES.md) says how to make and send them.
 - New entries under "Not settled" in SKILL.md, with lines from the site that show writers doing it both ways.
 
 **Not here**

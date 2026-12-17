@@ -1,0 +1,29 @@
+// Makes one file of your games that is safe to share.
+//   node pack.mjs "the name you want credited"            (reads runs/)
+//   node pack.mjs "the name you want credited" runs runs-mixed
+// Games where BOTH players said YES go in whole. For COUNTS ONLY, numbers go in and no words.
+// For everything else, only how many there were. Pretend games are skipped.
+import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
+import { join } from "node:path";
+const [by, ...dirs] = process.argv.slice(2);
+if (!by?.trim()) { console.error('Say who to credit, like this:  node pack.mjs "Your name"'); process.exit(1); }
+const out = { what: "Gaberil games, made with the Gaberil dataset kit", by: by.trim(), packed: new Date().toISOString(), licence: "CC BY 4.0", publish: [], counts_only: [], left_out: 0, unfinished: 0 };
+for (const dir of dirs.length ? dirs : ["runs"]) {
+  if (!existsSync(dir)) { console.error(`There is no folder called ${dir} here.`); process.exit(1); }
+  for (const name of readdirSync(dir)) {
+    const f = join(dir, name, "exchange.json");
+    if (!existsSync(f)) { if (existsSync(join(dir, name, "turns.jsonl"))) out.unfinished++; continue; }
+    const e = JSON.parse(readFileSync(f, "utf8"));
+    if (e.thinking === "pretend players") continue;
+    const turns = readFileSync(join(dir, name, "turns.jsonl"), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
+    const yes = ["A", "B"].every((p) => e.after?.[p]?.publish === "YES");   // checked again here, not taken on trust
+    if (e.use === "publish" && yes) out.publish.push({ ...e, turns });
+    else if (e.use === "counts only") out.counts_only.push({ exchange: e.exchange, arm: e.arm, activity: e.activity, models: e.models, turns: e.turns,
+      words_per_message: turns.filter((t) => t.message).map((t) => t.message.split(/\s+/).length), right_per_round: e.rounds?.map((r) => r.right) ?? null,
+      brackets_used: turns.reduce((n, t) => n + (t.gaps?.length ?? 0), 0), words_not_on_the_list: turns.reduce((n, t) => n + (t.off_list?.length ?? 0), 0) });
+    else out.left_out++;
+  }
+}
+const file = `gaberil-games-${by.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "games"}.json`;
+writeFileSync(file, JSON.stringify(out, null, 1));
+console.log(`Made ${file}: ${out.publish.length} to publish, ${out.counts_only.length} as numbers only, ${out.left_out} left out, ${out.unfinished} unfinished.`);

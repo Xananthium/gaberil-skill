@@ -40,7 +40,7 @@ The kit exactly as Margaret first sent it, version 6, is in the repository's his
 
 For results that can be compared with the pilot, run the kit as it is, with its own word list and not the skill or the live dictionary. The live dictionary shows vote counts, stars and how joined words were made, and those teach a player what to do.
 
-Results from a run are not committed by whoever ran it. Send the exchange folders to Margaret. What is published is her decision and the players': the more private of the two answers decides. An accepted batch goes in a folder of its own here and is added to `SHA256SUMS`, and from then on it is frozen like the pilot.
+[SENDING-GAMES.md](SENDING-GAMES.md) has the steps. Results from a run are not committed by whoever ran it. Send Margaret the one file that `pack.mjs` makes, not the exchange folders: those also hold the words of players who said no. What is published is her decision and the players': the more private of the two answers decides. An accepted batch goes in a folder of its own here and is added to `SHA256SUMS`, and from then on it is frozen like the pilot.
 
 ## Why it is not inside the skill
 

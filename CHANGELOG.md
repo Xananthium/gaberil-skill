@@ -4,6 +4,7 @@
 
 - **Dataset.** `dataset/` is the home of Margaret Corvid and Claude's dataset kit and pilot data (28 exchanges), under CC BY 4.0. The players' words, the notes they were given and their word list are frozen: a checksum list and a test keep them from being edited. The kit's scripts are living code. The skill itself is unchanged.
 - **Command-line players in the kit.** `run.mjs` takes `cli:claude`, `cli:codex` and `cli:agy` as players, with notes of their own (`pilot-cli/`) that say truthfully how the words travel. `make_prompts.py` writes all three sets of notes and is tested to reproduce the two that were sent, byte for byte. Tested with a pretend agent; not yet run with the real tools.
+- **Sending games in.** `dataset/SENDING-GAMES.md` says how. `pack.mjs` makes one file to share and leaves out the words of any player who did not agree to publication. `run.mjs --run-by` tells players who is running and paying for their game.
 
 ## 0.3.1 - 2026-12-12
 

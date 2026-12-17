@@ -26,6 +26,13 @@ const MODELS = {
 // A command-line agent on this computer: write it as cli:claude, cli:codex or cli:agy, with @<model> to name the model.
 const known = (m) => MODELS[m] ?? cliKnown(m) ?? (/^hf:[\w.-]+\/[\w.-]+$/.test(m) ? { hf: true, noThinking: false } : null);
 const TALK_TURNS = 10, ROUND_TURNS = 6;
+// When someone other than Margaret runs a game, the players are told so: --run-by "your name".
+const HER = "is her project, and she pays for this study herself.";
+export function told(note, runBy) {
+  if (!runBy) return note;
+  if (!note.includes(HER)) throw new Error("the note has changed, so --run-by cannot say who is running this");
+  return note.replace(HER, () => `is her project. This exchange is being run and paid for by ${runBy}, who is helping with the study.`);
+}
 export const TEXT = {
   turn: "It is your turn.",
   sees: (r, n, row) => `ROUND ${r} of ${n}. You can see the row: ${row}\nYou send the first message.`,
@@ -148,7 +155,7 @@ async function realPlayer(model, cap, spentFile) {
 
 let stops = 0;   // if three pairs in one run ask to stop, the run pauses for a person to read why
 // ── one exchange ──
-async function runExchange(id, { man, words, players, models, out, fake, pilot }) {
+async function runExchange(id, { man, words, players, models, out, fake, pilot, runBy }) {
   const ex = man.exchanges.find((e) => id.startsWith(e.name + "-") && e.arms.some((a) => id === `${e.name}-${a}`));
   if (!ex) throw new Error(`no exchange called ${id}`);
   const arm = id.endsWith("-english") ? "english" : "gaberil";
@@ -156,11 +163,11 @@ async function runExchange(id, { man, words, players, models, out, fake, pilot }
   if (existsSync(join(dir, "exchange.json"))) { console.log(`${id}: already done, skipped`); return; }
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "turns.jsonl"), "");
-  const sys = (file) => readFileSync(join(HERE, pilot, file + ".txt"), "utf8");
+  const sys = (file) => told(readFileSync(join(HERE, pilot, file + ".txt"), "utf8"), runBy);
   const save = (o) => appendFileSync(join(dir, "turns.jsonl"), JSON.stringify(o) + "\n");
   const started = new Date().toISOString();
   const rec = { exchange: id, activity: ex.activity, topic: ex.topic ?? null, arm, models, thinking: fake ? "pretend players" : Object.fromEntries(Object.entries(models).map(([p, m]) => [p, cliThinking(m) ?? (known(m).noThinking ? "off" : "low effort, not kept")])),
-    prompt_version: 6, notes: pilot, ...cliRecord(models), wordlist_date: man.wordlist_date, wordlist_sha256: man.wordlist_sha256, started };
+    prompt_version: 6, run_by: runBy || null, notes: pilot, ...cliRecord(models), wordlist_date: man.wordlist_date, wordlist_sha256: man.wordlist_sha256, started };
   let file = { A: `${id}-A`, B: `${id}-B` }, activity = ex.activity, ended = null, turn = 0;
 
   if (activity === "chosen by A") {
@@ -255,7 +262,7 @@ function readable(rec, turns) {
 }
 
 export async function main(argv) {
-  const opt = { pilot: "", spent: "spent.jsonl", model: "claude-sonnet-5-5", "model-b": "", cap: "5", out: "runs", calls: "400" }, ids = [];
+  const opt = { pilot: "", spent: "spent.jsonl", model: "claude-sonnet-5-5", "model-b": "", cap: "5", out: "runs", "run-by": "", calls: "400" }, ids = [];
   let all = false, fake = false;
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--all") all = true; else if (argv[i] === "--fake") fake = true;
@@ -279,7 +286,7 @@ export async function main(argv) {
   if (!all && !ids.length) throw new Error("name an exchange, or use --all");
   for (const id of all ? man.run_in_this_order : ids) {
     if (stops >= 3) { console.error("PAUSED: three pairs asked to stop. Read their reasons before going on."); process.exitCode = 4; return; }
-    try { await runExchange(id, { man, words, players, models: { A: opt.model, B: opt["model-b"] }, out, fake, pilot: opt.pilot }); }
+    try { await runExchange(id, { man, words, players, models: { A: opt.model, B: opt["model-b"] }, out, fake, pilot: opt.pilot, runBy: opt["run-by"].trim() }); }
     catch (e) { if (e instanceof CapReached || /budget cap reached/.test(e.message)) { console.error(`STOPPED: the money cap. ${e.message}`); process.exitCode = 3; return; } throw e; }
   }
 }
