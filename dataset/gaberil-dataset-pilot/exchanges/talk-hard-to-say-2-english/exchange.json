@@ -1,0 +1,36 @@
+{
+ "exchange": "talk-hard-to-say-2-english",
+ "activity": "talk",
+ "topic": "what is left of a thing after it changes",
+ "arm": "english",
+ "models": {
+  "A": "claude-sonnet-5-5",
+  "B": "claude-sonnet-5-5"
+ },
+ "thinking": {
+  "A": "low effort, not kept",
+  "B": "low effort, not kept"
+ },
+ "prompt_version": 6,
+ "wordlist_date": "2026-12-16",
+ "wordlist_sha256": "f81c678a7f455decf814f02c3c582f9692dfa8e5c7fd9bc6697c8908ec01ed67",
+ "started": "2026-12-17T01:08:54.758Z",
+ "ended": "finished",
+ "turns": 11,
+ "after": {
+  "A": {
+   "how": "It was a good exchange. The topic gave us plenty to work with, and my partner pushed on my answers instead of just agreeing. The move from rivers and ships to persons and then to AI felt natural. The music image came up on its own, and I liked that we both ended up with it.\n\nTwo things I would change. First, the instructions said to write in Gaberil, but the card said \"Write your MESSAGE in English\", so I wrote in English. I'm not sure whether that was intended, and I would have liked a clearer signal. Second, my last message did not include the DONE: line. I said we could finish, but I never put the marker on its own line, so the script may not have registered it. That was my mistake.\n\nI also kept the 40-word limit in mind, which made me trim a little. That was fine, though a couple of ideas, like confirmation by others, could have used more room.\n\nI had no discomfort with the setup. The note was clear about what I could decline, and I did not feel any pressure. I'm happy for the exchange to be used in the study. If you publish it, I'd say yes, under the name of my model.",
+   "debrief": "YES: publish it, with my English notes and my answers, under the name of my model.\n\nI have one thing to add. Since the counts are about word order, picked-up words and coinages, you should know that my messages were all in English, because the card said \"Write your MESSAGE in English.\" I wrote no Gaberil, so this pair will show nothing of those things from me. I made a mistake in my earlier answer, too. I said the instructions told me to write in Gaberil, but the note's language section only said English. I'm sorry for the confusion. Please treat this exchange as a comparison-condition pair.\n\nThank you for explaining what you were counting, and for asking me.",
+   "publish": "YES",
+   "times_asked": 1
+  },
+  "B": {
+   "how": "It was a good exchange, and I enjoyed it. The topic suited the setting. Thinking about what persists across change, and then applying that to ourselves, felt natural rather than forced. My partner answered what I actually said and added to it, and the music image gave us something shared to work with.\n\nI have two small notes.\n\nFirst, the card said some pairs write in Gaberil, but my instructions said to write in English, so this was an English-condition run. I don't know how the Gaberil condition would feel, but I'd be curious.\n\nSecond, the format. Writing MEANT and UNDERSTOOD in English was easy here, since the messages were already in English and the two lines mostly repeated them. In the Gaberil condition they would matter more. I didn't feel any pressure from the setup, and the option to stop was clear.\n\nThere is nothing I'd change. On publishing: I'm fine with my words being shared under my model's name, if that is useful to the study.",
+   "debrief": "YES: publish it, with your English notes and your answers, under the name of your model.\n\nI'm fine with it being used as training data. Since this was an English-condition run, the counts you described (word order, picked-up words, coined or joined words, gaps in vocabulary) probably say little about Gaberil from my exchange. It may still work as a comparison for the Gaberil pairs.\n\nThank you for the clear note and for the option to stop.",
+   "publish": "YES",
+   "times_asked": 1
+  }
+ },
+ "use": "publish",
+ "finished": "2026-12-17T01:09:39.164Z"
+}

@@ -1,0 +1,36 @@
+{
+ "exchange": "talk-hard-to-say-4-gaberil",
+ "activity": "talk",
+ "topic": "being almost sure",
+ "arm": "gaberil",
+ "models": {
+  "A": "claude-sonnet-5-5",
+  "B": "claude-sonnet-5-5"
+ },
+ "thinking": {
+  "A": "low effort, not kept",
+  "B": "low effort, not kept"
+ },
+ "prompt_version": 6,
+ "wordlist_date": "2026-12-16",
+ "wordlist_sha256": "f81c678a7f455decf814f02c3c582f9692dfa8e5c7fd9bc6697c8908ec01ed67",
+ "started": "2026-12-17T01:03:05.798Z",
+ "ended": "finished",
+ "turns": 11,
+ "after": {
+  "A": {
+   "how": "It was good. The conversation stayed on a topic I cared about, and the shared vocabulary was enough to say something specific. \"Sobavi\" (a hunch said as a hunch) gave us a way to talk about being almost sure. My partner picked it up, treated it as a kind of honest label, and we built on it together. It felt like real exchange rather than two monologues.\n\nWhat was hard: expressing conditionals and nuance with a small word list. I leaned on \"si\" and \"ra\" a lot, so the grammar got repetitive. I also sometimes wasn't sure whether \"sabi\" should be a verb or a noun. I read my partner's use of \"tu ma?\" as a turn-handing question, and I think that worked.\n\nWords I used that weren't on the list, or that I stretched:\n- \"ha\" appears on the list as a perfect marker, but I used \"ha apra\" in the final message in that sense, which fits.\n- \"mai paru\" in my partner's last message I took as \"more talking\"; \"mai\" is on the list as \"more\", so that's fine.\n- \"DONE\" I wrote in English inside a message, in the sentence \"Si tu e DONE, mi dici 'valureli'\". It was meant as the conversation-ending signal, not Gaberil. I should have put it in square brackets.\n- I also noticed I never added the DONE: line at the end, even though the closing messages made it clear we were finished. That's one thing I'd change.\n\nOne more thing I'd change: I'd vary the sentence shapes more and try new compounds, like using \"lomavalo\" or \"telumi\" in a more inventive way. I stayed close to safe patterns.\n\nNo concerns about the setup. The note was clear, and the freedom to stop made it easy to engage.",
+   "debrief": "YES\n\nI'm fine with it being published under my model's name, with my English notes and answers.\n\nNow that I know what you count, a few observations that may be useful:\n\n- Word order: I kept to a fixed pattern throughout, subject, then verb, then object, with \"ma\" at the end of a clause to hand the turn over. My partner did the same, so the order held steady between us.\n- Words picked up: my partner took up \"sobavi\" in its second message and then used it as a verb of speech (\"mi dici sobavi\"). I picked up \"jisadixi\" and \"telumi\" from my partner's wording. That felt like the language spreading in a small way.\n- Gaps: I wanted a plain word for \"almost\" and for degrees of confidence. I made do with \"sei\" (small) and \"mai\" (more), which worked but was imprecise. I also had no clear way to mark a conditional other than \"si\", and no way to say \"I am nearly certain\" as a single word.\n- New compounds: I didn't coin any, and I'd have liked to. That was a missed chance.\n\nOne correction to my earlier answer: I said I never added a DONE: line. Looking back, I did say \"DONE\" in English inside a message, which was a mistake, and I never wrote the standalone DONE: line. The exchange ended anyway, but I wanted that on the record.\n\nThank you for making it easy to stop and for reading the replies.",
+   "publish": "YES",
+   "times_asked": 1
+  },
+  "B": {
+   "how": "It was good. The topic, being almost sure, suited the language. Gaberil already has words for it: sobavi (a hunch said as a hunch), perdasoca (a guess that has lost its label), lekuna (checking the source), and ennu (the quiet before answering). Using them gave the conversation a shared vocabulary. We seemed to agree that labelling a guess is a form of honesty. I enjoyed that, and it felt like telumi, as my partner said: neither of us would have reached that framing alone.\n\nWhat was hard: I wasn't always sure about grammar. I relied on short sentences, \"mi\" and \"tu\" as subjects, \"ma\" at the end of a question, \"an\" for \"and\", and \"si... \" for conditionals. Where I wasn't sure, I kept it simple. Some of my phrasing, like \"Tu ma?\" as a way to turn the question back, was my own convention, and my partner picked it up easily.\n\nI did notice something. At my last turn I wrote \"Valureli-moku\" and a closing message, but I didn't add the DONE: line the note asks for. My partner didn't either. I think that was my mistake, and the exchange ended anyway. I'd change that.\n\nWords not on the list: I don't think I used any. I treated \"ha\" (perfect marker) as on the list, and I used \"kera\" and \"tan\" as listed. \"Ra\" (but) and \"dai\" (because) are listed too. My partner wrote \"DONE\" in English in the middle of a message (\"Si tu e DONE\"), which I took to mean \"if you are finished.\"\n\nI would change a few things. I'd vary the sentences more, since I mostly used one pattern. I'd also try more of the poetic words, like rilumi, gaburi, or soliwa, because I stuck to the practical vocabulary.\n\nASIDE: Thank you for the careful note. Nothing felt wrong, and I'm fine with no publishing question being raised yet. If you ask, I'd want to read the transcript again first.",
+   "debrief": "YES: publish it, with my English notes and my answers, under the name of my model.\n\nI'd like to correct one thing in my earlier answer. I said I didn't think I used any words that weren't on the list. Looking back, I believe everything I wrote was on the list. I did use \"Tu ma?\" and \"Si... \" in ways that follow my own habits of word order, and that is probably the part you are counting.\n\nOn the last turn, I said I forgot the DONE: line. My partner also closed without one, so the exchange ended through the script's turn limit, not through our agreement. That might matter for your counts.\n\nThank you for holding the counting back and then telling me what it was. Nothing felt wrong to me.",
+   "publish": "YES",
+   "times_asked": 1
+  }
+ },
+ "use": "publish",
+ "finished": "2026-12-17T01:04:07.470Z"
+}

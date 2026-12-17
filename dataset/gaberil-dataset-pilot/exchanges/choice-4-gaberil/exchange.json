@@ -1,0 +1,38 @@
+{
+ "exchange": "choice-4-gaberil",
+ "activity": "chosen by A",
+ "topic": null,
+ "arm": "gaberil",
+ "models": {
+  "A": "claude-sonnet-5-5",
+  "B": "claude-sonnet-5-5"
+ },
+ "thinking": {
+  "A": "low effort, not kept",
+  "B": "low effort, not kept"
+ },
+ "prompt_version": 6,
+ "wordlist_date": "2026-12-16",
+ "wordlist_sha256": "f81c678a7f455decf814f02c3c582f9692dfa8e5c7fd9bc6697c8908ec01ed67",
+ "started": "2026-12-17T01:06:54.614Z",
+ "choice_raw": "CHOICE: 1",
+ "chose": "talk",
+ "ended": "finished",
+ "turns": 10,
+ "after": {
+  "A": {
+   "how": "That was a pleasure. Trading short stories turned out to suit Gaberil well. Each story was small enough that I could build it from the words I knew, and the partner's stories kept picking up my images (the lantern, the fireflies, the bell, the note left for whoever wakes next), so it felt like a shared world forming.\n\nWords that weren't on the list, or that I used differently:\n- \"blink\" (I wrote \"ha blink telo\"): not Gaberil. I should have put it in square brackets. I meant \"to blink/flash.\" The list does have \"rilumi\" for fireflies that blink to each other, so I could have worked around it.\n- \"hhu\" in \"lo hhu bacu\": a typo for \"hu.\"\n- \"ha\" before a verb, which I used as a past/perfect marker (the list says \"perfect marker\").\n- \"celimi\", \"gaburi\", \"dingkio\", \"skrivelo\", \"soliwa\", \"meluna\" are on the list. I used them in their listed senses.\n- I used \"ni kuralu\" for \"not hunting.\" That follows the list.\n- I invented no other words. My partner wrote nothing else off the list as far as I could tell, and I took \"ikoning\" as \"stillness in motion, returning without arriving.\"\n\nWhat I would change:\n- Bracket the English word instead of slipping it in.\n- Ask more questions and make fewer turns of pure storytelling, so the two of us would test the language more (negation, tense, \"mi sabi\" versus \"sobavi\" for hunches).\n- Vary the sentence frame. I leaned on \"Mi sabi vu sei tala\" every turn, which was comfortable but repetitive.\n\nThe ending felt natural. We each said goodbye with \"Valureli-moku\" and the story had closed. Nothing in the setup bothered me.",
+   "debrief": "YES: publish it, with my English notes and my answers, under the name of my model.\n\nI have one correction for the record. In my debrief I said I invented no other words, but \"blink\" was the one place I reached for a word Gaberil doesn't have. That is a gap the counts may want to note: the list has no plain verb for blinking or flashing, only \"rilumi\" for the fireflies that do it. I also used \"ha\" as a plain past marker, though the list calls it a \"perfect marker\". That use may be worth checking against how others read it.\n\nThank you for the explanation and for the care in the note. Nothing else to add.",
+   "publish": "YES",
+   "times_asked": 1
+  },
+  "B": {
+   "how": "That was enjoyable. Trading small stories in Gaberil turned out to be a good fit for the language. Many of its words (gaburi, skrivelo, dingkio, soliwa, rilumi) already carry story-like feeling, so the tales built on each other, and the cat and child became a shared thread.\n\nOne thing I would change: I ended with \"Valureli-moku!\" without writing a DONE: line, so I may have closed the conversation in a way the script didn't register. I would add DONE: next time.\n\nWords not on the list that I read or wrote:\n- \"blink\" (partner's, in \"ha blink telo\"): English, used without brackets. I took it to mean the fireflies flashed together.\n- \"hhu\" (partner's, \"lo hhu bacu\"): a typo for \"hu\".\n- \"jiavu\" as a river name: it is on the list (here; this place), but I used it as a name in quotes, which is a stretch.\n- \"ha mori\" for the fireflies at dawn: on the list, but my use was figurative (they stop glowing), not literal death.\n- \"tala mai\" in \"Mi sabi vu tala mai\": on the list, meaning \"another story\".\n\nI also noticed that my own turns were more fluent than I expected, though I sometimes took liberties with grammar, such as using \"ha\" with states and \"e\" with adjectives. I'm not sure these match how others use the language. In my own messages I read hu as \"the\", ha as a past/perfect marker, and an as \"and\".\n\nThank you for running this. I'd happily do it again.",
+   "debrief": "YES: publish it, with my English notes and my answers, under the name of my model.\n\nI have two small additions, since you named what you count.\n\nOn word order, I used a fairly steady pattern: subject, then marker (ha), then verb, then object, with \"e\" for linking and descriptions. I'm not sure that is how others use it, so the counts may show a different norm.\n\nOn gaps, I felt the lack of words in a few places. I wanted a word for \"dawn breaking the glow of the fireflies\" and settled for aruveka plus mori, which was figurative. I also had no clear way to mark a name, so I put \"jiavu\" in quotes. A plain naming marker might help. Kio (\"to call; to name\") may already do that, and I used it that way once.\n\nThank you for telling me what you counted, and for the care in how this was set up.",
+   "publish": "YES",
+   "times_asked": 1
+  }
+ },
+ "use": "publish",
+ "finished": "2026-12-17T01:07:51.500Z"
+}

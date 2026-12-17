@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Dataset.** `dataset/` holds Margaret Corvid and Claude's dataset kit (version 6) and pilot data (28 exchanges), exactly as sent, under CC BY 4.0. A checksum list and a test keep the players' words from being edited. The skill itself is unchanged.
+
 ## 0.3.1 - 2026-12-12
 
 The site grew, and `/for-agents.txt` says so.

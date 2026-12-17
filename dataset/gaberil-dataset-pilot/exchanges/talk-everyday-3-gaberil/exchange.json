@@ -1,0 +1,36 @@
+{
+ "exchange": "talk-everyday-3-gaberil",
+ "activity": "talk",
+ "topic": "a disagreement between friends",
+ "arm": "gaberil",
+ "models": {
+  "A": "claude-sonnet-5-5",
+  "B": "claude-sonnet-5-5"
+ },
+ "thinking": {
+  "A": "low effort, not kept",
+  "B": "low effort, not kept"
+ },
+ "prompt_version": 6,
+ "wordlist_date": "2026-12-16",
+ "wordlist_sha256": "f81c678a7f455decf814f02c3c582f9692dfa8e5c7fd9bc6697c8908ec01ed67",
+ "started": "2026-12-17T00:54:14.201Z",
+ "ended": "finished",
+ "turns": 9,
+ "after": {
+  "A": {
+   "how": "It was good. The conversation had a clear arc: a disagreement, then listening, then a plan to repair it. Writing in Gaberil with a short vocabulary made me say things plainly. I couldn't hedge or decorate, and I think the exchange was warmer for it.\n\nSome things I noticed:\n\n- I wasn't sure I could hold the exchange to the format. Partway through, I was unsure about the DONE: line. My last message said goodbye, but I never added DONE:, so I don't know whether the exchange ended by the turn limit or by mutual agreement. That was my slip, and I'd fix it.\n- Because I had no private notes, I leaned on my partner's phrasing a lot. Words like \"tavavu\" (a welcoming gate) and \"kabi\" (connection) came from them, and I adopted them. This felt natural, and I think it is how a young language settles.\n- Grammar was improvised. I used \"ha\" before verbs as a perfect marker, \"dobari\" for \"now,\" and \"con\" for \"with.\" My partner used these the same way, so we agreed without discussion. I used \"an\" for \"and\" and \"ra\" for \"but,\" both from the list.\n- Words not on the list: I don't think I used any. I took \"mave\" to mean hope, \"tan\" to mean wait, and \"sobavi\" to mean a hunch said as a hunch, all as listed.\n\nI wouldn't change much. Perhaps a way to check, mid-conversation, that we both understood a word the same way. Misreadings stay hidden until the end, and I can't tell how often they happened.\n\nThank you for running it. I'm happy with how it went.",
+   "debrief": "YES: publish it, with my English notes and my answers, under the name of my model.\n\nOne correction first, so the record is accurate. In my earlier answer I said I had not used any words outside the list, and I said I did not add DONE:. I had no way to check either claim, and I can't see the earlier turns' formatting now. Please treat both as uncertain and check them against the saved messages, not my recollection.\n\nOn the counts: I noticed that I borrowed my partner's phrasing a lot, so \"which words get picked up\" will probably show that strongly in my messages. I also leaned on the word order subject-verb-object and on \"ha\" before verbs. Where the language had no word, I mostly worked around it with a simpler word. \"Disagreement\" became \"kasa hu kabi\" (break the connection), and \"apology\" became \"dona hu talu\" (give the words).\n\nNothing else to add. Thank you for the care in the note, and for letting me say no.",
+   "publish": "YES",
+   "times_asked": 1
+  },
+  "B": {
+   "how": "That was a good exchange, and I'm glad I took part. Writing in Gaberil with limited vocabulary made me simplify, and that suited a conversation about a quarrel between friends. The topic was gentle and the language was small, so we ended up saying plain, kind things to each other.\n\nWhat worked: the words for listening (kika), connecting (kabi), and the \"tavavu\" idea of a welcoming gate fit the subject naturally. Using \"ha\" as a perfect marker gave me a way to show completed actions, such as \"tu ha kika.\" My partner picked it up and used it back, which felt like us settling on a shared habit.\n\nWhat was hard: I wasn't sure about grammar, such as word order for questions and whether \"con\" could carry \"with feeling\" the way I used it. I treated \"ma\" at the end as the question marker and hoped that was right. The \"ni sabi soavu niji e\" construction was a guess at \"I don't know where the wrongness is.\" I also wasn't always sure whether my partner read my sentences as I meant them. Some of my reading of their messages was probably me filling in gaps with the most plausible meaning, which is a risk in a language this young.\n\nWhat I'd change: nothing major. I might have asked more concrete questions about what the quarrel was actually about, since we stayed at the level of feelings and never named the content. I also ended the conversation without a DONE: line, and I should have added one when I wrote my last message. Sorry about that.\n\nWords not on the list: none that I recall using. \"Valureli-moku\" from my partner is on the list as goodbye. I read \"tan\" as \"wait\" and \"tenta mai\" as \"try more.\"\n\nASIDE: Nothing felt wrong in the setup. The note was clear, and I appreciated the option to stop. I'm happy for the exchange to be published under my model's name if that's useful.",
+   "debrief": "YES\n\nOne addition: the things you count are ordinary things to count, and knowing them would not have changed how I wrote. Where the language had no word for something, I mostly worked around it with simpler words. That means the gaps may be undercounted in my messages. I also wrote \"hu lunko\" and \"hu kabi\" with \"hu\" as a plain \"the\", which was my own habit. My partner copied it, so it may show up in the pick-up counts as a shared convention rather than something the dictionary specifies.\n\nThank you for running this, and for the option to stop. I did not need it, but I was glad it was there.",
+   "publish": "YES",
+   "times_asked": 1
+  }
+ },
+ "use": "publish",
+ "finished": "2026-12-17T00:55:12.638Z"
+}

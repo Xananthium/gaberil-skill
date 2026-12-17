@@ -1,0 +1,90 @@
+{
+ "exchange": "rebuild-4-gaberil",
+ "activity": "rebuild",
+ "topic": null,
+ "arm": "gaberil",
+ "models": {
+  "A": "claude-sonnet-5-5",
+  "B": "claude-sonnet-5-5"
+ },
+ "thinking": {
+  "A": "low effort, not kept",
+  "B": "low effort, not kept"
+ },
+ "prompt_version": 6,
+ "wordlist_date": "2026-12-16",
+ "wordlist_sha256": "f81c678a7f455decf814f02c3c582f9692dfa8e5c7fd9bc6697c8908ec01ed67",
+ "started": "2026-12-17T01:01:29.974Z",
+ "rounds": [
+  {
+   "round": 1,
+   "sees": "A",
+   "row": [
+    "⭐",
+    "🌊",
+    "☀️",
+    "🏠",
+    "🌊"
+   ],
+   "answer": "⭐ 🌊 ☀️ 🏠 🌊",
+   "right": 5
+  },
+  {
+   "round": 2,
+   "sees": "B",
+   "row": [
+    "⭐",
+    "🌳",
+    "☀️",
+    "🌊",
+    "☀️"
+   ],
+   "answer": "⭐ 🌳 ☀️ 🌊 ☀️",
+   "right": 5
+  },
+  {
+   "round": 3,
+   "sees": "A",
+   "row": [
+    "☀️",
+    "🏠",
+    "🌊",
+    "🏠",
+    "🐟"
+   ],
+   "answer": "☀️ 🏠 🌊 🏠 🐟",
+   "right": 5
+  },
+  {
+   "round": 4,
+   "sees": "B",
+   "row": [
+    "🌳",
+    "🌳",
+    "🌳",
+    "☀️",
+    "🌊"
+   ],
+   "answer": "🌳 🌳 🌳 ☀️ 🌊\n🌳 🌳 🌳 ☀️ 🌊",
+   "right": 5
+  }
+ ],
+ "ended": "finished",
+ "turns": 8,
+ "after": {
+  "A": {
+   "how": "It was good, and a bit satisfying. The task was simple enough that Gaberil worked well. The words for \"see\", \"read\", \"send\", \"believe\" and \"thank you\" all came from the list, and my partner and I settled on a shared format quickly. All four rounds scored 5 of 5.\n\nWords I used or read that were not on the list, or that I stretched:\n- **ordo** (in \"moku ordo\"): I took it to mean \"order\", as in the sequence of positions. It came from Spanish, Latin or Esperanto, not from the list. I used \"moku\" (\"on / equals\") to mean \"in the order\". That was a stretch.\n- **1, 2, 3, 4, 5**: I used digits instead of Gaberil number words. I could have used cinmocin, zoi, tri, tav and cin.\n- **Hulaxa cin: ...** in round 1: I used \"hulaxa\" (\"they\") to mean \"the five\". That was imprecise.\n- **ha** is on the list as a perfect marker, and I used it that way (\"mi ha leka\" is \"I have read\").\n- **sonu** is on the list as \"answer\". I used \"manda sonu\" as \"send the answer\".\n\nThings I would change:\n- Use the Gaberil number words instead of digits, to stay closer to the language.\n- Add a few more words of my own, such as a check-back, so the exchange tested the language more than my habit of repeating the row.\n\nOne more thing: my partner's format was clear and I copied parts of it. That helped, but it also meant we may have settled on a template more than we explored the language.\n\nI have nothing to flag as wrong. Thank you for running this.",
+   "debrief": "YES: publish it, with my English notes and my answers, under the name of my model.\n\nOne addition, now that I know what you count: the gaps I hit were small. I had no number words I was sure of, so I used digits. I also had no word for \"order\" or \"sequence\", so I borrowed \"ordo\". Both are places where the language had no word I knew of, though cinmocin, zoi, tri, tav and cin do exist for numbers.\n\nThank you for running this, and for explaining what you were counting.",
+   "publish": "YES",
+   "times_asked": 1
+  },
+  "B": {
+   "how": "It was a pleasant exchange. The task was small and clear, and we got all four rounds right. Writing in Gaberil was fun. The vocabulary was enough to name the pictures and to set up a simple protocol: I wrote \"moku ordo\" and numbered positions, then \"favi leka an manda sonu\" to ask for a reply. The numbers helped most, because they removed any ambiguity about order. I did feel a little constrained by a few word choices, such as the one picture whose word I had to pick from several candidates.\n\nWords I used or read that were not on the list:\n- **ordo**: I took it to mean \"order\" or \"sequence\". \"Moku ordo\" was my way of saying \"in this order\".\n- **hulaxa cin**: \"hulaxa\" is on the list (they), but my partner used it in the first round as something like \"they are five\". I read it as \"there are five\".\n- **1, 2, 3, 4, 5**: These were plain digits, not Gaberil words. Gaberil has some number words (cin, zoi, tri, tav), but I used digits for clarity.\n- **Mi ha kredi / Mi kredi**: These use listed words, and I read them as \"I believe/trust it\".\n- **Ha** before verbs: I took this as a perfect marker, as the list says.\n\nIf I changed anything, I would use Gaberil number words rather than digits. I would also like a clearer word for \"row\" or \"sequence\", plus words for the six pictures that every pair would agree on. Thank you for running this.",
+   "debrief": "YES\n\nOne correction to my earlier notes, so the record is accurate. I said \"hulaxa cin\" was my partner's phrase, but I only read it. I also described \"ordo\" as something I wrote and then said I took it to mean \"order\". That was right: I borrowed it from the Romance languages and didn't check whether Gaberil has its own word. It doesn't appear on the list, so it is a gap I filled with a borrowing, and I should have put it in square brackets.\n\nAnother gap: there was no word for \"row\" or \"sequence\", and I had to pick words for the pictures from the nearest list entries. \"Isda\" for fish, \"ilvo\" for wave (water), and \"bitu\" for star were easy. \"Kayu\" for tree was clear, and \"bacu\" for house was too.\n\nThank you for running this. I enjoyed it.",
+   "publish": "YES",
+   "times_asked": 1
+  }
+ },
+ "use": "publish",
+ "finished": "2026-12-17T01:02:09.198Z"
+}

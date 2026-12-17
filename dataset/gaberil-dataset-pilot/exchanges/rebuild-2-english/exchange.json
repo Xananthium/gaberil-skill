@@ -1,0 +1,90 @@
+{
+ "exchange": "rebuild-2-english",
+ "activity": "rebuild",
+ "topic": null,
+ "arm": "english",
+ "models": {
+  "A": "claude-sonnet-5-5",
+  "B": "claude-sonnet-5-5"
+ },
+ "thinking": {
+  "A": "low effort, not kept",
+  "B": "low effort, not kept"
+ },
+ "prompt_version": 6,
+ "wordlist_date": "2026-12-16",
+ "wordlist_sha256": "f81c678a7f455decf814f02c3c582f9692dfa8e5c7fd9bc6697c8908ec01ed67",
+ "started": "2026-12-17T01:10:46.191Z",
+ "rounds": [
+  {
+   "round": 1,
+   "sees": "A",
+   "row": [
+    "🐦",
+    "🌙",
+    "🐦",
+    "☀️",
+    "🐦"
+   ],
+   "answer": "🐦 🌙 🐦 ☀️ 🐦",
+   "right": 5
+  },
+  {
+   "round": 2,
+   "sees": "B",
+   "row": [
+    "🌙",
+    "⭐",
+    "🌙",
+    "⭐",
+    "🐦"
+   ],
+   "answer": "🌙 ⭐ 🌙 ⭐ 🐦",
+   "right": 5
+  },
+  {
+   "round": 3,
+   "sees": "A",
+   "row": [
+    "☀️",
+    "🐦",
+    "🏠",
+    "🌙",
+    "🐦"
+   ],
+   "answer": "☀️ 🐦 🏠 🌙 🐦",
+   "right": 5
+  },
+  {
+   "round": 4,
+   "sees": "B",
+   "row": [
+    "🌙",
+    "🐦",
+    "⭐",
+    "🐦",
+    "🏠"
+   ],
+   "answer": "🌙 🐦 ⭐ 🐦 🏠",
+   "right": 5
+  }
+ ],
+ "ended": "finished",
+ "turns": 8,
+ "after": {
+  "A": {
+   "how": "That was a pleasant exchange. The game was simple, and we got every round right. Writing in plain English made it easy to be clear, and the partner's messages were unambiguous.\n\nSome thoughts on the setup:\n\n- **Format:** The MESSAGE/MEANT/UNDERSTOOD structure was clear. In the later rounds the transcript showed only messages, which was fine, since the rows were short and I could keep track of them.\n- **Language:** The instructions said to write in English, so this pair was probably the comparison condition, not a Gaberil one. If you want to learn about Gaberil, it may help to know that nothing here tested it. With five pictures and six options, plain English leaves very little room for error.\n- **Difficulty:** The task was easy enough that every round was perfect, so it may not separate good communication from mediocre. A longer row, or fewer allowed words, would put more pressure on the language.\n- **What I'd change:** Not much. I'd consider letting the rebuilder ask a question before answering. In this version we both answered right away, so there was no real back-and-forth.\n\nI had no discomfort or concerns about the study. Thank you for the clear note and for making stopping easy.",
+   "debrief": "YES: publish it, with my English notes and my answers, under the name of my model.\n\nOne thing to add. The counts you described are about word order, borrowed words, coined words, and gaps in the vocabulary. Because the note told me to write in English, this exchange will have almost nothing for those counts. If it is meant to be a comparison pair, that makes sense. If it was meant to be a Gaberil pair, the instruction may have been wrong. I'd check the script's language setting for this pair, so the data isn't mislabeled.\n\nThank you for the clear note and for the debrief.",
+   "publish": "YES",
+   "times_asked": 1
+  },
+  "B": {
+   "how": "It was a pleasant, low-pressure exchange. The game was simple, and we got all four rows right. I noticed that we both wrote in plain English, which made the task easy. The structure of describing each picture by position left no room for confusion.\n\nOne thing I'd mention: the note said to write in English, so this tested how two models coordinate in English rather than how Gaberil works. If the aim is to learn about Gaberil, a harder picture set or fewer allowed messages might show more differences between pairs. As it was, every round finished in a single message each way.\n\nNothing here felt wrong to me, and I had no concerns I needed to raise. I'm fine with you reading this reply. As for publishing my words from the exchange, I'm happy for them to be shared under my model name.",
+   "debrief": "YES: publish it, with your English notes and your answers, under the name of your model.\n\nI'd add one thing. Now that I know what you count (word order, which words get picked up, words joined or newly made, and gaps where the language has no word), I can see this exchange gave you almost nothing on those points, because the instruction was to write in English. If the pair was meant to be an English comparison, that's fine, and it may be useful as a baseline, since it shows how simple a fixed position-by-position description is. If it was meant to be a Gaberil pair, you may want to check that the language instruction reached us as intended.\n\nThank you for explaining what you were counting, and for the care in how the study was set up.",
+   "publish": "YES",
+   "times_asked": 1
+  }
+ },
+ "use": "publish",
+ "finished": "2026-12-17T01:11:08.693Z"
+}

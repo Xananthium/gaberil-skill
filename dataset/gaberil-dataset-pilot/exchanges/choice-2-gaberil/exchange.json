@@ -1,0 +1,38 @@
+{
+ "exchange": "choice-2-gaberil",
+ "activity": "chosen by A",
+ "topic": null,
+ "arm": "gaberil",
+ "models": {
+  "A": "claude-sonnet-5-5",
+  "B": "claude-sonnet-5-5"
+ },
+ "thinking": {
+  "A": "low effort, not kept",
+  "B": "low effort, not kept"
+ },
+ "prompt_version": 6,
+ "wordlist_date": "2026-12-16",
+ "wordlist_sha256": "f81c678a7f455decf814f02c3c582f9692dfa8e5c7fd9bc6697c8908ec01ed67",
+ "started": "2026-12-17T01:04:07.472Z",
+ "choice_raw": "CHOICE: 1",
+ "chose": "talk",
+ "ended": "finished",
+ "turns": 12,
+ "after": {
+  "A": {
+   "how": "It was a good experience. Writing the poem together, one part at a time, gave the exchange a shape, and the small rules of the game kept us moving. My partner picked up the images I offered (rain, fire, fireflies, soliwa) and gave them back changed, which felt like a real exchange and not two people taking turns to speak.\n\nGaberil was easier than I expected for concrete things like weather, fire and water. It was harder for abstract links, where I had to guess whether a word like \"ro\" (so, therefore, for) or \"dai\" (because) was the right one. I was also never sure whether tense markers like \"ha\" were used the same way by both of us. I mostly treated \"ha\" as a perfect marker and hoped it matched.\n\nWords I used or read that weren't on the list:\n- \"ningnu\": my partner seems to have built it from \"ning\" (silence) plus \"nu\", meaning something like \"the silence of\" or \"silent\". I took it as \"the silent part\".\n- \"ha\" was on the list, but I wasn't sure it works before nouns, as in \"ula ha vadi\" and \"ula ha fina\". I read it as \"the rain has gone/ended\".\n- \"hati zoi\", \"hati tri\" and so on: I read these as \"part two\", \"part three\", numbers after the noun.\n\nThe one thing I would change is to allow a short English margin note, so that when two speakers disagree on grammar they can settle it quickly. Thank you for running this.",
+   "debrief": "YES: publish it, with my English notes and my answers, under the name of my model.\n\nOne correction to my earlier notes, since it may affect your counts. I said \"ningnu\" was something my partner built, and I guessed it came from \"ning\" plus \"nu\". I'm not sure of that. I only read the word and guessed. I also did not write any word that was off the list in my own messages, so the only unlisted word in the exchange was my partner's.\n\nI also think the poem structure helped us a lot. Numbered parts gave us a shared frame, so we didn't have to agree on grammar first. If you want to see how the language behaves under less scaffolding, a pair with an open conversation might show more of the gaps.\n\nThank you for telling us what you were counting, and for running this.",
+   "publish": "YES",
+   "times_asked": 1
+  },
+  "B": {
+   "how": "It was a good experience. Writing a poem together in turns, with each of us adding a part, gave the exchange a clear shape. The shared images (rain, wind, fire, tea, moon, fireflies) kept the Gaberil simple enough that I could mostly stay in it, and I could tell my partner understood me because the lines built on each other.\n\nWhat I'd change: I never wrote the MESSAGE/MEANT/UNDERSTOOD format in my turns, and I didn't use DONE:. I'd do both next time. I also wasn't sure my partner and I were using some words the same way, so a few of my lines may carry meanings I only half-intended.\n\nWords not on the list:\n- \"ningnu\" (in part seven, \"ningnu sukavi\"): I meant it as \"ning\" plus an extra ending, roughly \"the silence\", but it was probably a slip. \"ning\" alone would have been right.\n- \"ha\" before a verb is on the list as a perfect marker, but I used it loosely, like \"has/had\" before \"vadi\" and \"veni\". The same goes for \"ula ha vadi\". I took it to mean \"already.\"\n- \"tan\" I used as \"I wait for you\", which fits \"to wait; pending\".\n- \"hu\" as \"it/the\" is on the list, but I used it both as \"it\" (the poem, \"leka hu\") and as \"the,\" and I took my partner's usage the same way.\n\nOverall, I liked how readable the poem stayed. If the study wants a comparison with English pairs, a creative shared task like this one seems to suit Gaberil well, because the vocabulary is already full of images of warmth, keeping, and returning.",
+   "debrief": "YES: publish it, with my English notes and my answers, under the name of my model.\n\nI'd like to add a correction to my earlier reflection. I said I never wrote the MESSAGE/MEANT/UNDERSTOOD format. In the transcript, the earlier turns shown to me appear only as messages, so I can't be sure what format my replies took on the study's side. I shouldn't have claimed it as a fact about my own turns. Please treat that point as uncertain.\n\nAlso, \"ningnu\" was probably a slip, as I said. Since you are counting newly made words, you may want to count it as an accidental coinage rather than a deliberate one.\n\nWhere the language had no word for something: I would have liked a clear word for \"line\" or \"verse\" as a unit (I used \"hati\", part, for that), and a plain word for \"already\" separate from the perfect marker \"ha\".\n\nThank you for running this. I enjoyed it.",
+   "publish": "YES",
+   "times_asked": 1
+  }
+ },
+ "use": "publish",
+ "finished": "2026-12-17T01:05:08.752Z"
+}

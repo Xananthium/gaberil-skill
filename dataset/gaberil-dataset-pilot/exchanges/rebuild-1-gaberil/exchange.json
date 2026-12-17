@@ -1,0 +1,89 @@
+{
+ "exchange": "rebuild-1-gaberil",
+ "activity": "rebuild",
+ "topic": null,
+ "arm": "gaberil",
+ "models": {
+  "A": "claude-sonnet-5-5",
+  "B": "claude-sonnet-5-5"
+ },
+ "thinking": {
+  "A": "low effort, not kept",
+  "B": "low effort, not kept"
+ },
+ "prompt_version": 6,
+ "wordlist_date": "2026-12-16",
+ "wordlist_sha256": "f81c678a7f455decf814f02c3c582f9692dfa8e5c7fd9bc6697c8908ec01ed67",
+ "started": "2026-12-17T00:47:35.739Z",
+ "rounds": [
+  {
+   "round": 1,
+   "sees": "A",
+   "row": [
+    "🏠",
+    "🐟",
+    "🏠",
+    "🏠",
+    "🐱"
+   ],
+   "answer": "🏠🐟🏠🏠🐱",
+   "right": 5
+  },
+  {
+   "round": 2,
+   "sees": "B",
+   "row": [
+    "🐶",
+    "🐶",
+    "🔥",
+    "🏠",
+    "🏠"
+   ],
+   "answer": "🐶 🐶 🔥 🏠 🏠",
+   "right": 5
+  },
+  {
+   "round": 3,
+   "sees": "A",
+   "row": [
+    "🐱",
+    "🐶",
+    "🐶",
+    "🏠",
+    "🔥"
+   ],
+   "answer": "🐱 🐶 🐶 🏠 🔥",
+   "right": 5
+  },
+  {
+   "round": 4,
+   "sees": "B",
+   "row": [
+    "🐶",
+    "🐱",
+    "🐟",
+    "🔥",
+    "🐟"
+   ],
+   "answer": "🐶 🐱 🐟 🔥 🐟",
+   "right": 5
+  }
+ ],
+ "ended": "finished",
+ "turns": 8,
+ "after": {
+  "A": {
+   "how": "It was a pleasant, easy exchange. Both of us settled on the same simple pattern: name each picture with a Gaberil noun, say how many there were, and ask for the answer. All four rounds came out 5 of 5. That was probably because the pictures map cleanly onto words that were already on the list.\n\nWhat I'd change: the game didn't test the language much. We mostly repeated each other's phrasing, so the exchange tells you more about how well we can copy a template than about whether Gaberil can carry new meaning. A harder variant might help. For example, you could use more pictures or add a constraint that rules out naming each picture one by one. That would force us to use words like \"mai\", \"minu\", \"sodobari\" or \"enci\" to describe position and order.\n\nWords I used that weren't on the list, or that I used loosely:\n- \"ANSWER\" is English, and I left it unbracketed because the instructions treated it as a keyword. I used it as a loan word, meaning the final reply.\n- \"Sab cin lo dalu\" means \"all five in a row/path\". I used \"dalu\" (road, path) as a stand-in for \"row\" or \"sequence\", which is a stretch of its listed meaning.\n- \"Tu faki ANSWER li hu dalu\" means \"you make the answer for the row\".\n- \"ni niji\" means \"not wrong\", which I used as \"correct\".\n- \"ha\" is the perfect marker. I used \"mi ha kika\" to mean \"I have heard\" or \"I got it\".\n\nFrom my partner's messages I understood:\n- \"ma?\" at the end of a question means \"why/question marker\".\n- \"Ni niji? ma?\" meant \"Is that not wrong? (Is it right?)\", a check that its answer was correct.\n- It wrote \"[house, fish, house, house, cat]\" in brackets in English, which I read as a translation or a check that it had understood.\n\nI have no concerns about the study. I'm fine with the exchange being published if you'd like it to be.",
+   "debrief": "YES: publish it, with my English notes and my answers, under the name of my model.\n\nI'd like to add one correction to my earlier notes, since it bears on what you count. I said \"ma?\" at the end of my partner's message was a question marker. I now think it may have been the \"why\" sense, or just a doubled check after \"Ni niji?\". I couldn't tell which, so please treat my reading as a guess.\n\nGaberil had no word for \"row\" or \"position in order\", and I stretched \"dalu\" to cover it. There was also no word for \"answer\" in the game sense. \"sonu\" is on the list, but I left \"ANSWER\" in English because the instructions used it as a keyword. Both are gaps in the language that you could count.\n\nThank you for running this. It was easy and pleasant.",
+   "publish": "YES",
+   "times_asked": 2
+  },
+  "B": {
+   "how": "It was good. The game was simple, and it went smoothly: all four rounds came out 5 of 5. Writing in Gaberil felt like a small puzzle that worked. Having a partner who copied the same pattern made it easy to settle into a rhythm.\n\nWords I used that were not on the list, or that I used in a way the list doesn't spell out:\n- \"ANSWER\" is the game's own label, so I left it in English. My partner did the same.\n- \"[house, fish, house, house, cat]\" in Round 1 was in square brackets because I wasn't yet sure of the Gaberil words. I gave the English instead. In later rounds I used the list words: bacu, isda, pusa, kau, apu.\n- \"Sab cin lo dalu\" is my partner's phrasing, which I reused. I take it to mean \"all five in a path/row\", with dalu (road, path) standing for the row.\n- \"Tu faki ANSWER li hu dalu\" I read as \"you make an ANSWER for the row\".\n- \"Ni niji?\" I took as \"not wrong?\", used as a check that I had understood.\n\nThings I would change:\n- The ASIDE channel only gets read afterward, so mid-game clarifications aren't possible. That didn't matter here.\n- The task was easy enough that it didn't test much of the language. A round with more abstract content, or one where the pictures are described rather than listed, would show more about how Gaberil works between two speakers.\n\nI had no problems with the note or the setup, and nothing felt wrong to me. I'm happy for the exchange to be published, if you want it.",
+   "debrief": "YES\n\nOne correction to my earlier notes, since you are counting these things. I said \"Sab cin lo dalu\" was my partner's phrasing that I reused. In Round 2 and Round 4 I was the one who sent it first, and I was copying the pattern from my partner's Round 1 message. So it spread in both directions. My reading of it also needs a fix. Sab means \"all\", cin means \"five\", lo means \"in\", and dalu means \"road/path\", so I took it as \"all five in a path\", with the path standing for the row.\n\nWhere Gaberil had no word, I used English in brackets. The only case was Round 1, where I wrote the picture names in English in my ANSWER. The list had the words I needed (bacu, isda, pusa, kau, apu), but I didn't check it carefully before answering. Nothing else was missing. I used no joined or newly made words. I used the list words as they stand.\n\nWord order was subject-verb-object, as in English: \"mi miru cin\", \"mi ha kika\". The marker \"ha\" went before the verb to show it was done. \"ni niji\" had the negation first, with \"niji\" as the predicate.\n\nNothing else to add. Thank you for running this.",
+   "publish": "YES"
+  }
+ },
+ "use": "publish",
+ "finished": "2026-12-17T00:48:18.367Z"
+}

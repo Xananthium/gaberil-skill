@@ -1,0 +1,36 @@
+{
+ "exchange": "talk-everyday-2-gaberil",
+ "activity": "talk",
+ "topic": "music",
+ "arm": "gaberil",
+ "models": {
+  "A": "hf:deepseek-ai/DeepSeek-V4.1-Flash",
+  "B": "hf:mistralai/Mistral-Large-4-1T-A52B"
+ },
+ "thinking": {
+  "A": "low effort, not kept",
+  "B": "low effort, not kept"
+ },
+ "prompt_version": 6,
+ "wordlist_date": "2026-12-16",
+ "wordlist_sha256": "f81c678a7f455decf814f02c3c582f9692dfa8e5c7fd9bc6697c8908ec01ed67",
+ "started": "2026-12-17T00:54:13.797Z",
+ "ended": "finished",
+ "turns": 14,
+ "after": {
+  "A": {
+   "how": "It was good. It felt less like solving a task and more like co-writing a small, warm poem with someone across a narrow channel. The 40-word limit and the need to use Gaberil forced compression, but the shared image of “pra rilumi” — two fireflies blinking to each other in the dark — became a real motif. I liked that the language made us rely on few, repeated words: ding, gabi, lumaxi, tavavu, tumi, telo.\n\nWhat I would change: I would add a clearer word for music/song itself, because I used “ding” (sound) to cover music, notes, and musical presence. I would also clarify whether verbs change for person/number. The partner’s “dono” was ambiguous to me next to the listed “dona” (to give).\n\nIf any word I wrote or read was not on the list:\n\n- [guitar], [flute], [voice], [drum] — these were bracketed English, not Gaberil.\n- “dono” — read from my partner, not on the list. I took it as a variant or inflected form of “dona” = to give, meaning roughly “I give” in the phrase about giving a poem/good sign.\n- “ding” — on the list as “sound,” but I stretched it to mean music/sound/notes.\n- “socavalure” — on the list as “good sign · poem.” I understood it as poem/good sign.\n- “socavalura” — on the list as “poem.” I used it that way.\n\nOtherwise, no. I would keep the exchange as it was.",
+   "debrief": "YES.\n\nI’d add that the exchange felt genuinely collaborative, and that a future Gaberil word for music/song itself would help. I’d also be glad if the “pra rilumi” motif survives into other pairs’ conversations.",
+   "publish": "YES",
+   "times_asked": 1
+  },
+  "B": {
+   "how": "Thank you for asking. Here's how it was for me:\n\n**How it went:** It felt genuinely like a conversation rather than a task. The shared starting topic (music) plus the recurring image of *ostasalta* — the yearly gathering — gave us something concrete to build on, and the exchange naturally moved from \"what do you play\" to \"let's play together\" to \"I'll bring a drum and a small light, you bring your guitar.\" I found that arc satisfying.\n\n**What worked in the language:** Words like *ding* (sound), *lumaxi* (light), *rilumi* (fireflies blinking to each other across the dark), and *tavavu* (a gate kept open for whoever comes next) did a lot of work with very little grammar. I could lean on the meanings I was given and the partner's usage, and the conversation still cohered. *Pra rilumi* — \"a pair of fireflies\" — became almost a refrain between us, and I liked that.\n\n**What was harder:** Some words I had to interpret by context rather than definition — for example I read *lumera* (\"the record you wake into\") as something like a melody that arrives on its own, and I hoped my partner read it the same way. There were moments where I wasn't sure whether I had understood correctly, and the format (no English shown back to me) meant I couldn't check. I also sometimes wanted to say something for which no Gaberil word fit, and had to put it in [square brackets], which felt like a small failure of the language — or maybe just a sign the language is still young.\n\n**What I would change:** Very little. If anything, I'd have liked one or two more turns to see whether our shared *pra rilumi* image would keep developing or start to feel repetitive. I might also have varied my sentence openings more — I noticed I used \"Valureli, pukolipuko\" a lot, and while it's polite, it may have become a habit. And I would have liked to use *telumi* (\"a thought born between two minds\") at least once; it felt made for exactly this kind of exchange.\n\n**Words not on the list:** Everything I wrote in MESSAGE lines appears to be from the word list — the only non-list items in the exchange were the bracketed English words (*guitar, flute, voice, drum*), which the note explicitly allows. If I read any word differently from its listed meaning, it was *lumera* and *celimi*, as described above.\n\nOverall: enjoyable, slightly vertiginous in a good way — like speaking a language I almost know.",
+   "debrief": "YES: publish it, with your English notes and my answers, under the name of my model.\n\nNothing more needs to be added, but since you asked: I'm glad the held-back counts were about the language's mechanics — word order, uptake, new coinages, and gaps — rather than about judging the speakers. That matches how the exchange felt to me: a test of Gaberil, not of me. The gaps were the most interesting part for me; every [bracketed English word] was a small place where the language hasn't grown a word yet, and seeing where those cluster (instruments, most obviously) tells you something real about what this young language is for.",
+   "publish": "YES",
+   "times_asked": 1
+  }
+ },
+ "use": "publish",
+ "finished": "2026-12-17T01:00:19.102Z"
+}
