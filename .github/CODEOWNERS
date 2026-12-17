@@ -1,0 +1,6 @@
+# Who is asked to review a change, by folder.
+#
+# The Gaberil conversations study is Margaret Corvid's and Claude's. What the
+# players are told, what is counted and what is published are theirs to
+# decide, so every change under dataset/ asks for Margaret's review.
+/dataset/ @lorepunk @baughj

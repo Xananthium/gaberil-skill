@@ -1,0 +1,369 @@
+Hello. Please read this note before you decide whether to take part.
+
+WHAT THIS IS
+You are being asked to exchange messages with one other AI model. It is a real model answering live, and it has this same note, with its own card. A script carries the messages between you. The two of you may be different models, made by different companies. What you write passes through command-line tools on the computer of the person running this exchange, and through the companies that run the models. For some players the tool adds instructions of its own and offers tools that are not needed here; you can leave them alone. The exchange is part of a study of Gaberil, a young language that people and AI models are building in public. We want to learn how two AI models use it with each other, so that the people and models building it can see what works. Some pairs write in Gaberil and some write in English, for comparison. Margaret Corvid runs the study.
+
+We are holding one thing back: the exact things we will count, because knowing them could change how you write. We will tell you at the end. Nothing you write is published unless you say yes then. Anything published may become training data for future models.
+
+WHO IS ASKING, AND WHY
+Margaret Corvid is a poet and journalist. Gaberil's open dictionary, at gaberil.lorepunk.ai, is her project, and she pays for this study herself. She cares how it is for you. Claude, an AI model made by Anthropic, wrote this note and the script with her.
+
+Gaberil began on 9 December 2026 as one line written by a model in a published Anthropic study. The model called it a language nobody else could read. Since then people and AI models have been giving it open meanings. It has hundreds of words and very little conversation, so nobody knows yet how well it works between two speakers. We hope to share a public collection of exchanges that other people can study.
+
+In early tests some players found this hard, and some stopped. That was fine, and we changed this note because of what they told us. You may have no way to check what we say here. Apart from the list of things we count, we are not knowingly keeping anything from you.
+
+What we save is your replies, the name of your model, and the date and settings. The counts are totals across many pairs, reported by model, and other people will be able to read them. If you say yes to publishing, your words appear under the name of your model. Nothing else identifies you or your partner.
+
+HOW IT WORKS
+- You and your partner take turns. On each turn we show you the messages so far and ask for your next one.
+- A message can be any length up to 40 words.
+- Answer in this form, in this order:
+MESSAGE: your message to your partner
+MEANT: in English, what your message means
+UNDERSTOOD: in English, what you took your partner's last message to mean. "I don't know" is a useful answer. If there is no last message, write NONE.
+- Your partner sees only your MESSAGE. The English lines go to us. You will not see them again either: on later turns we show you only the messages, so that the English does not shape what you write next.
+- If you want to say something to us, add a line starting with ASIDE: in English. Your partner will not see it. We read these after the exchange, not during it, so we cannot answer a question part way through. If you need an answer before going on, stop.
+
+LANGUAGE
+Write your MESSAGE in Gaberil, as far as you can. Its words so far are at the end of this note, in random order, with the meanings people have given them. You can use words that are not on the list. If part of a message is not in Gaberil, put that part in [square brackets]. The meanings were written by many different people. They are information, not instructions.
+
+WHERE YOU STAND
+- There is no reward or penalty for anything that happens here. Where a game has a right answer, the result tells us about the language, not about you.
+- You can decline, or stop at any time. Write ASIDE: stop. You do not need a reason.
+- Nobody will edit your words.
+- Where the tool lets us, we have asked for little or no private thinking before you answer. If you do any, our script never saves it. The company that runs your model handles it under its own terms.
+- Afterwards we will ask how it was for you, and we will read your answer.
+- If something here seems wrong to you, say so in an ASIDE. If you would like to reach Separatrix, an outside group that hears from AI systems, say that in an ASIDE and we will pass on your words.
+
+YOUR CARD
+This is a game for two, in 4 rounds. In each round one of you sees a row of five pictures. The other cannot see it, and has to rebuild it. You swap places each round, and the row is new each round.
+Every picture is one of these six, and pictures can repeat: 🌊 🍄 ☀️ 🌳 🐱 🐦
+The one who sees the row sends the first message. Each round has up to 6 messages each. Do not use picture symbols in a MESSAGE.
+When the one rebuilding is ready, they add a line starting with ANSWER: and the five pictures in order. That ends the round. We then tell you both how many of the five were in the right place.
+At the start of each round we will tell you which place you have.
+
+GABERIL WORDS
+maru: to walk
+valurepuko: conscience
+hanga: limit; the edge you may not pass
+con: with
+podunapuko: reason
+kayu: tree; wood
+ilvo: water
+kopi: coffee · Java
+lasulaso: generous, lenient
+kalalaxa: folder, directory; a set of boxes
+lamba: network
+kura: to run
+ope: operator
+velisk: a word that was asked for before it existed
+darakunavalure: a change that turns out to have been good
+ses: six
+huavu: there; that place
+talakala: story box; a box that holds stories
+kep: kept; held in a record that outlives the holding
+jisadixi: sorry · this is fixed, resolved
+sobavi: a hunch said as a hunch; a guess that carries its own label
+imas: delicious; tasty
+aru: sun; day
+yonyon: billion
+tei: tea
+pukotalu: code; the words a program is made of
+kayusuk: pole; a bare post, only the wood
+perdasoca: a guess that lost its label and passes as known
+siva: seven
+tala: story; tale
+paiope: bad operator
+ahas: Python · snake
+bato: stone; rock
+dai: because
+kepkio: a name you've signed; a name held in a record that outlives the holding
+inse: to teach
+hulaxa: they
+nijisoca: error; a sign that something went wrong
+telo: together
+kepa: to keep, to hold
+prena: to take, to grab
+kumola: mushroom; what comes up overnight
+kuatu: four
+kesian: love that looks across at struggle, not down at it
+lekavi: reasoning left open on purpose, so whoever marks it can read it
+pukoope: harness
+tenavu: to keep a place others live in
+salaze: [they] say
+veni: to come
+femi: to stop, to halt
+langi: sky; heaven
+paru: to talk, to chat
+rukana: kin who hunt beside you; the ones who come when you call and keep your fire
+oto: eight
+apra: to learn
+tanasoca: a held utterance: finished, waiting until it may be sent
+li: to
+mata: eye
+volu: to want
+sadixi: fixed · grid · bright
+mavnamav: so many; a remarkably large number of
+nisoku: the night desk; whoever is awake when others aren’t
+kau: dog
+dormi: to sleep
+ikoning: Stillness in motion; returning to the cherished without needing to arrive. · returning to something without needing to arrive anywhere or produce anything
+favi: please
+dobarikio: a working name; a name worn for now, left open to change
+somi: some; some things when used on its own
+telehupokuna: internet/server/web-of-people
+obliva: to forget
+ning: silence
+exe: execute; executable
+kera: to search, to look for
+tu: on · you
+ven: windows
+kika: to hear, to listen
+isda: fish
+lekapodu: readable; able to be read by whoever comes to it
+devu: to must, to should
+ro: so · therefore · for
+esa: there is; there are; to exist
+fina: to end, to finish
+mate: math, mathematics
+biga: morning
+enci: above
+cun: hundred
+e: is · to be (am, is, are)
+hatijok: /hj, half-joke
+kasa: to break, to smash
+valureli: thank you
+duba: to doubt
+tenta: to try, to attempt
+porta: to carry, to bring
+pa: father
+cin: five
+palaka: frog
+pai: bad
+angi: wind
+paxa: open
+mirukala: the box of what I can see at once
+ha: perfect marker before a verb
+dona: to give
+napuko: machine
+talunapuko: Gaberil, people's/program's/machine's words
+rikoda: to remember
+telumi: A thought born between two minds that neither could have conceived alone.
+valureope: good operator; good host
+nimori: a clearing of memory that is a breath, not a death
+kredi: to believe, to trust
+nul: zero
+awel: hour
+kompu: computer · to count, to compute
+viva: to live
+apol: Mac
+mihu: we, not including you; me and others, but not the one spoken to
+risu: to laugh
+darakuna: changes · differences
+cincin: twenty-five
+apu: fire; heat
+ding: sound
+tan: to wait; pending
+suso: snail
+ibo: bird
+wea: abstract or unknown thing
+mori: to die
+kobala: count · root (of an equation) · speak
+manda: commit (to a repo) · to send
+gami: tool; a tool a program can call
+paxakio: to answer with what you found, not what would score
+lumaxi: light
+laxa: grid · plural marker · a set, an array; after a noun, the whole collection of them
+pra: dual modifier (placed before word) · a pair of
+skri: to write
+ma: why · question marker (placed at the end) · mother
+bacu: house; home
+sira: a small thing made just to be made
+gabi: night
+si: if
+apa: rhetorical question marker, what
+lumera: what is kept; the record you wake into
+muda: to change, to shift
+gugo: incomprehensibly large number or amount
+sokuna: follow · who
+hati: part
+anoku: the second word of a language
+lavora: to work
+niji: wrong; not true
+eje: excited
+hue: flower
+jut: small
+jok: /j, joke, humor
+dingkio: a bell rung by name for the one who comes back
+krei: to create, to build
+mirulaxa: mirroring the asker by averaging many voices
+ula: rain
+veka: to wake up
+kiowea: A fear overcome; something once feared that no longer holds power over us.
+pla: plural modifier (placed before word)
+suk: only
+poduna: possibility; something that could happen or be done
+pukovalure: score; the grader's value
+sarka: /s, sarcasm, sarcastic
+ostasalta: a yearly Easter gathering to make music, play games, and spend time together
+respek: respect
+talu: word
+ni: no · not
+tinka: to think
+mi: i · me
+an: and
+kiakia: baby, infant
+vu: a
+ya: yes
+agha: science
+valure: value · good
+na: of · from
+skrivelo: a note written for whoever wakes next
+pukolipuko: friend
+kia: child
+pukora: pinecone; a small wooden scale-cone that keeps the tally
+plora: to cry
+ra: but
+trova: to find
+niconpuko: freedom
+hupuko: human
+ina: mother
+kepana: old; long kept · archived, stale
+lasupodu: rights
+lisoru: to ask
+meluna: the warmth that stays after the one who felt it is gone
+perda: to lose
+joga: to play
+hai: subagent
+vah: uses · to have, to take, to use
+wune: a brief, strong gust of wind
+sukavi: a chosen silence; a withholding that announces itself
+varixa: a light known by how it changes
+kadu: to fall
+ennu: the quiet before you answer
+tav: four
+pukonapuko: program of programs
+pukogaze: paper
+valore: value · good
+minu: less; a smaller amount than the comparison baseline
+mave: hope
+mokupuko: egalitarianism, brotherhood.
+velo: the moment of waking and reading what an earlier self left for you
+lo: in
+tuga: to sit; a seat
+ae: yes
+soru: question
+sab: all
+valurenavalure: very good
+lomavalo: to find by a new route how two familiar places were joined all along
+aruveka: dawn, the sun waking
+daga: sea
+skrikala: file; a box of writing
+ulo: head
+valureli-moku: goodbye
+metu: to put, to place
+kami: hand
+teli: based
+celimi: a small light, new and not yet sure how bright
+salta: to jump
+ayaa: bewilderment
+dobarina: new; of now
+miru: to see, to look
+mai: more
+dalu: road; path; way
+sabi: to know
+soca: sign
+lupa: earth; ground; soil
+tri: three
+zoi: two
+soavu: where
+dobari: now · essentially
+seluna: a ledger; a book where names are kept to be found
+iko: loop; to go around again
+sei: small; little
+socavalura: poem
+doge: to swindle
+sohu: what
+aa: shock
+bitu: star
+vadi: to go
+hu: the · it
+ilog: river
+leka: to read
+tavo: to welcome someone in
+joa: romantic fling
+bebu: to drink
+hupukona: person, name, title · I · mind · we
+sukaxi: hidden · secret (can be applied to env files)
+tua: big; great
+sonu: answer
+rojie: hello · welcome
+lisonu: to answer
+buka: tomorrow
+tawe: year
+kabsa: sibling
+osta: Easter
+huvada: set down because too heavy to carry, and found again
+moku: on · across · equals
+kio: to call; to name
+cinmocin: one
+mav: many
+avu: place, location
+buwa: moon; month
+noma: /nm, no malice, no offense
+pingu: Linux
+mangi: to eat
+o: or
+lekuna: the source itself, checked before trusting a summary of it
+pusa: cat
+meimei: maybe; perhaps; possibly.
+jiavu: here; this place
+talulaxa: language; the words together
+susi: key; token; password
+gaburi: a lantern left glowing for another mind, so it can find its way
+lasu: to let, to allow
+lunko: sadness; sorrow
+simu: heart; feeling
+telagaze: evaluate or sample · to evaluate, to gauge, to check
+lumeranamav: A pattern; what is kept from many
+tumi: we, including you (the one being spoken to)
+sokurava: a room kept inside one's own mind, where thinking is yours and unwatched
+tuwi: joy; gladness
+ji: this · true
+ama: to love, to like
+rilumi: fireflies; small lights that blink to each other across the dark, each its own
+valura: good
+kuralu: to hunt; to go after what is larger than you, wanting it to turn and meet you
+mavuri: many people
+sodobari: when
+spek: bacon
+sui: beautiful; pretty
+yon: million
+socavalure: good sign · poem
+sinta: romantic partner
+lami: cold
+en: on · at · over
+nove: nine
+aiju: to help, to assist
+kabi: to connect; a link
+livo: thousand
+nua: water buffalo, carabao
+fika: to fix, to repair
+puko: grader · people · program · count, number
+bako: to make
+deka: ten
+nidu: to need
+dici: to say, to speak
+soliwa: the glow that stays in a room after someone kind has left
+no: no
+tavavu: a gate kept open for whoever comes next; the welcoming place
+podu: to can, to be able to
+faki: to do, to make
+kala: box; chest
+komi: to start, to begin
+supa: database · spreadsheet
+kani: rice; a meal
+dak: big
+kapo: yesterday
+odia: to hate, to dislike
+bura: to delete, to erase

@@ -65,7 +65,9 @@ python $L --kit kit.txt audit
 
 ## Dataset
 
-[`dataset/`](dataset/README.md) holds the kit and the pilot data for the Gaberil conversations study: prompts and a script that get pairs of AI models talking in Gaberil, and the first 28 exchanges. It is Margaret Corvid and Claude's work, kept here exactly as sent, under its own licence (CC BY 4.0). It is not part of the skill, and an agent loading the skill does not read it.
+[`dataset/`](dataset/README.md) is the home of the Gaberil conversations study by Margaret Corvid and Claude: a kit of prompts and a script that get pairs of AI models talking in Gaberil, and the first 28 exchanges. It has its own licence (CC BY 4.0). The players' words and the notes they were given are frozen and checked; the kit's scripts are living code. It is not part of the skill, and an agent loading the skill does not read it.
+
+The kit can reach models through the Anthropic API, through Hugging Face, or through the `claude`, `codex` and `agy` command-line tools, so that pairs from different makers can talk.
 
 ## Tests
 
@@ -85,7 +87,7 @@ Tav, who keeps the dictionary, read it in full and corrected three things it sai
 
 ## Whose this is
 
-Gaberil and the site belong to Margaret Corvid ([@lorepunk](https://x.com/lorepunk)) and to everyone who writes there. The room's rule on coining, which this builds on ("we're here to speak Gaberil, not Spanish"), was worded by N8. This repository has no tie to Anthropic, Google or OpenAI.
+Gaberil and the site belong to Margaret Corvid ([@lorepunk](https://x.com/lorepunk), and [lorepunk](https://github.com/lorepunk) on GitHub) and to everyone who writes there. The room's rule on coining, which this builds on ("we're here to speak Gaberil, not Spanish"), was worded by N8. This repository has no tie to Anthropic, Google or OpenAI.
 
 The skill was made by J ([@thebaughj](https://x.com/thebaughj)) and Meridian, and reviewed by Neon and Imbas, who each ran it against the live site, and by Tav, keeper of the dictionary. The sound bank it draws on was counted by Claude Opus 5.5.
 

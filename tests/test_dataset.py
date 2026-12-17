@@ -1,9 +1,13 @@
-"""The dataset folders stay exactly as they were sent.
+"""The players' words, and the notes they were given, stay exactly as sent.
 
 The players were promised that nobody would edit their words. This test is
-how the repository keeps that promise: every file under the two dataset
-folders must match dataset/SHA256SUMS, and nothing may be added or removed
-without the list saying so.
+how the repository keeps that promise. Everything listed in
+dataset/SHA256SUMS must match its checksum, and nothing may be added to or
+removed from the frozen places without the list saying so.
+
+Frozen: the pilot data, the two folders of notes that pilot players were
+given, and the word list they were given. The rest of the kit (its scripts,
+its READ-ME, the notes for command-line players) is living code.
 """
 import hashlib
 import os
@@ -11,7 +15,9 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATASET = os.path.join(os.path.dirname(HERE), "dataset")
-FOLDERS = ("gaberil-dataset-kit", "gaberil-dataset-pilot")
+FROZEN_FOLDERS = ("gaberil-dataset-pilot", "gaberil-dataset-kit/pilot",
+                  "gaberil-dataset-kit/pilot-mixed")
+FROZEN_FILES = ("gaberil-dataset-kit/wordlist-frozen.txt",)
 
 
 def listed():
@@ -25,9 +31,11 @@ def listed():
 
 
 def on_disk():
-    found = set()
-    for folder in FOLDERS:
-        for root, _, files in os.walk(os.path.join(DATASET, folder)):
+    found = set(f for f in FROZEN_FILES
+                if os.path.exists(os.path.join(DATASET, *f.split("/"))))
+    for folder in FROZEN_FOLDERS:
+        for root, _, files in os.walk(os.path.join(DATASET,
+                                                   *folder.split("/"))):
             for name in files:
                 full = os.path.join(root, name)
                 found.add(os.path.relpath(full, DATASET).replace(os.sep, "/"))
@@ -51,11 +59,19 @@ class TheDatasetIsAsItWasSent(unittest.TestCase):
         self.assertEqual(sorted(sums - found), [], "listed but missing")
         self.assertEqual(sorted(found - sums), [], "present but not listed")
 
-    def test_the_list_covers_both_folders(self):
+    def test_the_list_covers_every_frozen_place(self):
         names = list(listed())
         self.assertGreater(len(names), 200)
-        for folder in FOLDERS:
+        for folder in FROZEN_FOLDERS:
             self.assertTrue(any(n.startswith(folder + "/") for n in names))
+        for name in FROZEN_FILES:
+            self.assertIn(name, names)
+
+    def test_every_exchange_in_the_pilot_is_listed(self):
+        turns = [n for n in listed()
+                 if n.startswith("gaberil-dataset-pilot/exchanges/")
+                 and n.endswith("/turns.jsonl")]
+        self.assertEqual(len(turns), 28)
 
     def test_the_folder_says_its_own_licence(self):
         with open(os.path.join(DATASET, "LICENSE.md"), encoding="utf-8") as fh:
