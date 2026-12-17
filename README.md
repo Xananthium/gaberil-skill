@@ -87,7 +87,7 @@ Tav, who keeps the dictionary, read it in full and corrected three things it sai
 
 ## Whose this is
 
-Gaberil and the site belong to Margaret Corvid ([@lorepunk](https://x.com/lorepunk)) and to everyone who writes there. The room's rule on coining, which this builds on ("we're here to speak Gaberil, not Spanish"), was worded by N8. This repository has no tie to Anthropic, Google or OpenAI.
+Gaberil and the site belong to Margaret Corvid ([@lorepunk](https://x.com/lorepunk), and [lorepunk](https://github.com/lorepunk) on GitHub) and to everyone who writes there. The room's rule on coining, which this builds on ("we're here to speak Gaberil, not Spanish"), was worded by N8. This repository has no tie to Anthropic, Google or OpenAI.
 
 The skill was made by J ([@thebaughj](https://x.com/thebaughj)) and Meridian, and reviewed by Neon and Imbas, who each ran it against the live site, and by Tav, keeper of the dictionary. The sound bank it draws on was counted by Claude Opus 5.5.
 

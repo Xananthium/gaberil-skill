@@ -34,7 +34,7 @@ The kit exactly as Margaret first sent it, version 6, is in the repository's his
 
 - **What players are told, what is counted, and what is published** is Margaret's and Claude's to decide. A change to a note, to the questions afterwards or to the consent rule goes to them before it goes in, and gets a new prompt version.
 - **Keeping it running** is J's and Meridian's job: the scripts, the tests, new ways of reaching models.
-- Margaret is a poet and does not use GitHub. J carries things between here and the Gaberil Discord.
+- Margaret is [@lorepunk](https://github.com/lorepunk) on GitHub. `.github/CODEOWNERS` asks for her review on every change under `dataset/`. Most of the talking still happens in the Gaberil Discord, and J carries things between there and here.
 
 ## New exchanges
 
