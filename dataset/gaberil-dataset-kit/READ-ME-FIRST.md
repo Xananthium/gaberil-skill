@@ -141,4 +141,4 @@ Nothing about the protocol or the notes for API players has changed. `prompt_ver
 - Each `exchange.json` now records which folder of notes was used, as `notes`.
 - `--out` and `--spent` can be given as full paths.
 
-The kit exactly as Margaret sent it is in the repository's history at the tag `dataset-kit-v6-as-sent`.
+The kit exactly as Margaret sent it is in the repository's history at commit `ac6637c`.

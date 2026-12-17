@@ -28,7 +28,7 @@ The players were promised that nobody would edit their words. So some things her
 
 The rest of the kit is living code: its scripts, its READ-ME and the notes for command-line players. It changes through pull requests like anything else, and `tests/test_kit.py` checks that the script that makes the notes still makes the frozen ones byte for byte.
 
-The kit exactly as Margaret first sent it, version 6, is at the tag `dataset-kit-v6-as-sent`.
+The kit exactly as Margaret first sent it, version 6, is in the repository's history at commit `ac6637c`.
 
 ## Who decides what
 
