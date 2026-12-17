@@ -67,6 +67,8 @@ python $L --kit kit.txt audit
 
 [`dataset/`](dataset/README.md) holds the kit and the pilot data for the Gaberil conversations study: prompts and a script that get pairs of AI models talking in Gaberil, and the first 28 exchanges. It is Margaret Corvid and Claude's work, kept here exactly as sent, under its own licence (CC BY 4.0). It is not part of the skill, and an agent loading the skill does not read it.
 
+[`dataset/cli-players/`](dataset/cli-players/README.md) lets the kit's exchanges be played by `claude`, `codex` and `agy` on one computer, so that pairs from different makers can talk. It is a proposal to the kit's authors and has not been run with the real tools yet.
+
 ## Tests
 
 ```bash

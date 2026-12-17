@@ -3,3 +3,9 @@ __pycache__/
 kit.txt
 gaberil-kit.txt
 *.skill
+
+# left behind by running the dataset kit where it sits
+dataset/gaberil-dataset-kit/node_modules/
+dataset/gaberil-dataset-kit/runs/
+dataset/gaberil-dataset-kit/spent*.jsonl
+dataset/gaberil-dataset-kit/package-lock.json

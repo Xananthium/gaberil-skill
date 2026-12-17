@@ -24,11 +24,21 @@ def listed():
     return sums
 
 
+# Running the kit where it sits leaves these behind. They are not part of
+# what was sent, and .gitignore keeps them out of the repository.
+MADE_BY_RUNNING = ("node_modules", "runs")
+MADE_FILES = ("package-lock.json",)
+
+
 def on_disk():
     found = set()
     for folder in FOLDERS:
-        for root, _, files in os.walk(os.path.join(DATASET, folder)):
+        for root, dirs, files in os.walk(os.path.join(DATASET, folder)):
+            dirs[:] = [d for d in dirs if d not in MADE_BY_RUNNING]
             for name in files:
+                if name in MADE_FILES or (name.startswith("spent")
+                                          and name.endswith(".jsonl")):
+                    continue
                 full = os.path.join(root, name)
                 found.add(os.path.relpath(full, DATASET).replace(os.sep, "/"))
     return found

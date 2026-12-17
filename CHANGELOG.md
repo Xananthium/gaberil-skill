@@ -3,6 +3,7 @@
 ## Unreleased
 
 - **Dataset.** `dataset/` holds Margaret Corvid and Claude's dataset kit (version 6) and pilot data (28 exchanges), exactly as sent, under CC BY 4.0. A checksum list and a test keep the players' words from being edited. The skill itself is unchanged.
+- **Command-line players.** `dataset/cli-players/` runs the kit's exchanges with `claude`, `codex` and `agy` as players, without editing the kit. A proposal to the kit's authors; tested with a pretend agent, not yet run with the real tools.
 
 ## 0.3.1 - 2026-12-12
 
