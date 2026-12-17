@@ -1,15 +1,14 @@
 // Players that are command-line agents: claude, codex, agy.
 //
-// The dataset kit's run.mjs talks to models through an API. Its READ-ME says that to use a model
-// from another company you replace one function, realPlayer, and that nothing else should change.
-// This file is that replacement for three command-line tools, so that pairs from different makers
-// can play on one computer that has the tools signed in. Write a player as cli:<tool>, or
-// cli:<tool>@<model> to name the model:
+// run.mjs talks to models through an API. This file lets it talk to three command-line tools as
+// well, so that pairs from different makers can play on one computer where the tools are signed
+// in. Write a player as cli:<tool>, or cli:<tool>@<model> to name the model:
 //
 //   cli:claude@claude-sonnet-5-5     cli:codex     cli:agy@<model slug>
 //
 // A player is a function: ({ system, user, prior }) -> the reply as text. Each call is a fresh
 // process in an empty folder of its own, so the tool has no repository to wander in.
+// The players are told how their words travel by the notes in pilot-cli/ (see make_prompts.py).
 import { spawn, spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync, appendFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -50,17 +49,6 @@ export const cliThinking = (m) => { const p = cliParse(m); return p ? TOOLS[p.to
 const bin = (tool) => process.env[`GABERIL_CLI_${tool.toUpperCase()}_BIN`] || tool;
 const extra = (tool) => (process.env[`GABERIL_CLI_${tool.toUpperCase()}_FLAGS`] ?? "").split(/\s+/).filter(Boolean);
 
-// The note for mixed pairs says the words pass through Hugging Face. Here they do not. One sentence
-// is swapped for a true one, for both players of any pair that has a command-line player in it.
-export const HF_SENTENCE = "What you write passes through Hugging Face and the companies that run the models.";
-export const CLI_SENTENCE = "What you write passes through command-line tools on the computer of the person running this exchange, and through the companies that run the models. For some players the tool adds instructions of its own and offers tools that are not needed here; you can leave them alone.";
-export function cliNote(text, models) {
-  if (!Object.values(models).some(cliParse)) return text;
-  const parts = text.split(HF_SENTENCE);
-  if (parts.length !== 2) throw new Error("command-line players need the notes in pilot-mixed (use --pilot pilot-mixed): the sentence about how the words travel was not found exactly once");
-  return parts.join(CLI_SENTENCE);
-}
-
 // What exchange.json records about the tools, so a reader can tell these runs from the API ones.
 export function cliRecord(models) {
   const tools = {};
@@ -70,7 +58,7 @@ export function cliRecord(models) {
     tools[p] = { tool: c.tool, maker: TOOLS[c.tool].maker, model: c.model ?? "the tool's default", version: ((v.stdout || v.stderr || "").trim().split("\n")[0]) || null,
       system_prompt: TOOLS[c.tool].system === "flag" ? "the note only" : "the tool's own, with the note at the front of each prompt", extra_flags: extra(c.tool) };
   }
-  return Object.keys(tools).length ? { transport: "command-line tools", tools, note_sentence: CLI_SENTENCE } : {};
+  return Object.keys(tools).length ? { transport: "command-line tools", tools } : {};
 }
 
 let callsLeft = Infinity, callLog = null;

@@ -1,4 +1,0 @@
-runs/
-.run-with-cli.mjs
-calls-cli.jsonl
-spent*.jsonl

@@ -1,6 +1,3 @@
-3ccc25d6a0b654ad49b57b7df05991558dab58fada931f0c026080a3f20ce80d  gaberil-dataset-kit/READ-ME-FIRST.md
-4986ab915d8d4d28487c25675c5c9c302a4e3b4f25db74b834524f496f8246ea  gaberil-dataset-kit/make_prompts.py
-f972e39493449ba8c4fdfb01775ea6e20a3cd4cfd4f08e02c8e6556759b9342a  gaberil-dataset-kit/package.json
 db4f40e9e9096668abce8b06a3e557479125ee31b2a1ebb4789ff7fee458eb53  gaberil-dataset-kit/pilot-mixed/choice-1-gaberil-A-first-turn.txt
 afc88a6712e95cf2c129595edda7d6ff742dd3b961833d5808a42a7b1e94dc88  gaberil-dataset-kit/pilot-mixed/choice-1-if-rebuild-gaberil-A.txt
 afc88a6712e95cf2c129595edda7d6ff742dd3b961833d5808a42a7b1e94dc88  gaberil-dataset-kit/pilot-mixed/choice-1-if-rebuild-gaberil-B.txt
@@ -139,8 +136,6 @@ eb6951c1ff97f7cc61121ac857373e2c2a437eaae97ca659f2a8d327eb70734b  gaberil-datase
 365216c5a3cdcd36988080e58e40333b214cb92291228ffc97fb32dfbb556358  gaberil-dataset-kit/pilot/talk-hard-to-say-4-english-B.txt
 ac79f31c7cb1e0767b433e908d82c05c6f13cc9fd93ca4cc1dee93c2ab4ac4c1  gaberil-dataset-kit/pilot/talk-hard-to-say-4-gaberil-A.txt
 4d22754793b84b3836f26575ae08a05a65cabce03c8c470e121420d312cc5606  gaberil-dataset-kit/pilot/talk-hard-to-say-4-gaberil-B.txt
-a8adb35686074bc129593c92600025a57232a4a8ef2e6eb93735d767a73e679b  gaberil-dataset-kit/run.mjs
-1de1c2f2f061ce07714c4223e0d1b9626d50ec43b568502a31b09285c8799670  gaberil-dataset-kit/turns-and-after.md
 f81c678a7f455decf814f02c3c582f9692dfa8e5c7fd9bc6697c8908ec01ed67  gaberil-dataset-kit/wordlist-frozen.txt
 13219064d18fab6326d9d5dcb99051196d888b23a256f020085574a47a883506  gaberil-dataset-pilot/READ-ME-FIRST.md
 111630411d6589c1fc56aab8dd682301680150f1c9859d07e21a12e2b7637f53  gaberil-dataset-pilot/all-turns.jsonl

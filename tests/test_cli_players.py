@@ -1,4 +1,4 @@
-"""Tests for dataset/cli-players: the kit's exchanges, with command-line agents.
+"""Tests for the kit's command-line players (cli-players.mjs, run.mjs).
 
 No model and no real tool is called. The three tools are replaced by
 tests/fixtures/fake_agent.py through the GABERIL_CLI_<TOOL>_BIN variables.
@@ -14,8 +14,8 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-CLI = os.path.join(ROOT, "dataset", "cli-players", "cli.mjs")
 KIT = os.path.join(ROOT, "dataset", "gaberil-dataset-kit")
+CLI = os.path.join(KIT, "run.mjs")
 NODE = shutil.which("node")
 KEPT_BACK = "(kept back)"
 
@@ -49,15 +49,19 @@ class CommandLinePlayers(unittest.TestCase):
 
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
-        # nothing is ever written into the kit's own folder
+        # with --out and --spent set, nothing is written into the kit's folder
         self.assertEqual(kit_files(), self.before)
 
     def run_cli(self, *args, env=None):
         done = subprocess.run(
-            [NODE, CLI, "--out", os.path.join(self.tmp, "runs"), *args],
+            [NODE, CLI, "--out", os.path.join(self.tmp, "runs"), "--spent",
+             os.path.join(self.tmp, "spent.jsonl"), *args],
             capture_output=True, text=True, timeout=120,
             env={**self.env, **(env or {})})
         return done.returncode, done.stdout + done.stderr
+
+    def seen_or_none(self):
+        return self.seen() if os.path.exists(self.log) else []
 
     def seen(self):
         with open(self.log, encoding="utf-8") as fh:
@@ -86,6 +90,7 @@ class CommandLinePlayers(unittest.TestCase):
         self.assertEqual(record["thinking"]["B"],
                          "the tool's own setting, not kept")
         self.assertEqual(record["transport"], "command-line tools")
+        self.assertEqual(record["notes"], "pilot-cli")
         self.assertEqual(record["tools"]["A"]["system_prompt"],
                          "the note only")
         self.assertEqual(record["tools"]["B"]["model"], "the tool's default")
@@ -163,12 +168,18 @@ class CommandLinePlayers(unittest.TestCase):
         for c in asked:
             self.assertIn("EARLIER, YOU ANSWERED:\nIt was fine.", c["stdin"])
 
-    def test_the_plain_notes_are_refused_for_command_line_players(self):
-        rc, out = self.run_cli("--pilot", "pilot", "--model", "cli:claude",
-                               "--model-b", "cli:agy",
-                               "talk-everyday-2-gaberil")
+    def test_the_notes_have_to_match_the_players(self):
+        for folder in ("pilot", "pilot-mixed"):
+            rc, out = self.run_cli("--pilot", folder, "--model", "cli:claude",
+                                   "--model-b", "cli:agy",
+                                   "talk-everyday-2-gaberil")
+            self.assertEqual(rc, 1)
+            self.assertIn("need the notes in pilot-cli", out)
+        rc, out = self.run_cli("--pilot", "pilot-cli", "--fake",
+                               "rebuild-1-gaberil")
         self.assertEqual(rc, 1)
-        self.assertIn("pilot-mixed", out)
+        self.assertIn("would not be true here", out)
+        self.assertEqual(self.seen_or_none(), [])
 
     def test_a_limit_on_calls_stops_the_run(self):
         rc, out = self.run_cli("--calls", "1", "--model", "cli:claude",
@@ -192,6 +203,7 @@ class CommandLinePlayers(unittest.TestCase):
         record, _ = self.exchange("rebuild-1-gaberil")
         self.assertEqual(record["ended"], "finished")
         self.assertNotIn("transport", record)
+        self.assertEqual(record["notes"], "pilot")
 
     def test_an_unknown_tool_is_not_a_model(self):
         rc, out = self.run_cli("--model", "cli:gpt", "talk-everyday-2-gaberil")

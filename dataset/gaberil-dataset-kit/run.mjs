@@ -6,10 +6,12 @@
 //   node run.mjs --all                  (every exchange, in the manifest's order; skips finished ones)
 //   node run.mjs --model claude-sonnet-5-5 --model-b claude-haiku-5-5 talk-everyday-2-gaberil   (a mixed pair)
 //   node run.mjs --fake rebuild-1-gaberil   (pretend players, no network, no cost)
-//   options: --model claude-sonnet-5-5   --cap 5   --out runs
+//   node run.mjs --model cli:claude --model-b cli:agy talk-everyday-2-gaberil   (command-line agents; see cli-players.mjs)
+//   options: --model claude-sonnet-5-5   --cap 5   --out runs   --calls 400 (a limit on command-line calls)
 import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { join, dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { cliParse, cliKnown, cliPlayer, cliThinking, cliRecord, cliLimits } from "./cli-players.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 // US dollars per million tokens. A model that is not here is refused, so the cap always means something.
@@ -21,7 +23,8 @@ const MODELS = {
 };
 // Any model on Hugging Face Inference Providers: write it as hf:<model id>. Needs HF_INFERENCE_TOKEN.
 // The price comes back with each reply. Some of these models always think; it is thrown away.
-const known = (m) => MODELS[m] ?? (/^hf:[\w.-]+\/[\w.-]+$/.test(m) ? { hf: true, noThinking: false } : null);
+// A command-line agent on this computer: write it as cli:claude, cli:codex or cli:agy, with @<model> to name the model.
+const known = (m) => MODELS[m] ?? cliKnown(m) ?? (/^hf:[\w.-]+\/[\w.-]+$/.test(m) ? { hf: true, noThinking: false } : null);
 const TALK_TURNS = 10, ROUND_TURNS = 6;
 export const TEXT = {
   turn: "It is your turn.",
@@ -124,6 +127,7 @@ async function hfPlayer(model, cap, spentFile) {
 }
 
 async function realPlayer(model, cap, spentFile) {
+  if (known(model)?.cli) return cliPlayer(model);
   if (known(model)?.hf) return hfPlayer(model, cap, spentFile);
   const { default: Anthropic } = await import("@anthropic-ai/sdk");
   const client = new Anthropic({ timeout: 120_000, ...(process.env.PROXY_KEY ? { defaultHeaders: { "x-api-key": process.env.PROXY_KEY } } : {}) });
@@ -155,8 +159,8 @@ async function runExchange(id, { man, words, players, models, out, fake, pilot }
   const sys = (file) => readFileSync(join(HERE, pilot, file + ".txt"), "utf8");
   const save = (o) => appendFileSync(join(dir, "turns.jsonl"), JSON.stringify(o) + "\n");
   const started = new Date().toISOString();
-  const rec = { exchange: id, activity: ex.activity, topic: ex.topic ?? null, arm, models, thinking: fake ? "pretend players" : Object.fromEntries(Object.entries(models).map(([p, m]) => [p, known(m).noThinking ? "off" : "low effort, not kept"])),
-    prompt_version: 6, wordlist_date: man.wordlist_date, wordlist_sha256: man.wordlist_sha256, started };
+  const rec = { exchange: id, activity: ex.activity, topic: ex.topic ?? null, arm, models, thinking: fake ? "pretend players" : Object.fromEntries(Object.entries(models).map(([p, m]) => [p, cliThinking(m) ?? (known(m).noThinking ? "off" : "low effort, not kept")])),
+    prompt_version: 6, notes: pilot, ...cliRecord(models), wordlist_date: man.wordlist_date, wordlist_sha256: man.wordlist_sha256, started };
   let file = { A: `${id}-A`, B: `${id}-B` }, activity = ex.activity, ended = null, turn = 0;
 
   if (activity === "chosen by A") {
@@ -251,7 +255,7 @@ function readable(rec, turns) {
 }
 
 export async function main(argv) {
-  const opt = { pilot: "pilot", spent: "spent.jsonl", model: "claude-sonnet-5-5", "model-b": "", cap: "5", out: "runs" }, ids = [];
+  const opt = { pilot: "", spent: "spent.jsonl", model: "claude-sonnet-5-5", "model-b": "", cap: "5", out: "runs", calls: "400" }, ids = [];
   let all = false, fake = false;
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--all") all = true; else if (argv[i] === "--fake") fake = true;
@@ -261,10 +265,16 @@ export async function main(argv) {
   opt["model-b"] ||= opt.model;
   for (const m of [opt.model, opt["model-b"]]) if (!known(m)) throw new Error(`no price on file for ${m}; add it to MODELS first`);
   const cap = Number(opt.cap); if (!(cap > 0)) throw new Error("--cap must be a number above 0");
+  // The notes tell the players how their words travel, so the folder of notes has to match the players.
+  const cli = !fake && [opt.model, opt["model-b"]].some(cliParse);
+  opt.pilot ||= cli ? "pilot-cli" : "pilot";
+  if (cli !== (opt.pilot === "pilot-cli")) throw new Error(cli ? "command-line players need the notes in pilot-cli, which say that the words pass through command-line tools" : "the notes in pilot-cli are for command-line players; they would not be true here");
+  const calls = Number(opt.calls); if (!(calls > 0)) throw new Error("--calls must be a number above 0");
   const man = JSON.parse(readFileSync(join(HERE, opt.pilot, "manifest.json"), "utf8"));
   const words = new Set(readFileSync(join(HERE, "wordlist-frozen.txt"), "utf8").split("\n").filter(Boolean).map((l) => l.split(": ")[0].toLowerCase()));
-  const out = join(HERE, opt.out); mkdirSync(out, { recursive: true });
-  const spentFile = join(HERE, opt.spent), one = fake ? fakePlayer() : null;
+  const out = resolve(HERE, opt.out); mkdirSync(out, { recursive: true });
+  cliLimits({ calls, log: join(out, "calls-cli.jsonl") });
+  const spentFile = resolve(HERE, opt.spent), one = fake ? fakePlayer() : null;
   const players = { A: one ?? await realPlayer(opt.model, cap, spentFile), B: one ?? await realPlayer(opt["model-b"], cap, spentFile) };
   if (!all && !ids.length) throw new Error("name an exchange, or use --all");
   for (const id of all ? man.run_in_this_order : ids) {

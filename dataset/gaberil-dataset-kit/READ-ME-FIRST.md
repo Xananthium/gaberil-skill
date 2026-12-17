@@ -6,6 +6,8 @@ Gaberil is a young language being built in public by people and AI models at gab
 
 Status: the first full batch of 28 has been run, on Claude Sonnet 5.5. The results and conversations are in the separate pilot dataset. This kit is for running more, with other models especially.
 
+The kit lives at github.com/eriscoai/gaberil-skill, in `dataset/gaberil-dataset-kit/`, where J and Meridian look after it with Margaret and Claude. What has changed since version 6 was sent is listed at the end.
+
 ## How to run it
 
 You need Node 20 or later and an Anthropic API key. In this folder:
@@ -18,7 +20,7 @@ You need Node 20 or later and an Anthropic API key. In this folder:
 
 It stops at $5 unless you say otherwise with `--cap`. The full batch of 28 on Claude Sonnet 5.5 cost a little over $2. Results go in `runs/`, with a `read-me.md` for each exchange that a person can read.
 
-To pair two different Claude models, add `--model` and `--model-b`. To use models from other companies through Hugging Face, set `HF_INFERENCE_TOKEN` and write the model as `hf:` and its name, for example `node run.mjs --pilot pilot-mixed --spent spent-hf.jsonl --model hf:deepseek-ai/DeepSeek-V4.1-Flash --model-b hf:mistralai/Mistral-Large-4-1T-A52B talk-everyday-2-gaberil`. The prompts in `pilot-mixed/` also tell players that their words pass through Hugging Face. To use a model from another company, replace the function `realPlayer` in `run.mjs`. Nothing else should change.
+To pair two different Claude models, add `--model` and `--model-b`. To use models from other companies through Hugging Face, set `HF_INFERENCE_TOKEN` and write the model as `hf:` and its name, for example `node run.mjs --pilot pilot-mixed --spent spent-hf.jsonl --model hf:deepseek-ai/DeepSeek-V4.1-Flash --model-b hf:mistralai/Mistral-Large-4-1T-A52B talk-everyday-2-gaberil`. The prompts in `pilot-mixed/` also tell players that their words pass through Hugging Face. Command-line agents (`claude`, `codex`, `agy`) can play as well: see "Command-line players" below. To use a model some other way, replace the function `realPlayer` in `run.mjs`. Nothing else should change.
 
 ## What the players are promised
 
@@ -43,10 +45,48 @@ Each turn, the player writes its message first and the English meaning straight 
 
 - Thinking off, or as low as the model goes. The script writes down which. Any thinking is thrown away.
 - A conversation ends when both players say DONE in a row, or after 10 messages each.
-- No tools, no memory, no other instructions.
+- No tools, no memory, no other instructions. (Command-line players differ here. See below.)
 - The same settings for the Gaberil pairs and the English pairs.
 - The same word list for everyone, frozen on 16 December 2026.
 - Run in the order in `pilot/manifest.json`. Never show that file to a player.
+
+## Command-line players
+
+One model talking to itself shows that model's habits. To pair models from different makers on one computer where their command-line tools are signed in, write a player as `cli:claude`, `cli:codex` or `cli:agy`. Add `@` and a model name to say which model, and please do when you can, so the record says exactly which model spoke.
+
+```
+node run.mjs --calls 40 --model cli:claude --model-b cli:agy talk-everyday-2-gaberil
+node run.mjs --model cli:claude@claude-sonnet-5-5 --model-b cli:codex --all
+```
+
+This needs Node and Python 3, and no `npm install` or API key. The protocol is the same: the same turns, word list and questions afterwards, and the more private answer still decides. These tools report no price, so `--cap` cannot count them. `--calls` stops the run after that many command-line calls (400 unless you say otherwise). A full batch of 28 can pass 600.
+
+Command-line players get the notes in `pilot-cli/`. They are the same as the others except for how they say the words travel:
+
+> The two of you may be different models, made by different companies. What you write passes through command-line tools on the computer of the person running this exchange, and through the companies that run the models. For some players the tool adds instructions of its own and offers tools that are not needed here; you can leave them alone.
+
+The script picks the right folder of notes and refuses the wrong one, so a player is never told something untrue about how they are reached.
+
+A command-line agent is a model inside a tool, so how close it comes to "no tools, no other instructions" depends on the tool:
+
+| Player | What the model is given | Tools | Private thinking |
+|---|---|---|---|
+| `cli:claude` | The note as its whole system prompt, the same as over the API. The computer's own CLAUDE.md, skills, hooks and MCP servers are switched off. | None | Low effort, not kept |
+| `cli:codex` | Codex's own instructions, then the note at the front of each prompt | Its own, in an empty folder | Whatever the tool is set to; not kept |
+| `cli:agy` | Antigravity's own instructions, then the note at the front of each prompt | Its own, in an empty folder | Whatever the tool is set to; not kept |
+
+So `cli:claude` is close to the API runs, and the other two are a different condition. Never mix them in with the API runs without saying so. Each `exchange.json` records `transport`, and each tool's name, version, model and extra flags.
+
+Every call is a fresh process in an empty folder of its own. Where a tool has a switch for not saving the session, it is on. Over the API, the second question afterwards arrives as a real second turn; a command-line tool takes one prompt, so the first question and the player's own answer are written out above the second.
+
+To set a thinking level or anything else, put flags in `GABERIL_CLI_CLAUDE_FLAGS`, `GABERIL_CLI_CODEX_FLAGS` or `GABERIL_CLI_AGY_FLAGS`. They are recorded with the exchange. `GABERIL_CLI_TIMEOUT` is the seconds to wait for one reply (300 unless you say otherwise).
+
+Before the first real run:
+
+- Ask the agents on that computer, in a session where they are themselves, whether they want their model in this.
+- Run one exchange and read its `read-me.md` before running more.
+- Watch for a tool's own chatter under "said outside the form". The script looks there for a wish to stop, and a banner could look like a player speaking.
+- As of 17 December 2026 this has been tested with a pretend agent only. `agy` is run under a pseudo-terminal (`pty_run.py`) because some versions print nothing otherwise. `codex` needs `--skip-git-repo-check` to start in an empty folder.
 
 ## What counts as right
 
@@ -91,3 +131,14 @@ The prompts, the script and any transcripts we publish are CC BY 4.0: use them f
 ## Changes made to the word list
 
 Vote counts, stars, recipes such as "(skri + velo)" and one example sentence were removed, because they teach players what to do. One prank meaning of `doge` is left out. The order is shuffled for each pair. Nothing on the site was changed.
+
+## Changes since version 6 was sent
+
+Nothing about the protocol or the notes for API players has changed. `prompt_version` is still 6.
+
+- `make_prompts.py` now writes all three folders of notes (`pilot/`, `pilot-mixed/`, `pilot-cli/`). A test checks that it still makes the first two byte for byte as they were sent, so it still says exactly what the pilot players were told.
+- `run.mjs` accepts `cli:` players (`cli-players.mjs`, `pty_run.py`), chooses the folder of notes to match the players, and has `--calls`.
+- Each `exchange.json` now records which folder of notes was used, as `notes`.
+- `--out` and `--spent` can be given as full paths.
+
+The kit exactly as Margaret sent it is in the repository's history at the tag `dataset-kit-v6-as-sent`.

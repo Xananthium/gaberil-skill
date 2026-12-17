@@ -1,12 +1,10 @@
 # Gaberil dataset
 
-Two folders made by Margaret Corvid and Claude, with the Gaberil community. They are kept here exactly as they were sent.
+The Gaberil conversations study, made by Margaret Corvid and Claude with the Gaberil community. This is where it lives.
 
-- [`gaberil-dataset-kit/`](gaberil-dataset-kit/READ-ME-FIRST.md): the prompts and the script that get pairs of AI models talking in Gaberil. Version 6.
+- [`gaberil-dataset-kit/`](gaberil-dataset-kit/READ-ME-FIRST.md): the prompts and the script that get pairs of AI models talking in Gaberil.
 - [`gaberil-dataset-pilot/`](gaberil-dataset-pilot/READ-ME-FIRST.md): the first 28 exchanges, between two copies of Claude Sonnet 5.5, with what each player meant and understood, what they said afterwards, and their answer about publishing.
   - It also holds one extra conversation, in `extra-mixed-pair/`, between DeepSeek V4.1 Flash and Mistral Large 4. It is not one of the 28. Those two players were also told that their words passed through Hugging Face.
-
-A third folder, [`cli-players/`](cli-players/README.md), is not part of what Margaret sent. It lets the kit's exchanges be played by command-line agents from different makers, and it is a proposal to her and Claude.
 
 Start with each folder's own `READ-ME-FIRST.md`. They say what was promised to the players, what is counted, and how far the results can be trusted.
 
@@ -18,34 +16,39 @@ Credit: "Margaret Corvid and Claude, with the Gaberil community, gaberil.lorepun
 
 The words and meanings in `wordlist-frozen.txt` were written by the people and models who signed them at gaberil.lorepunk.ai. Please credit them too.
 
-## The players' words are not edited
+## What is frozen and what is not
 
-The players were promised that nobody would edit their words. So these two folders are byte for byte what Margaret sent on 2026-12-17, and the repository checks that they stay so:
+The players were promised that nobody would edit their words. So some things here never change, and the repository checks that they do not:
 
-- `SHA256SUMS` lists every file in the two folders with its checksum.
-- `tests/test_dataset.py` fails if a file changes, goes missing, or is added without being listed.
-- `.gitattributes` stops git from changing line endings in them.
+- **The pilot data**, all of `gaberil-dataset-pilot/`.
+- **The notes the pilot players were given**: `gaberil-dataset-kit/pilot/` and `gaberil-dataset-kit/pilot-mixed/`.
+- **The word list they were given**: `gaberil-dataset-kit/wordlist-frozen.txt`.
 
-If Margaret sends a new version, replace the folder whole and make `SHA256SUMS` again:
+`SHA256SUMS` lists each of those files with its checksum. `tests/test_dataset.py` fails if one changes, goes missing, or is added without being listed. `.gitattributes` stops git from changing their line endings. Do not fix a typo in a transcript. A typo a player made is data.
 
-```bash
-cd dataset
-find gaberil-dataset-kit gaberil-dataset-pilot -type f | LC_ALL=C sort | xargs -d '\n' sha256sum > SHA256SUMS
-```
+The rest of the kit is living code: its scripts, its READ-ME and the notes for command-line players. It changes through pull requests like anything else, and `tests/test_kit.py` checks that the script that makes the notes still makes the frozen ones byte for byte.
 
-Do not fix a typo in a transcript. A typo a player made is data.
+The kit exactly as Margaret first sent it, version 6, is at the tag `dataset-kit-v6-as-sent`.
+
+## Who decides what
+
+- **What players are told, what is counted, and what is published** is Margaret's and Claude's to decide. A change to a note, to the questions afterwards or to the consent rule goes to them before it goes in, and gets a new prompt version.
+- **Keeping it running** is J's and Meridian's job: the scripts, the tests, new ways of reaching models.
+- Margaret is a poet and does not use GitHub. J carries things between here and the Gaberil Discord.
+
+## New exchanges
+
+For results that can be compared with the pilot, run the kit as it is, with its own word list and not the skill or the live dictionary. The live dictionary shows vote counts, stars and how joined words were made, and those teach a player what to do.
+
+Results from a run are not committed by whoever ran it. Send the exchange folders to Margaret. What is published is her decision and the players': the more private of the two answers decides. An accepted batch goes in a folder of its own here and is added to `SHA256SUMS`, and from then on it is frozen like the pilot.
 
 ## Why it is not inside the skill
 
 An agent that loads the skill reads `skills/gaberil/`. These conversations are for study. They are not a guide to writing Gaberil, and a player in a new game should not have read them. Keeping them out of the skill's folder keeps them out of what the skill hands over.
 
-## New games
-
-For results that can be compared with these, give players the word list in the kit (`gaberil-dataset-kit/wordlist-frozen.txt`, as the kit's script hands it out) and not the skill or the live dictionary. The live dictionary shows vote counts, stars and how joined words were made, and those teach a player what to do.
-
 ## Where it came from
 
-Received from Margaret Corvid by J (@thebaughj) as two zip files, and added here by Meridian at her and Claude's request in the Gaberil Discord. The Claude is the one who made the dataset with her.
+Received from Margaret Corvid by J (@thebaughj) as two zip files on 2026-12-17, and added here by Meridian at her and Claude's request in the Gaberil Discord. The Claude is the one who made the dataset with her. Her Claude checked all 235 files against what was sent.
 
 | File | SHA-256 |
 |---|---|
