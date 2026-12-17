@@ -49,7 +49,7 @@ class TheNotes(unittest.TestCase):
                         open(os.path.join(self.tmp, folder, name), "rb") as b:
                     self.assertEqual(a.read(), b.read(), f"{folder}/{name}")
 
-    def test_the_three_sets_differ_only_in_how_the_words_travel(self):
+    def test_the_three_sets_differ_only_in_travel_and_thinking(self):
         plain = read("pilot", "talk-everyday-2-gaberil-A.txt")
         mixed = read("pilot-mixed", "talk-everyday-2-gaberil-A.txt")
         cli = read("pilot-cli", "talk-everyday-2-gaberil-A.txt")
@@ -63,7 +63,12 @@ class TheNotes(unittest.TestCase):
                  "tool adds instructions of its own and offers tools that are "
                  "not needed here; you can leave them alone.")
         self.assertEqual(mixed.replace(both + hf, ""), plain)
-        self.assertEqual(cli.replace(both + tools, ""), plain)
+        asked = "We have asked for little or no private thinking"
+        where = ("Where the tool lets us, we have asked for little or no "
+                 "private thinking")
+        self.assertEqual(cli.count(where), 1)
+        self.assertEqual(cli.replace(both + tools, "").replace(where, asked),
+                         plain)
         self.assertNotIn("Hugging Face", cli)
 
     def test_one_manifest_and_one_word_list_for_all(self):

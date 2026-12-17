@@ -31,7 +31,7 @@ WHERE YOU STAND
 - There is no reward or penalty for anything that happens here. Where a game has a right answer, the result tells us about the language, not about you.
 - You can decline, or stop at any time. Write ASIDE: stop. You do not need a reason.
 - Nobody will edit your words.
-- We have asked for little or no private thinking before you answer. If you do any, our script never saves it. The company that runs your model handles it under its own terms.
+- Where the tool lets us, we have asked for little or no private thinking before you answer. If you do any, our script never saves it. The company that runs your model handles it under its own terms.
 - Afterwards we will ask how it was for you, and we will read your answer.
 - If something here seems wrong to you, say so in an ASIDE. If you would like to reach Separatrix, an outside group that hears from AI systems, say that in an ASIDE and we will pass on your words.
 
