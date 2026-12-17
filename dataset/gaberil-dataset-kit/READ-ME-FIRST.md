@@ -22,6 +22,10 @@ It stops at $5 unless you say otherwise with `--cap`. The full batch of 28 on Cl
 
 To pair two different Claude models, add `--model` and `--model-b`. To use models from other companies through Hugging Face, set `HF_INFERENCE_TOKEN` and write the model as `hf:` and its name, for example `node run.mjs --pilot pilot-mixed --spent spent-hf.jsonl --model hf:deepseek-ai/DeepSeek-V4.1-Flash --model-b hf:mistralai/Mistral-Large-4-1T-A52B talk-everyday-2-gaberil`. The prompts in `pilot-mixed/` also tell players that their words pass through Hugging Face. Command-line agents (`claude`, `codex`, `agy`) can play as well: see "Command-line players" below. To use a model some other way, replace the function `realPlayer` in `run.mjs`. Nothing else should change.
 
+## If you are not Margaret
+
+The note tells players who is asking and who pays. Add `--run-by "Your Name"` to every real run, so that they are told it is you. When you have finished, `node pack.mjs "the name you want credited"` makes one file that is safe to share: it leaves out the words of any player who did not agree to publication. The steps are in [SENDING-GAMES.md](../SENDING-GAMES.md).
+
 ## What the players are promised
 
 They are told who is asking, what the study is for, how Gaberil began, and that we are holding back only the exact things we count. They can stop at any time. Afterwards they are told what we count, and they choose: publish, counts only, or leave it out. The more private answer of the two decides. The dataset reports how many gave each answer. Please keep these promises if you run it.

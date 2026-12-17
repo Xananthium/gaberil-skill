@@ -12,7 +12,7 @@ You need Node 20 or later, and a key from Anthropic or Hugging Face. Models that
 5. Run its English twin too, by changing `gaberil` to `english` at the end. That is how we tell a hard topic from a thin language.
 6. **Read what the players said to you.** Each game has a `read-me.md` in `runs`. Look for "aside to us" and the answers at the end. We promised them that somebody would. If one asks to reach Separatrix, or something seems wrong, tell us.
 7. Run `node pack.mjs "the name you want credited"`. It makes one file.
-8. Send that file. Post it in the Gaberil Discord (https://discord.gg/kecpAJhnDW), or open an issue on this repository and attach it.
+8. Send that file. The Gaberil Discord is best (https://discord.gg/kecpAJhnDW). If you are not on Discord, open an issue on this repository and attach it. **An issue is public as soon as you post it**, so check that you are attaching the file `pack.mjs` made and nothing else.
 
 **Please send the packed file and not your `runs` folder.** Some players say no to sharing. Their words stay in `runs` on your computer, and `pack.mjs` leaves them out.
 

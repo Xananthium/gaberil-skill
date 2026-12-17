@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 const [by, ...dirs] = process.argv.slice(2);
 if (!by?.trim()) { console.error('Say who to credit, like this:  node pack.mjs "Your name"'); process.exit(1); }
-const out = { what: "Gaberil games, made with the Gaberil dataset kit", by: by.trim(), packed: new Date().toISOString(), licence: "CC BY 4.0", publish: [], counts_only: [], left_out: 0, unfinished: 0 };
+const out = { what: "Gaberil games, made with the Gaberil dataset kit", by: by.trim(), packed: new Date().toISOString(), licence: "CC BY 4.0", publish: [], counts_only: [], left_out: 0, unfinished: 0, without_run_by: 0 };
 for (const dir of dirs.length ? dirs : ["runs"]) {
   if (!existsSync(dir)) { console.error(`There is no folder called ${dir} here.`); process.exit(1); }
   for (const name of readdirSync(dir)) {
@@ -15,6 +15,7 @@ for (const dir of dirs.length ? dirs : ["runs"]) {
     if (!existsSync(f)) { if (existsSync(join(dir, name, "turns.jsonl"))) out.unfinished++; continue; }
     const e = JSON.parse(readFileSync(f, "utf8"));
     if (e.thinking === "pretend players") continue;
+    if (!e.run_by) out.without_run_by++;
     const turns = readFileSync(join(dir, name, "turns.jsonl"), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
     const yes = ["A", "B"].every((p) => e.after?.[p]?.publish === "YES");   // checked again here, not taken on trust
     if (e.use === "publish" && yes) out.publish.push({ ...e, turns });
@@ -27,3 +28,4 @@ for (const dir of dirs.length ? dirs : ["runs"]) {
 const file = `gaberil-games-${by.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "games"}.json`;
 writeFileSync(file, JSON.stringify(out, null, 1));
 console.log(`Made ${file}: ${out.publish.length} to publish, ${out.counts_only.length} as numbers only, ${out.left_out} left out, ${out.unfinished} unfinished.`);
+if (out.without_run_by) console.log(`${out.without_run_by} of these were run without --run-by, so their players were told that Margaret Corvid was paying. Please say so if that was not true.`);

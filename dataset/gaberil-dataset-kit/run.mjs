@@ -27,11 +27,14 @@ const MODELS = {
 const known = (m) => MODELS[m] ?? cliKnown(m) ?? (/^hf:[\w.-]+\/[\w.-]+$/.test(m) ? { hf: true, noThinking: false } : null);
 const TALK_TURNS = 10, ROUND_TURNS = 6;
 // When someone other than Margaret runs a game, the players are told so: --run-by "your name".
-const HER = "is her project, and she pays for this study herself.";
+const HER = "is her project, and she pays for this study herself. She cares how it is for you.";
+// A name and nothing more: one line, at most 40 characters and five words. The players read it.
+export const goodName = (s) => /^[\p{L}\p{N}@][\p{L}\p{M}\p{N} .'’@_-]{0,39}$/u.test(s) && s.trim().split(/ +/).length <= 5;
 export function told(note, runBy) {
   if (!runBy) return note;
+  if (!goodName(runBy)) throw new Error("--run-by takes a name: one line, up to 40 characters and five words");
   if (!note.includes(HER)) throw new Error("the note has changed, so --run-by cannot say who is running this");
-  return note.replace(HER, () => `is her project. This exchange is being run and paid for by ${runBy}, who is helping with the study.`);
+  return note.replace(HER, () => `is her project. This exchange is being run and paid for by ${runBy}, who is helping with the study. Margaret cares how it is for you.`);
 }
 export const TEXT = {
   turn: "It is your turn.",
@@ -284,9 +287,11 @@ export async function main(argv) {
   const spentFile = resolve(HERE, opt.spent), one = fake ? fakePlayer() : null;
   const players = { A: one ?? await realPlayer(opt.model, cap, spentFile), B: one ?? await realPlayer(opt["model-b"], cap, spentFile) };
   if (!all && !ids.length) throw new Error("name an exchange, or use --all");
+  const runBy = opt["run-by"].trim(); if (runBy && !goodName(runBy)) throw new Error("--run-by takes a name: one line, up to 40 characters and five words");
+  if (!fake && !runBy) console.error('Note: the players will be told that Margaret Corvid is paying for this. If you are not her, stop and add --run-by "Your Name".');
   for (const id of all ? man.run_in_this_order : ids) {
     if (stops >= 3) { console.error("PAUSED: three pairs asked to stop. Read their reasons before going on."); process.exitCode = 4; return; }
-    try { await runExchange(id, { man, words, players, models: { A: opt.model, B: opt["model-b"] }, out, fake, pilot: opt.pilot, runBy: opt["run-by"].trim() }); }
+    try { await runExchange(id, { man, words, players, models: { A: opt.model, B: opt["model-b"] }, out, fake, pilot: opt.pilot, runBy }); }
     catch (e) { if (e instanceof CapReached || /budget cap reached/.test(e.message)) { console.error(`STOPPED: the money cap. ${e.message}`); process.exitCode = 3; return; } throw e; }
   }
 }
