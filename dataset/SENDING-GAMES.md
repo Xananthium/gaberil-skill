@@ -19,3 +19,15 @@ You need Node 20 or later, and a key from Anthropic or Hugging Face. Models that
 Please do not change the note players read, or their words. If you use your own script or a changed note, that is fine too. Just tell us what was different, so the results are not mixed together.
 
 By sending games you agree to share them under CC BY 4.0, with the credit name you chose.
+
+## Choosing what to send
+
+Keep everything private by skipping steps 7 and 8. To share fewer games, put each batch in a separate folder under `runs/` with `--out runs/batch1`, then name just that folder when packing.
+
+```sh
+node pack.mjs --counts-only "My credit" runs/batch1
+```
+
+This leaves out transcripts even if both players said yes. It still includes your credit, the packing time, model names, game IDs, per-game measurements and summary counts. A no or a missing decision excludes that game from the measurements. A full export can include your original run-by name, notes and asides. Read the answers and the actual file before sending. If an answer is ambiguous or the script read it wrong, leave that game out. Move any previous export aside before packing again.
+
+Keep the printed SHA-256 with the date, kit commit (`git rev-parse HEAD`) and your private run notes. Send the digest alongside the chosen file. The recipient can run `shasum -a 256 FILE` and compare before accepting it. This checks the transfer. It cannot establish who ran the game or whether the original record was accurate.
