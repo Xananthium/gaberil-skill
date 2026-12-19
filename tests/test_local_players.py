@@ -40,7 +40,7 @@ class LocalPlayers(unittest.TestCase):
             url = f"http://127.0.0.1:{srv.server_port}/v1"
             try:
                 run = subprocess.run(["node", KIT / "run.mjs", "--local", "server",
-                                      "--model", "small", "--model-b", "large",
+                                      "--effort", "low", "--model-label", "Large Q4", "--model", "small", "--model-b", "large",
                                       "--run-by", "Test", "--out", tmp, "talk-everyday-3-english"],
                                      env=dict(os.environ, GABERIL_BASE_URL=url, GABERIL_TOKEN="test-key"),
                                      capture_output=True, text=True, timeout=30)
@@ -52,9 +52,12 @@ class LocalPlayers(unittest.TestCase):
             record = json.loads((folder / "exchange.json").read_text())
             self.assertEqual(record["use"], "counts only")
             self.assertEqual(record["prompt_version"], "6-local-1")
+            self.assertEqual(record["requested_effort"], "low")
+            self.assertEqual(record["operator_models"], {"A": "Large Q4", "B": None})
             self.assertEqual(record["turns"], 20)
             self.assertEqual(len(calls), 24)
             for path, auth, req in calls:
+                self.assertEqual(req["reasoning_effort"], "low")
                 self.assertEqual(path, "/v1/chat/completions")
                 self.assertEqual(auth, "Bearer test-key")
                 self.assertIn("server chosen", req["messages"][0]["content"])

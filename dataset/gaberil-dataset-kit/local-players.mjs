@@ -24,14 +24,15 @@ export function localNote(note) {
     .replace(thinking, "The script saves your answer. It discards separate reasoning fields returned by the server.");
 }
 
-export function localPlayer(server, model) {
+export function localPlayer(server, model, effort) {
+  if (effort && !/^[a-z0-9_-]+$/i.test(effort)) throw new Error("Use a single effort level");
   checkModel(model);
   const headers = { "Content-Type": "application/json" };
   if (server.token) headers.Authorization = "Bearer " + server.token;
   return async ({ system, user, prior = [] }) => {
     const response = await fetch(server.url + "/chat/completions", {
       method: "POST", headers, redirect: "error", signal: AbortSignal.timeout(300_000),
-      body: JSON.stringify({ model, max_tokens: 4000, stream: false,
+      body: JSON.stringify({ model, max_tokens: 4000, stream: false, reasoning_effort: effort || undefined,
         messages: [{ role: "system", content: system }, ...prior, { role: "user", content: user }] }),
     });
     if (!response.ok) throw new Error("Local chat returned HTTP " + response.status);
