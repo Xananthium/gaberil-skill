@@ -1,4 +1,4 @@
-// Makes one file of your games that is safe to share.
+// Makes a file to review before sharing.
 //   node pack.mjs "the name you want credited"            (reads runs/)
 //   node pack.mjs "the name you want credited" runs runs-mixed
 // Games where BOTH players said YES go in whole. For COUNTS ONLY, numbers go in and no words.
@@ -6,6 +6,17 @@
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
+// Check the opening answer against the saved decision. Leave ambiguous replies out.
+function answer(record) {
+  if (typeof record?.debrief !== "string") return null;
+  const text = record.debrief.trim();
+  const first = text.split(/\r?\n/, 1)[0];
+  const plain = /^(YES|COUNTS ONLY)[.!]?$/i.exec(first);
+  const full = /^YES: publish it, with (my|your) English notes and \1 answers, under the name of \1 model\.(?: I understand that anything published may become training data for future models\.)?$/i;
+  const decision = full.test(first) ? "YES" : plain?.[1].toUpperCase();
+  if (decision !== record.publish || /^(?:NO|COUNTS ONLY)\b/im.test(text.slice(first.length).trim())) return null;
+  return record.publish;
+}
 const args = process.argv.slice(2);
 const countsOnly = args[0] === "--counts-only";
 if (countsOnly) args.shift();
@@ -20,7 +31,7 @@ for (const dir of dirs.length ? dirs : ["runs"]) {
     if (!existsSync(f)) { if (existsSync(join(dir, name, "turns.jsonl"))) out.unfinished++; continue; }
     const e = JSON.parse(readFileSync(f, "utf8"));
     if (e.thinking === "pretend players") continue;
-    const answers = ["A", "B"].map(p => e.after?.[p]?.publish);
+    const answers = ["A", "B"].map(p => answer(e.after?.[p]));
     // A stale summary must never grant permission, even for counts.
     if (!["publish", "counts only"].includes(e.use) ||
         !answers.every(a => a === "YES" || a === "COUNTS ONLY")) {

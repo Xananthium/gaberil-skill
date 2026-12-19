@@ -31,3 +31,5 @@ node pack.mjs --counts-only "My credit" runs/batch1
 This leaves out transcripts even if both players said yes. It still includes your credit, the packing time, model names, game IDs, per-game measurements and summary counts. A no or a missing decision excludes that game from the measurements. A full export can include your original run-by name, notes and asides. Read the answers and the actual file before sending. If an answer is ambiguous or the script read it wrong, leave that game out. Move any previous export aside before packing again.
 
 Keep the printed SHA-256 with the date, kit commit (`git rev-parse HEAD`) and your private run notes. Send the digest alongside the chosen file. The recipient can run `shasum -a 256 FILE` and compare before accepting it. This checks the transfer. It cannot establish who ran the game or whether the original record was accurate.
+
+The packer checks for a clear first line matching the recorded answer. It recognizes a standalone YES or COUNTS ONLY and the full YES statement used in the pilot. Other wording can be left out even when a person would understand it. Check the totals and keep the original answers unchanged.

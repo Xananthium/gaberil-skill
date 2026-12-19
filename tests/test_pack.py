@@ -18,12 +18,14 @@ class Packing(unittest.TestCase):
                 ("both", "publish", "YES"), ("one", "publish", "COUNTS ONLY"),
                 ("limited", "counts only", "YES"), ("no", "counts only", "NO"),
                 ("missing", "counts only", None), ("blank", "publish", "UNCLEAR"),
-                ("excluded", "leave out", "YES")]:
+                ("excluded", "leave out", "YES"), ("ambiguous", "publish", "YES")]:
                 folder = root / "runs" / name
                 folder.mkdir(parents=True)
                 record = dict(exchange=name, use=use, run_by="Private",
                               tools={"A": {"extra_flags": ["private flag"]}},
-                              after={"A": {"publish": "YES"}, "B": {"publish": answer}})
+                              after={"A": {"publish": "YES", "debrief": "YES"},
+                                     "B": {"publish": answer, "debrief":
+                                           "Yes, but do not publish" if name == "ambiguous" else answer}})
                 (folder / "exchange.json").write_text(json.dumps(record))
                 (folder / "turns.jsonl").write_text('{"message":"private words"}')
             for flags in ([], ["--counts-only"]):
@@ -35,7 +37,7 @@ class Packing(unittest.TestCase):
                 self.assertIn(hashlib.sha256(data).hexdigest(), result.stdout)
                 self.assertNotIn(b"private flag", data)
                 out = json.loads(data)
-                self.assertEqual(out["left_out"], 4)
+                self.assertEqual(out["left_out"], 5)
                 self.assertEqual([e["exchange"] for e in out["publish"]],
                                  [] if flags else ["both"])
                 self.assertCountEqual([e["exchange"] for e in out["counts_only"]],
