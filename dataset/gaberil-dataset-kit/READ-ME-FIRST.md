@@ -25,6 +25,10 @@ For another OpenAI-compatible chat server, set `GABERIL_BASE_URL` to its API roo
 
 Use `--model-b` for a second model on the same server. Give each pair a fresh output folder. Read the result, then run the matching `talk-everyday-3-english` in that folder. To share, follow [the sending guide](../SENDING-GAMES.md) and give `runs/local` explicitly to pack.mjs. Only share model names and a run-by name you are comfortable publishing.
 
+For servers that support it, add `--effort low` (or another supported level). The kit sends `reasoning_effort` and records the requested value. A successful response does not tell us whether the server applied it. Omit the option to leave the server default alone.
+
+If the API name is an alias, add `--model-label "Model name, revision, 4-bit"` and, for a different second player, `--model-label-b`. These are operator descriptions, separate from the IDs used to route requests. They appear in full exports, so keep personal information out.
+
 These games use proposed prompt version `6-local-1`. It changes the server and reasoning disclosures in memory. Keep these results separate from the pilot. Record your model revision, quantization, server version, context length and sampling defaults privately. The kit requests up to 4,000 output tokens and uses server sampling defaults.
 
 ### Anthropic
