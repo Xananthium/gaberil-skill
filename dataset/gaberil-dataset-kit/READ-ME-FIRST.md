@@ -31,6 +31,16 @@ If the API name is an alias, add `--model-label "Model name, revision, 4-bit"` a
 
 These games use proposed prompt version `6-local-1`. It changes the server and reasoning disclosures in memory. Keep these results separate from the pilot. Record your model revision, quantization, server version, context length and sampling defaults privately. The kit requests up to 4,000 output tokens and uses server sampling defaults.
 
+### Running local games together
+
+Use `--concurrency 2` to play both halves of a comparison at once.
+
+```sh
+node run.mjs --local ollama --model llama3.1:8b --run-by "Your Name" --out runs/pair --concurrency 2 talk-everyday-3-gaberil talk-everyday-3-english
+```
+
+The default is one game at a time.  Choose a positive whole number your server can handle.  Each game has one request in flight at most, keeps its own history and saves the chosen limit in exchange.json.  Repeated game IDs run once.  The kit waits for a group to finish before starting the next.  If a request fails or three pairs have asked to stop, games already in progress can finish and no further group starts.  Larger groups can mean more games start before the pause takes effect.  This option is only available with `--local`.
+
 ### Anthropic
 
 For this route you need an Anthropic API key. In this folder:

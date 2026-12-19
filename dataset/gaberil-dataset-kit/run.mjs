@@ -160,7 +160,7 @@ async function realPlayer(model, cap, spentFile) {
 
 let stops = 0;   // if three pairs in one run ask to stop, the run pauses for a person to read why
 // ── one exchange ──
-async function runExchange(id, { man, words, players, models, out, fake, pilot, runBy, local, effort, descriptions }) {
+async function runExchange(id, { man, words, players, models, out, fake, pilot, runBy, local, effort, descriptions, concurrency }) {
   const ex = man.exchanges.find((e) => id.startsWith(e.name + "-") && e.arms.some((a) => id === `${e.name}-${a}`));
   if (!ex) throw new Error(`no exchange called ${id}`);
   const arm = id.endsWith("-english") ? "english" : "gaberil";
@@ -175,7 +175,7 @@ async function runExchange(id, { man, words, players, models, out, fake, pilot, 
   const save = (o) => appendFileSync(join(dir, "turns.jsonl"), JSON.stringify(o) + "\n");
   const started = new Date().toISOString();
   const rec = { exchange: id, activity: ex.activity, topic: ex.topic ?? null, arm, models, thinking: fake ? "pretend players" : Object.fromEntries(Object.entries(models).map(([p, m]) => [p, local ? (effort || "server default") : cliThinking(m) ?? (known(m).noThinking ? "off" : "low effort, not kept")])),
-    prompt_version: local ? "6-local-1" : 6, ...(local ? { transport: local, requested_effort: effort || null, operator_models: descriptions } : {}), run_by: runBy || null, notes: pilot, ...cliRecord(models), wordlist_date: man.wordlist_date, wordlist_sha256: man.wordlist_sha256, started };
+    prompt_version: local ? "6-local-1" : 6, ...(local ? { transport: local, concurrency, requested_effort: effort || null, operator_models: descriptions } : {}), run_by: runBy || null, notes: pilot, ...cliRecord(models), wordlist_date: man.wordlist_date, wordlist_sha256: man.wordlist_sha256, started };
   let file = { A: `${id}-A`, B: `${id}-B` }, activity = ex.activity, ended = null, turn = 0;
 
   if (activity === "chosen by A") {
@@ -270,7 +270,7 @@ function readable(rec, turns) {
 }
 
 export async function main(argv) {
-  const opt = { effort: "", "model-label": "", "model-label-b": "", local: "", pilot: "", spent: "spent.jsonl", model: "claude-sonnet-5-5", "model-b": "", cap: "5", out: "runs", "run-by": "", calls: "400" }, ids = [];
+  const opt = { concurrency: "1", effort: "", "model-label": "", "model-label-b": "", local: "", pilot: "", spent: "spent.jsonl", model: "claude-sonnet-5-5", "model-b": "", cap: "5", out: "runs", "run-by": "", calls: "400" }, ids = [];
   let all = false, fake = false;
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--all") all = true; else if (argv[i] === "--fake") fake = true;
@@ -283,6 +283,9 @@ export async function main(argv) {
     if (argv.includes("--" + key) && (!opt.local || !opt[key]?.trim()))
       throw new Error("--" + key + " requires --local and a value");
   }
+  const concurrency = Number(opt.concurrency);
+  if (argv.includes("--concurrency") && (!opt.local || !Number.isSafeInteger(concurrency) || concurrency < 1))
+    throw new Error("--concurrency requires --local and a positive integer");
   const descriptions = { A: opt["model-label"] || null, B: opt["model-label-b"] || (opt["model-b"] ? null : opt["model-label"] || null) };
   const server = opt.local && localServer(opt.local);
   opt["model-b"] ||= opt.model;
@@ -306,10 +309,18 @@ export async function main(argv) {
   if (!all && !ids.length) throw new Error("name an exchange, or use --all");
   const runBy = opt["run-by"].trim(); if (runBy && !goodName(runBy)) throw new Error("--run-by takes a name: one line, up to 40 characters and five words");
   if (!fake && !runBy) console.error('Note: the players will be told that Margaret Corvid is paying for this. If you are not her, stop and add --run-by "Your Name".');
-  for (const id of all ? man.run_in_this_order : ids) {
+  // Repeated IDs share an output folder. Never start two writers for one game.
+  const games = [...new Set(all ? man.run_in_this_order : ids)];
+  for (let i = 0; i < games.length; i += concurrency) {
     if (stops >= 3) { console.error("PAUSED: three pairs asked to stop. Read their reasons before going on."); process.exitCode = 4; return; }
-    try { await runExchange(id, { man, words, players, models: { A: opt.model, B: opt["model-b"] }, out, fake, pilot: opt.pilot, local: opt.local, effort: opt.effort, descriptions, runBy }); }
-    catch (e) { if (e instanceof CapReached || /budget cap reached/.test(e.message)) { console.error(`STOPPED: the money cap. ${e.message}`); process.exitCode = 3; return; } throw e; }
+    // Finish the current group before checking the stop rule or reporting an error.
+    const results = await Promise.allSettled(games.slice(i, i + concurrency).map(id =>
+      runExchange(id, { man, words, players, models: { A: opt.model, B: opt["model-b"] }, out, fake, pilot: opt.pilot, local: opt.local, effort: opt.effort, descriptions, concurrency, runBy })));
+    const failure = results.find(r => r.status === "rejected");
+    if (!failure) continue;
+    const e = failure.reason;
+    if (e instanceof CapReached || /budget cap reached/.test(e.message)) { console.error(`STOPPED: the money cap. ${e.message}`); process.exitCode = 3; return; }
+    throw e;
   }
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exitCode = 1; });
