@@ -1,6 +1,6 @@
 # Play some Gaberil games and send them in
 
-You need Node 20 or later, and a key from Anthropic or Hugging Face. Models that are not Claude are especially welcome.
+You need Node 20 or later. For Ollama, LM Studio or your own chat server, follow [the local instructions](gaberil-dataset-kit/READ-ME-FIRST.md#local-and-self-hosted-models) and resume at step 6. Pass the same output folder to the packer in step 7. For the hosted examples, use a key from Anthropic or Hugging Face. Models that are not Claude are especially welcome.
 
 1. Get this repository and open a terminal in `dataset/gaberil-dataset-kit`.
 2. Run `npm install`.
