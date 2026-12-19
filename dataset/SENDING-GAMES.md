@@ -33,3 +33,18 @@ This leaves out transcripts even if both players said yes. It still includes you
 Keep the printed SHA-256 with the date, kit commit (`git rev-parse HEAD`) and your private run notes. Send the digest alongside the chosen file. The recipient can run `shasum -a 256 FILE` and compare before accepting it. This checks the transfer. It cannot establish who ran the game or whether the original record was accurate.
 
 The packer checks for a clear first line matching the recorded answer. It recognizes a standalone YES or COUNTS ONLY and the full YES statement used in the pilot. Other wording can be left out even when a person would understand it. Check the totals and keep the original answers unchanged.
+
+## Optional decision review for local games
+
+For a game run with `--local`, you can ask the same model to interpret the first line of each publication answer.  Check that your server and model aliases still point to the original models.  This sends an extra request for each ambiguous first line.  It includes the classification instructions and that line, which may contain comments.  It sends no prior messages.  Read the whole debrief yourself because a later paragraph may change the meaning.
+
+```sh
+node classify.mjs runs/talk-everyday-3-gaberil
+node pack.mjs --review "My credit" runs
+```
+
+You can give classify.mjs several game folders.  It leaves the originals intact and writes a private decisions.json in each folder.  The review command needs no inference server.  It skips games without decision files, accepts straightforward matching answers and shows the original replies and proposed conditions for the others.  A person reviewing these files needs access to the private replies.  Do not send the folders to anyone.
+
+Choose 1 for the full game, 2 for counts only, 3 to exclude or 4 to defer.  Only available choices appear.  Enter defers.  A refusal excludes the game.  An unclear decision stays private.  For a conditional yes, choose 1 or 2 only if the file as written meets both players' conditions.  A request for the wrong model credit needs resolution.  Choosing 1 cannot change that credit.
+
+The choice stays in review.json.  Packing again uses saved choices, even without --review.  Deferred games can be reviewed again.  Full games include the classifications and conditions.  Counts-only exports omit both.  Keep the original files, and move an earlier packed file aside before packing again.
