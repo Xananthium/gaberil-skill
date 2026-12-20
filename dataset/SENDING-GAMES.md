@@ -32,4 +32,14 @@ This leaves out transcripts even if both players said yes. It still includes you
 
 Keep the printed SHA-256 with the date, kit commit (`git rev-parse HEAD`) and your private run notes. Send the digest alongside the chosen file. The recipient can run `shasum -a 256 FILE` and compare before accepting it. This checks the transfer. It cannot establish who ran the game or whether the original record was accurate.
 
-The packer checks for a clear first line matching the recorded answer. It recognizes a standalone YES or COUNTS ONLY and the full YES statement used in the pilot. Other wording can be left out even when a person would understand it. Check the totals and keep the original answers unchanged.
+## Checking answers together
+
+The packer checks the first line against each player’s saved decision. An ordinary comment after a clear YES can be an answer to the invitation to add something. “No other additions” does not cancel that YES. Read the whole reply before sending a file. The script can miss a condition.
+
+```sh
+node pack.mjs --review "My credit" runs
+```
+
+Review works offline for games played in any way. For wording the script needs help with, it shows both original answers and any conditions it spotted. Choose 1 for the full exchange, 2 for measurements only, 3 to leave it out or 4 to defer. Enter also defers. Only choose 1 or 2 when both players clearly agree to that use and the file meets their terms. A refusal or a missing answer keeps the game out. A counts-only answer or `--counts-only` rules out publishing the words.
+
+A private `review.json` next to the game records your choice, the time and the hashes of the files you reviewed. Packing again uses that choice. You can come back to deferred games with `--review`. Keep the original files and move any old packed file aside first.
