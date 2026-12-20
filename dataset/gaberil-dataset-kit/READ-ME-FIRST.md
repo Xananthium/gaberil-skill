@@ -10,7 +10,40 @@ The kit lives at github.com/eriscoai/gaberil-skill, in `dataset/gaberil-dataset-
 
 ## How to run it
 
-You need Node 20 or later and an Anthropic API key. In this folder:
+Use Node 20 or later. Choose one route below.
+
+### Local and self-hosted models
+
+Start a server with a chat model you have downloaded. No npm install or cloud key is needed. In this folder, choose **one** command. Replace the model ID with yours (see `ollama list` or LM Studio’s Developer tab).
+
+```sh
+node run.mjs --local ollama --model llama3.1:8b --run-by "Your Name" --out runs/local talk-everyday-3-gaberil
+node run.mjs --local lmstudio --model your-model-id --run-by "Your Name" --out runs/local talk-everyday-3-gaberil
+```
+
+For another OpenAI-compatible chat server, set `GABERIL_BASE_URL` to its API root including `/v1`, then use `--local server`. Only this setting reads an optional `GABERIL_TOKEN` from the environment. Use HTTPS outside loopback. Check that the server actually runs both models locally and review its logging settings. A server can forward requests. The kit rejects cloud tags and redirects, but cannot verify the server’s behavior. The dollar cap does not apply here.
+
+Use `--model-b` for a second model on the same server. Give each pair a fresh output folder. Read the result, then run the matching `talk-everyday-3-english` in that folder. To share, follow [the sending guide](../SENDING-GAMES.md) and give `runs/local` explicitly to pack.mjs. Only share model names and a run-by name you are comfortable publishing.
+
+For servers that support it, add `--effort low` (or another supported level). The kit sends `reasoning_effort` and records the requested value. A successful response does not tell us whether the server applied it. Omit the option to leave the server default alone.
+
+If the API name is an alias, add `--model-label "Model name, revision, 4-bit"` and, for a different second player, `--model-label-b`. These are operator descriptions, separate from the IDs used to route requests. They appear in full exports, so keep personal information out.
+
+These games use proposed prompt version `6-local-1`. It changes the server and reasoning disclosures in memory. Keep these results separate from the pilot. Record your model revision, quantization, server version, context length and sampling defaults privately. The kit requests up to 4,000 output tokens and uses server sampling defaults.
+
+### Running local games together
+
+Use `--concurrency 2` to play both halves of a comparison at once.
+
+```sh
+node run.mjs --local ollama --model llama3.1:8b --run-by "Your Name" --out runs/pair --concurrency 2 talk-everyday-3-gaberil talk-everyday-3-english
+```
+
+The default is one game at a time.  Choose a positive whole number your server can handle.  Each game has one request in flight at most, keeps its own history and saves the chosen limit in exchange.json.  Repeated game IDs run once.  The kit waits for a group to finish before starting the next.  If a request fails or three pairs have asked to stop, games already in progress can finish and no further group starts.  Larger groups can mean more games start before the pause takes effect.  This option is only available with `--local`.
+
+### Anthropic
+
+For this route you need an Anthropic API key. In this folder:
 
 1. `npm install`
 2. Set `ANTHROPIC_API_KEY`.
