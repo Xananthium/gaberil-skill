@@ -6,12 +6,16 @@ dataset/SHA256SUMS must match its checksum, and nothing may be added to or
 removed from the frozen places without the list saying so.
 
 Frozen: the pilot data, the two folders of notes that pilot players were
-given, and the word list they were given. The rest of the kit (its scripts,
-its READ-ME, the notes for command-line players) is living code.
+given, the word list they were given and any accepted contributor batches.
+The rest of the kit (its scripts, its READ-ME and the notes for
+command-line players) is living code.
 """
 import hashlib
 import os
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATASET = os.path.join(os.path.dirname(HERE), "dataset")
@@ -33,7 +37,8 @@ def listed():
 def on_disk():
     found = set(f for f in FROZEN_FILES
                 if os.path.exists(os.path.join(DATASET, *f.split("/"))))
-    for folder in FROZEN_FOLDERS:
+    # The first accepted batch creates contributors/. Until then it can be absent.
+    for folder in FROZEN_FOLDERS + ("contributors",):
         for root, _, files in os.walk(os.path.join(DATASET,
                                                    *folder.split("/"))):
             for name in files:
@@ -79,6 +84,31 @@ class TheDatasetIsAsItWasSent(unittest.TestCase):
         self.assertIn("CC-BY-4.0", text)
         self.assertIn("Margaret Corvid and Claude, with the Gaberil "
                       "community, gaberil.lorepunk.ai", text)
+
+
+class ContributorBatches(unittest.TestCase):
+    def test_optional_until_the_first_file_then_frozen(self):
+        with TemporaryDirectory() as tmp, patch(__name__ + ".DATASET", tmp):
+            sums = Path(tmp, "SHA256SUMS")
+            sums.write_text("", encoding="utf-8")
+            checks = TheDatasetIsAsItWasSent()
+            checks.test_nothing_was_added_or_removed()
+            name = "contributors/example/gaberil-games-qwen-001.json"
+            batch = Path(tmp, name)
+            batch.parent.mkdir(parents=True)
+            batch.write_bytes(b"{}\r\n")
+            with self.assertRaisesRegex(AssertionError, "present but not listed"):
+                checks.test_nothing_was_added_or_removed()
+            digest = hashlib.sha256(batch.read_bytes()).hexdigest()
+            sums.write_text(f"{digest}  {name}\n", encoding="utf-8")
+            checks.test_nothing_was_added_or_removed()
+            checks.test_every_listed_file_is_unchanged()
+            batch.write_bytes(b"{}\n")
+            with self.assertRaisesRegex(AssertionError, "these files were edited"):
+                checks.test_every_listed_file_is_unchanged()
+            batch.unlink()
+            with self.assertRaisesRegex(AssertionError, "listed but missing"):
+                checks.test_nothing_was_added_or_removed()
 
 
 if __name__ == "__main__":
