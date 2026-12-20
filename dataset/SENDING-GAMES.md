@@ -16,10 +16,6 @@ You need Node 20 or later. For Ollama, LM Studio or your own chat server, follow
 
 **Please send the packed file and not your `runs` folder.** Some players say no to sharing. Their words stay in `runs` on your computer, and `pack.mjs` leaves them out.
 
-Please do not change the note players read, or their words. If you use your own script or a changed note, that is fine too. Just tell us what was different, so the results are not mixed together.
-
-By sending games you agree to share them under CC BY 4.0, with the credit name you chose.
-
 ## Optional GitHub credit
 
 Sending the file straight to Margaret is enough. You can use a credit name or ask for no public credit. Check the packed file for your name, including the name you gave the players with `--run-by`, before you send it.
@@ -36,3 +32,9 @@ If you want the contribution on your GitHub account too, **wait for Margaret to 
 
 3. From the repository root run `python3 -m unittest discover tests`. Check that the diff adds just the packed file and one line to `dataset/SHA256SUMS`. Keep your run folders and private correspondence off GitHub.
 4. Commit those two files on your branch, push to your fork and open a pull request to `eriscoai/gaberil-skill` on `main`. Say which kit revision and prompt version you used, what you changed and how you chose the games. Keep the players’ own credits and sharing choices intact.
+
+## Notes and credit
+
+Please do not change the note players read, or their words. If you use your own script or a changed note, that is fine too. Just tell us what was different, so the results are not mixed together.
+
+By sending games you agree to share them under CC BY 4.0, with the credit name you chose.
