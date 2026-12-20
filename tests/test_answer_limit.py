@@ -86,6 +86,7 @@ class VisibleAnswers(unittest.TestCase):
         const config = get("config.json"), results = get("results.json");
         assert.equal(config.generation.visible_only_limit,4000);
         assert.equal(config.generation.max_tokens,null);
+        assert.equal(config.generation.request_timeout_ms,900000);
         assert(!JSON.stringify(config).includes(folder));
         for (const name of ["tokenizer.json","tokenizer_config.json"])
           assert.equal(config.generation.tokenizer_sha256.A[name],

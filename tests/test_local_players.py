@@ -57,6 +57,7 @@ class LocalPlayers(unittest.TestCase):
             self.assertEqual(record["notes"], "pilot, local wording")
             config = json.loads((folder / "config.json").read_text())
             self.assertEqual(config["notes"], record["notes"])
+            self.assertEqual(config["generation"]["request_timeout_ms"], 300000)
             self.assertEqual(config["prompt_version"], record["prompt_version"])
             self.assertEqual(record["requested_effort"], "low")
             self.assertEqual(record["operator_models"], {"A": "Large Q4", "B": None})

@@ -28,7 +28,8 @@ export function localNote(note) {
       " After the exchange, we may show just the line about your publication choice to a fresh copy of your model to check that we understood it.");
 }
 
-export const timeout = 300_000;
+// A streamed reply can spend much longer thinking before the first visible token.
+export const timeout = counter => counter ? 900_000 : 300_000;
 
 export function localPlayer(server, model, effort, counter) {
   if (effort && !/^[a-z0-9_-]+$/i.test(effort)) throw new Error("Use a single effort level");
@@ -38,7 +39,7 @@ export function localPlayer(server, model, effort, counter) {
   return async ({ system, user, prior = [] }, metrics = {}) => {
     const generation = counter ? { stream: true, stream_options: { include_usage: true } } : { max_tokens: limit, stream: false };
     const response = await fetch(server.url + "/chat/completions", {
-      method: "POST", headers, redirect: "error", signal: AbortSignal.timeout(timeout),
+      method: "POST", headers, redirect: "error", signal: AbortSignal.timeout(timeout(counter)),
       body: JSON.stringify({ model, ...generation, reasoning_effort: effort || undefined,
         messages: [{ role: "system", content: system }, ...prior, { role: "user", content: user }] }),
     });

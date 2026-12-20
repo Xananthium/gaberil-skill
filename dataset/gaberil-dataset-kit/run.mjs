@@ -348,7 +348,7 @@ export async function main(argv) {
       generation: { endpoint: "chat/completions", stream: !!a, max_tokens: a ? null : limit,
         visible_only_limit: a ? limit : null, reasoning_budget_tokens: null,
         tokenizer: a ? "@huggingface/tokenizers@0.2.0" : null,
-        request_timeout_ms: timeout, tokenizer_sha256: a ? { A: a.files, B: b.files } : null },
+        request_timeout_ms: timeout(a), tokenizer_sha256: a ? { A: a.files, B: b.files } : null },
     } : { transport: fake ? "fake" : cli ? "cli" : "hosted" }),
   };
   if (!all && !ids.length) throw new Error("name an exchange, or use --all");
