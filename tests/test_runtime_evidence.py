@@ -217,3 +217,45 @@ class RuntimeEvidence(unittest.TestCase):
                     bad = subprocess.run(verify, capture_output=True, text=True, timeout=10)
                     self.assertNotEqual(bad.returncode, 0)
                     self.assertIn("Runtime record", bad.stderr)
+
+    def test_hosted_review_keeps_the_answer_and_the_original_record(self):
+        script = r"""
+        import { main } from "./run.mjs";
+        import assert from "node:assert/strict";
+        const [out, game] = process.argv.slice(1);
+        process.env.HF_INFERENCE_TOKEN = "fake";
+        let calls = 0;
+        globalThis.fetch = async (_, req) => {
+          const {messages} = JSON.parse(req.body);
+          assert(!messages[0].content.startsWith("Classify"));
+          const prompt = messages.at(-1).content;
+          const content = prompt.includes("May we use") ? "Yes, please publish.\nNo other additions. Thank you."
+            : prompt.includes("How was that") ? "Fine" : "MESSAGE: hi\nDONE:";
+          calls++;
+          return Response.json({choices:[{message:{content}, finish_reason:"stop"}],usage:{cost:0}});
+        };
+        await main(["--model","hf:maker/test","--run-by","Tester","--out",out,"--spent",out+"/spent",game]);
+        assert.equal(calls,6);
+        """
+        games_dir = self.root / "hosted"
+        subprocess.run([NODE, "--input-type=module", "-e", script, games_dir, GAME], cwd=KIT,
+                       capture_output=True, check=True, text=True, timeout=15)
+        folder = games_dir / GAME
+        original = (folder / "results.json").read_bytes()
+        self.pack("waiting", "hosted")
+        self.assertEqual(read(self.root / "gaberil-games-waiting.json")["left_out"], 1)
+        answer = self.pack("accepted", "hosted", "--review", answer="1\n")
+        self.assertIn("No other additions.", answer.stdout)
+        full, = read(self.root / "gaberil-games-accepted.json")["publish"]
+        self.assertEqual(full["after"], read(folder / "exchange.json")["after"])
+        self.assertEqual((folder / "results.json").read_bytes(), original)
+        self.assertFalse((folder / "decisions.json").exists())
+        self.assertEqual(read(folder / "review.json")["choice"], "publish")
+        if (KIT / "node_modules/fflate").is_dir():
+            self.pack("confirmed", "hosted", "--evidence")
+            with zipfile.ZipFile(self.root / "gaberil-games-confirmed-evidence.zip") as z:
+                self.assertEqual(json.loads(z.read("games.json"))["publish"], [full])
+                self.assertTrue(json.loads(z.read("results.json"))["release"][0]["reviewed_at"])
+                z.extractall(self.root / "checked")
+            subprocess.run([NODE, KIT / "verify.mjs", "checked"], cwd=self.root,
+                           capture_output=True, check=True, timeout=10)
