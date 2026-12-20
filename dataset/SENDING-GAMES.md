@@ -32,9 +32,19 @@ This leaves out transcripts even if both players said yes. It still includes you
 
 Keep the printed SHA-256 with the date, kit commit (`git rev-parse HEAD`) and your private run notes. Send the digest alongside the chosen file. The recipient can run `shasum -a 256 FILE` and compare before accepting it. This checks the transfer. It cannot establish who ran the game or whether the original record was accurate.
 
-The packer checks for a clear first line matching the recorded answer. It recognizes a standalone YES or COUNTS ONLY and the full YES statement used in the pilot. Other wording can be left out even when a person would understand it. Check the totals and keep the original answers unchanged.
+## Checking answers together
 
-## Reviewing local games
+The packer checks the first line against each player’s saved decision. An ordinary comment after a clear YES can be an answer to the invitation to add something. “No other additions” does not cancel that YES. Read the whole reply before sending a file. The script can miss a condition.
+
+```sh
+node pack.mjs --review "My credit" runs
+```
+
+Review works offline for games played in any way. For wording the script needs help with, it shows both original answers and any conditions it spotted. Choose 1 for the full exchange, 2 for measurements only, 3 to leave it out or 4 to defer. Enter also defers. Only choose 1 or 2 when both players clearly agree to that use and the file meets their terms. A refusal or a missing answer keeps the game out. A counts-only answer or `--counts-only` rules out publishing the words.
+
+A private `review.json` next to the game records your choice, the time and the hashes of the files you reviewed. Packing again uses that choice. You can come back to deferred games with `--review`. Keep the original files and move any old packed file aside first.
+
+## Interpreting a local decision line
 
 New local games automatically check counts-only answers and ambiguous opening lines after play. The request goes to the same model and contains the classification instructions and just the decision line, which may contain comments. It sends no previous messages. Read the whole debrief because later wording may change the meaning.
 
@@ -45,8 +55,4 @@ node classify.mjs runs/talk-everyday-3-gaberil
 node pack.mjs --review "My credit" runs
 ```
 
-You can give classify.mjs several game folders.  It leaves the originals intact and writes a private decisions.json in each folder.  The review command needs no inference server.  It skips games without decision files, accepts straightforward matching answers and shows the original replies and proposed conditions for the others.  A person reviewing these files needs access to the private replies.  Do not send the folders to anyone.
-
-Choose 1 for the full game, 2 for counts only, 3 to exclude or 4 to defer.  Only available choices appear.  Enter defers.  A refusal excludes the game.  An unclear decision stays private.  For a conditional yes, choose 1 or 2 only if the file as written meets both players' conditions.  A request for the wrong model credit needs resolution.  Choosing 1 cannot change that credit.
-
-The choice stays in review.json.  Packing again uses saved choices, even without --review.  Deferred games can be reviewed again.  Full games include the classifications and conditions.  Counts-only exports omit both.  Keep the original files, and move an earlier packed file aside before packing again.
+You can give `classify.mjs` several older local game folders. It leaves the originals intact and adds a private `decisions.json`. An invalid interpretation, an unresolved classification or a disagreement about counts keeps the game out. Full games include the interpretations and conditions. Counts-only exports omit both. The packer cannot change a credit. Defer if you cannot meet a condition.

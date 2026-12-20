@@ -8,7 +8,7 @@ export const digest = bytes => createHash("sha256").update(bytes).digest("hex");
 const now = () => new Date().toISOString();
 const json = value => JSON.stringify(value, null, 2) + "\n";
 const fresh = { flag: "wx", mode: 0o600 };
-const sources = ["run.mjs", "evidence.mjs", "local-players.mjs", "answer-limit.mjs", "decisions.mjs", "cli-players.mjs"];
+const sources = ["run.mjs", "evidence.mjs", "local-players.mjs", "answer-limit.mjs", "decisions.mjs", "sharing.mjs", "cli-players.mjs"];
 const scripts = Object.fromEntries(sources.map(name => [name, digest(readFileSync(new URL(name, import.meta.url)))]));
 
 export function checksums(files) {
