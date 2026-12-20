@@ -17,11 +17,11 @@ Use a server that supports streaming Chat Completions with separate reasoning fi
 
 This mode sends no total token limit or separate thinking budget. Server defaults, context limits and the five-minute request timeout still apply. The runner counts the trimmed reply with special tokens disabled. This is a reproducible measurement of the saved text. A server may tokenize it differently. The client can receive more than 4,000 tokens before detecting the excess. It rejects an overlong or incomplete reply in full. A truncated yes could be missing its conditions.
 
-Keep experiments using different generation settings separate. The supplied player notes, word list and game rules are unchanged.
+Keep experiments using different generation settings or notes separate. For local games the runner adapts the note in memory. Version `6-local-2` tells players about call times, token counts and the possible check of their publication line by a fresh copy of their model. The saved `notes` field says `pilot, local wording`. Earlier local games keep their original version, `6-local-1`. The frozen files and game rules are unchanged.
 
 ## Private files
 
-Each attempt needs its own folder. Completed games are skipped. For an interrupted or failed attempt, choose a fresh `--out` folder so the original remains available.
+Each attempt needs its own folder. Completed games are skipped. With `--all` or several game names, the runner also reports and skips unfinished folders, then carries on. To retry an interrupted game, name just that game and choose a fresh `--out` folder so the original remains available.
 
 | File | When it is written | What it records |
 |---|---|---|

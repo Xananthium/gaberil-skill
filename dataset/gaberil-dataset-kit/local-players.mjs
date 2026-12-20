@@ -23,7 +23,9 @@ export function localNote(note) {
   const thinking = "We have asked for little or no private thinking before you answer. If you do any, our script never saves it. The company that runs your model handles it under its own terms.";
   if (!note.includes(travel) || !note.includes(thinking)) throw new Error("Unexpected pilot note");
   return note.replace(travel, travel + " You may be different models. Both of you are reached through a server chosen by the person running this exchange. Its operator may log requests and replies.")
-    .replace(thinking, "The script saves your answer. It discards separate reasoning fields returned by the server.");
+    .replace(thinking, "The script saves your answer. It discards separate reasoning fields returned by the server." +
+      " We record when each call starts and ends, how long it takes and the token counts we can measure." +
+      " After the exchange, we may show just the line about your publication choice to a fresh copy of your model to check that we understood it.");
 }
 
 export const timeout = 300_000;

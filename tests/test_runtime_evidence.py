@@ -118,6 +118,21 @@ class RuntimeEvidence(unittest.TestCase):
                 self.assertEqual(r["players"]["A"]["model"], "one")
                 self.assertEqual(r["calls"][-1]["phase"], "classify")
 
+    def test_continue_after_interruption(self):
+        first, *rest = read(KIT / "pilot/manifest.json")["run_in_this_order"]
+        interrupted = self.root / first
+        interrupted.mkdir()
+        (interrupted / "turns.jsonl").write_bytes(b"unfinished")
+        run = subprocess.run([NODE, KIT / "run.mjs", "--fake", "--all", "--out", self.root],
+                             capture_output=True, text=True, check=True, timeout=15)
+        self.assertIn(f"Skipped {first}: unfinished game", run.stderr)
+        self.assertEqual(list(interrupted.iterdir()), [interrupted / "turns.jsonl"])
+        self.assertEqual((interrupted / "turns.jsonl").read_bytes(), b"unfinished")
+        for game in rest:
+            record = read(self.root / game / "exchange.json")
+            self.assertEqual(record["notes"], "pilot")
+            self.assertEqual(record["prompt_version"], 6)
+
     def test_missing_or_changed_record_cannot_fall_back(self):
         d, _ = self.game("yes")
         for i, name in enumerate(["turns.jsonl", "decisions.json", "config.json", "results.json",

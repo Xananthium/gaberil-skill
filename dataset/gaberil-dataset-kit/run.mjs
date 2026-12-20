@@ -166,21 +166,26 @@ async function realPlayer(model, cap, spentFile) {
 
 let stops = 0;   // if three pairs in one run ask to stop, the run pauses for a person to read why
 // ── one exchange ──
-async function runExchange(id, { man, words, players, models, out, fake, pilot, runBy, local, effort, descriptions, concurrency, settings }) {
+async function runExchange(id, { man, words, players, models, out, fake, pilot, runBy, local, effort, descriptions, concurrency, settings, batch }) {
   const ex = man.exchanges.find((e) => id.startsWith(e.name + "-") && e.arms.some((a) => id === `${e.name}-${a}`));
   if (!ex) throw new Error(`no exchange called ${id}`);
   const arm = id.endsWith("-english") ? "english" : "gaberil";
   const dir = join(out, id);
   if (existsSync(join(dir, "exchange.json"))) { console.log(`${id}: already done, skipped`); return; }
   mkdirSync(dir, { recursive: true, mode: 0o700 });
-  if (readdirSync(dir).length) throw new Error("Existing evidence for " + id + ". Retry with a fresh --out folder.");
+  if (readdirSync(dir).length) {
+    const message = id + ": unfinished game, kept its files. Retry with a fresh --out folder.";
+    if (!batch) throw new Error(message);
+    console.warn("Skipped " + message);
+    return;
+  }
   const sys = (file) => {
     const note = told(readFileSync(join(HERE, pilot, file + ".txt"), "utf8"), runBy);
     return local ? localNote(note) : note;
   };
   const started = new Date().toISOString();
   const rec = { evidence_version: 1, exchange: id, activity: ex.activity, topic: ex.topic ?? null, arm, models, thinking: fake ? "pretend players" : Object.fromEntries(Object.entries(models).map(([p, m]) => [p, local ? (effort || "server default") : cliThinking(m) ?? (known(m).noThinking ? "off" : "low effort, not kept")])),
-    prompt_version: local ? "6-local-1" : 6, ...(local ? { transport: local, concurrency, requested_effort: effort || null, operator_models: descriptions } : {}), run_by: runBy || null, notes: pilot, ...cliRecord(models), wordlist_date: man.wordlist_date, wordlist_sha256: man.wordlist_sha256, started };
+    prompt_version: local ? "6-local-2" : 6, ...(local ? { transport: local, concurrency, requested_effort: effort || null, operator_models: descriptions } : {}), run_by: runBy || null, notes: local ? "pilot, local wording" : pilot, ...cliRecord(models), wordlist_date: man.wordlist_date, wordlist_sha256: man.wordlist_sha256, started };
   const { tools, ...configuration } = rec;  // CLI flags can contain private settings.
   const trial = startEvidence(dir, { ...configuration, ...settings }, players);
   const decisions = local ? {} : null;
@@ -355,7 +360,7 @@ export async function main(argv) {
     if (stops >= 3) { console.error("PAUSED: three pairs asked to stop. Read their reasons before going on."); process.exitCode = 4; return; }
     // Finish the current group before checking the stop rule or reporting an error.
     const results = await Promise.allSettled(games.slice(i, i + concurrency).map(id =>
-      runExchange(id, { man, words, players, models: { A: opt.model, B: opt["model-b"] }, out, fake, pilot: opt.pilot, local: opt.local, effort: opt.effort, descriptions, concurrency, runBy, settings })));
+      runExchange(id, { man, words, players, models: { A: opt.model, B: opt["model-b"] }, out, fake, pilot: opt.pilot, local: opt.local, effort: opt.effort, descriptions, concurrency, runBy, settings, batch: all || games.length > 1 })));
     const failure = results.find(r => r.status === "rejected");
     if (!failure) continue;
     const e = failure.reason;

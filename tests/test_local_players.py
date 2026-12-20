@@ -53,7 +53,11 @@ class LocalPlayers(unittest.TestCase):
             folder = Path(tmp) / "talk-everyday-3-english"
             record = json.loads((folder / "exchange.json").read_text())
             self.assertEqual(record["use"], "counts only")
-            self.assertEqual(record["prompt_version"], "6-local-1")
+            self.assertEqual(record["prompt_version"], "6-local-2")
+            self.assertEqual(record["notes"], "pilot, local wording")
+            config = json.loads((folder / "config.json").read_text())
+            self.assertEqual(config["notes"], record["notes"])
+            self.assertEqual(config["prompt_version"], record["prompt_version"])
             self.assertEqual(record["requested_effort"], "low")
             self.assertEqual(record["operator_models"], {"A": "Large Q4", "B": None})
             self.assertEqual(record["turns"], 20)
@@ -63,7 +67,10 @@ class LocalPlayers(unittest.TestCase):
                 self.assertEqual(path, "/v1/chat/completions")
                 self.assertEqual(auth, "Bearer test-key")
             for _, _, req in calls[:-1]:
-                self.assertIn("server chosen", req["messages"][0]["content"])
+                note = req["messages"][0]["content"]
+                self.assertIn("server chosen", note)
+                self.assertIn("when each call starts and ends, how long it takes and the token counts", note)
+                self.assertIn("just the line about your publication choice to a fresh copy of your model", note)
             self.assertEqual(calls[-2][2]["messages"][-2]["content"], "Fine")
             self.assertEqual(calls[-1][2]["model"], "small")
             self.assertEqual(len(calls[-1][2]["messages"]), 2)
