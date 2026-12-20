@@ -104,3 +104,23 @@ class Packing(unittest.TestCase):
             (c / "review.json").unlink()
             out, _ = pack("invalid", "--review", "--counts-only", keys="1\n1\n")
             self.assertEqual((out["publish"], out["counts_only"]), ([], []))
+
+    def test_a_comment_cannot_hide_a_refusal(self):
+        script = r"""
+        import { unassisted } from "./sharing.mjs";
+        import assert from "node:assert/strict";
+        const answer = comment => unassisted({ publish:"YES", debrief:"YES\n" + comment }).decision;
+        for (const note of ["No additions.", "No other additions. Thank you.", "No regrets.",
+                            "No separate ASIDE.", "No ASIDE for you.", "No referral needed."]) {
+          assert.equal(answer(note), "YES");
+          assert.equal(answer(note + "\n**NO**"), "NO");
+        }
+        for (const no of ["Please don't publish this.", "No permission to use it.",
+                          "I withdraw consent.", "I do not consent.", "I changed my mind: NO."])
+          assert.equal(answer(no), "NO");
+        for (const terms of ["Only publish with my permission.", "Please credit me as Example.",
+                             "Actually, COUNTS ONLY.", "I need a human decision."])
+          assert.equal(answer(terms), "UNCLEAR");
+        """
+        subprocess.run(["node", "--input-type=module", "-e", script], cwd=PACK.parent,
+                       check=True, capture_output=True, text=True, timeout=10)

@@ -20,14 +20,16 @@ export const mentionsCounts = text => /\bCOUNTS[\s_-]+ONLY\b/i.test(text);
 export function refuses(text) {
   // The debrief also asks for additions. A player can have none and still say yes.
   const no = /^\s*(?:[-*#>]+\s*)?NO\b(?!\s+(?:(?:other|further|separate|more|additional)\s+)?(?:additions?|asides?|referrals?|regrets?|comments?|questions?|objections?)\b)/im;
-  return no.test(text) || /\b(?:my (?:choice|decision|answer) is|actually,?|changed my mind[.,:]?)\s+\**no\b/i.test(text) ||
-    /\b(?:do not|don['’]t|never)\s+(?:include|use|count)\b|\bleave (?:it|this|me|the exchange) out\b|\b(?:decline|refuse) (?:to (?:participate|publish)|permission)\b|\b(?:do not|don['’]t) consent\b|\b(?:withdraw|revoke) (?:my )?(?:permission|consent)\b/i.test(text) ||
-    (!mentionsCounts(text) && /\b(?:do not|don['’]t|never)\s+(?:publish|share|release)\b/i.test(text));
+  if (no.test(text) || /\b(?:my (?:choice|decision|answer) is|actually,?|changed my mind[.,:]?)\s+\**no\b/i.test(text)) return true;
+  if (/\b(?:do not|don['’]t|never)\s+(?:include|use|count|consent)\b|\bleave (?:it|this|me|the exchange) out\b/i.test(text)) return true;
+  if (/\b(?:decline|refuse) (?:to (?:participate|publish)|permission)\b|\b(?:withdraw|revoke) (?:my )?(?:permission|consent)\b/i.test(text)) return true;
+  // The standard counts-only choice itself says “do not publish”.
+  return !mentionsCounts(text) && /\b(?:do not|don['’]t|never)\s+(?:publish|share|release)\b/i.test(text);
 }
 
 export function publicationTerms(text) {
   return text.split(/\r?\n/).map(s => s.trim().replace(/^\**YES\**[.!,:]?\s+/i, "")).filter(s =>
-    /\b(?:credit (?:me|us|this)|(?:credit|credited) as|attribut(?:e|ion)|publish (?:it |this )?(?:as|under|only|if|with)|on (?:the )?condition|only if|provided that|as long as|please (?:remove|change)|anonymi[sz]e|redact)\b/i.test(s));
+    /\b(?:credit (?:me|us|this)|(?:credit|credited) as|attribut(?:e|ion)|publish (?:it |this )?(?:as|under|only|if|with)|on (?:the )?condition|only if|provided that|as long as|please (?:remove|change)|anonymi[sz]e|redact|human (?:review|decision)|only (?:publish|share)|before you (?:publish|share))\b/i.test(s));
 }
 
 export function unassisted(record) {
@@ -35,10 +37,11 @@ export function unassisted(record) {
   const [opening, ...rest] = text.split(/\r?\n/);
   const choice = simple(opening);
   const conditions = publicationTerms(text);
+  const later = rest.join("\n");
+  const reconsider = /\b(?:unless|withhold|omit|exclude|retract|changed my mind|keep .* private|(?:share|publish|include).* except)\b/i;
   let decision = "UNCLEAR";
   if (record?.publish === "NO" || refuses(text)) decision = "NO";
-  else if (choice && choice === record?.publish && !conditions.length && !mentionsCounts(rest.join("\n")) &&
-           !/\b(?:unless|withhold|omit|exclude|retract|changed my mind|keep .* private|(?:share|publish|include).* except)\b/im.test(text))
+  else if (choice && choice === record?.publish && !conditions.length && !mentionsCounts(later) && !reconsider.test(later))
     decision = choice;
   return { method: "javascript", decision, conditions };
 }
