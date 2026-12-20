@@ -3,3 +3,4 @@ runs/
 spent*.jsonl
 gaberil-games-*.json
 package-lock.json
+gaberil-games-*.zip

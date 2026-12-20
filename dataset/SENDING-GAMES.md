@@ -11,7 +11,7 @@ You need Node 20 or later. For Ollama, LM Studio or your own chat server, follow
    - Command-line agents (Claude Code, Codex, agy) can play too, with no key. See the kit's READ-ME-FIRST.md.
 5. Run its English twin too, by changing `gaberil` to `english` at the end. That is how we tell a hard topic from a thin language.
 6. **Read what the players said to you.** Each game has a `read-me.md` in `runs`. Look for "aside to us" and the answers at the end. We promised them that somebody would. If one asks to reach Separatrix, or something seems wrong, tell us.
-7. Run `node pack.mjs "the name you want credited"`. It makes one file.
+7. Run `node pack.mjs "the name you want credited"`. It makes one file. To include verifiable runtime evidence, see [the evidence ZIP option](EVIDENCE.md#choosing-what-to-send).
 8. Send that file. You can include an [optional receipt](RECEIPTS.md) to check the transfer and describe how you chose the games. The Gaberil Discord is best (https://discord.gg/kecpAJhnDW). If you are not on Discord, open an issue on this repository and attach it. **An issue is public as soon as you post it**, so check that you are attaching the file `pack.mjs` made and nothing else.
 
 **Please send the packed file and not your `runs` folder.** Some players say no to sharing. Their words stay in `runs` on your computer, and `pack.mjs` leaves them out.
@@ -34,9 +34,11 @@ Keep the printed SHA-256 with the date, kit commit (`git rev-parse HEAD`) and yo
 
 The packer checks for a clear first line matching the recorded answer. It recognizes a standalone YES or COUNTS ONLY and the full YES statement used in the pilot. Other wording can be left out even when a person would understand it. Check the totals and keep the original answers unchanged.
 
-## Optional decision review for local games
+## Reviewing local games
 
-For a game run with `--local`, you can ask the same model to interpret the first line of each publication answer.  Check that your server and model aliases still point to the original models.  This sends an extra request for each ambiguous first line.  It includes the classification instructions and that line, which may contain comments.  It sends no prior messages.  Read the whole debrief yourself because a later paragraph may change the meaning.
+New local games automatically check counts-only answers and ambiguous opening lines after play. The request goes to the same model and contains the classification instructions and just the decision line, which may contain comments. It sends no previous messages. Read the whole debrief because later wording may change the meaning.
+
+For older local games only, you can run the first command below to add a separate interpretation. Check that your server and aliases still point to the original models. For new games, go straight to the second command.
 
 ```sh
 node classify.mjs runs/talk-everyday-3-gaberil

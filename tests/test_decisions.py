@@ -22,14 +22,36 @@ class Decisions(unittest.TestCase):
           assert.equal(req.user, "Yes, if credited.");
           return JSON.stringify({decision:"YES_WITH_CONDITIONS",conditions:["if credited"]});
         };
-        for (const [text, value] of [["**YES**","YES"],["No.","NO"],["","UNCLEAR"],
-                                     ["counts only","COUNTS ONLY"]])
+        for (const [text, value] of [["**YES**","YES"],["No.","NO"],["","UNCLEAR"]])
           assert.equal((await classify(text,player)).decision,value);
+        const original = "YES: publish it, with your English notes and your answers, under the name of your model.";
+        assert.equal((await classify(original,player)).decision,"YES");
+        const later = await classify(original+"\\nPublish it under Claude (Anthropic).",player);
+        assert.equal(later.decision,"YES_WITH_CONDITIONS");
+        assert.deepEqual(later.conditions,["Publish it under Claude (Anthropic)."]);
         assert.equal(calls,0);
         const c = await classify("Yes, if credited.\\nPrivate note",player);
         assert.equal(calls,1);
         assert.equal(c.decision,"YES_WITH_CONDITIONS");
         assert.deepEqual(c.conditions,["if credited"]);
+        const counts = await classify("**COUNTS ONLY**\\nPrivate note", async req => {
+          calls++;
+          assert.equal(req.user, "**COUNTS ONLY**");
+          assert.deepEqual(Object.keys(req).sort(), ["system","user"]);
+          return JSON.stringify({decision:"COUNTS ONLY",conditions:[]});
+        });
+        assert.equal(calls,2);
+        assert.equal(counts.decision,"COUNTS ONLY");
+        assert.equal(counts.method,"inference-counts-v1");
+        for (const text of ["counts only","COUNTS ONLY. Thank you."]) {
+          const result = await classify(text, async () => '{"decision":"YES","conditions":[]}');
+          assert.equal(result.decision,"UNCLEAR");
+          assert.equal(result.failed,true);
+        }
+        const extra = await classify("YES.\\nPublish it under Claude (Anthropic).", player);
+        assert.equal(calls,2);
+        assert.equal(extra.decision,"YES_WITH_CONDITIONS");
+        assert.deepEqual(extra.conditions,["Publish it under Claude (Anthropic)."]);
         for (const reply of ["bad", '{"decision":"YES_WITH_CONDITIONS","conditions":["invented"]}',
                              '{"decision":"YES","conditions":["if credited"]}'])
           assert.equal((await classify("Yes, if credited.",async()=>reply)).decision,"UNCLEAR");

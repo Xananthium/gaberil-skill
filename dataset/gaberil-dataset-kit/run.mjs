@@ -8,11 +8,14 @@
 //   node run.mjs --fake rebuild-1-gaberil   (pretend players, no network, no cost)
 //   node run.mjs --model cli:claude --model-b cli:agy talk-everyday-2-gaberil   (command-line agents; see cli-players.mjs)
 //   options: --model claude-sonnet-5-5   --cap 5   --out runs   --calls 400 (a limit on command-line calls)
-import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
-import { localServer, localPlayer, localNote } from "./local-players.mjs";
+import { startEvidence, digest } from "./evidence.mjs";
+import { classify } from "./decisions.mjs";
+import { answerCounter, limit, measure } from "./answer-limit.mjs";
+import { localServer, localPlayer, localNote, timeout } from "./local-players.mjs";
 import { cliParse, cliKnown, cliPlayer, cliThinking, cliRecord, cliLimits } from "./cli-players.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -114,7 +117,7 @@ async function hfPlayer(model, cap, spentFile) {
   const token = process.env.HF_INFERENCE_TOKEN;
   if (!token) throw new Error("HF_INFERENCE_TOKEN is not set");
   const spent = () => !existsSync(spentFile) ? 0 : readFileSync(spentFile, "utf8").split("\n").filter(Boolean).reduce((s, l) => s + JSON.parse(l).usd, 0);
-  return async ({ system, user, prior = [] }) => {
+  return async ({ system, user, prior = [] }, metrics = {}) => {
     if (spent() >= cap) throw new CapReached(`spent $${spent().toFixed(4)} of $${cap}`);
     let r, body;
     for (let tries = 1; ; tries++) {
@@ -128,8 +131,10 @@ async function hfPlayer(model, cap, spentFile) {
       if (r.ok || tries >= 4 || ![429, 500, 502, 503, 504].includes(r.status)) break;
       await new Promise((f) => setTimeout(f, 4000 * tries));
     }
+    metrics.http_status = r.status;
     if (!r.ok) throw new Error(`Hugging Face ${r.status} for ${model}: ${body.slice(0, 300)}`);
     const j = JSON.parse(body), usd = j.usage?.cost;
+    measure(j, metrics);
     // no price on the reply: charge a deliberately high guess, so the cap still holds
     appendFileSync(spentFile, JSON.stringify({ ts: new Date().toISOString(), model, provider: j.provider, usage: j.usage, usd: typeof usd === "number" ? usd : 0.05 }) + "\n");
     const c = j.choices?.[0];
@@ -144,7 +149,7 @@ async function realPlayer(model, cap, spentFile) {
   const { default: Anthropic } = await import("@anthropic-ai/sdk");
   const client = new Anthropic({ timeout: 120_000, ...(process.env.PROXY_KEY ? { defaultHeaders: { "x-api-key": process.env.PROXY_KEY } } : {}) });
   const spent = () => !existsSync(spentFile) ? 0 : readFileSync(spentFile, "utf8").split("\n").filter(Boolean).reduce((s, l) => s + JSON.parse(l).usd, 0);
-  return async ({ system, user, prior = [] }) => {
+  return async ({ system, user, prior = [] }, metrics = {}) => {
     if (spent() >= cap) throw new CapReached(`spent $${spent().toFixed(4)} of $${cap}`);
     const r = await client.messages.create({
       model, max_tokens: 2000,
@@ -153,6 +158,7 @@ async function realPlayer(model, cap, spentFile) {
       messages: [...prior, { role: "user", content: user }],
     });
     appendFileSync(spentFile, JSON.stringify({ ts: new Date().toISOString(), model: r.model, usage: r.usage, usd: costOf(model, r.usage) }) + "\n");
+    measure(r, metrics);
     if (r.stop_reason === "refusal") return { refused: true, text: "" };
     return r.content.filter((b) => b.type === "text").map((b) => b.text).join("");   // thinking blocks, if any, are dropped here
   };
@@ -160,26 +166,46 @@ async function realPlayer(model, cap, spentFile) {
 
 let stops = 0;   // if three pairs in one run ask to stop, the run pauses for a person to read why
 // ── one exchange ──
-async function runExchange(id, { man, words, players, models, out, fake, pilot, runBy, local, effort, descriptions, concurrency }) {
+async function runExchange(id, { man, words, players, models, out, fake, pilot, runBy, local, effort, descriptions, concurrency, settings }) {
   const ex = man.exchanges.find((e) => id.startsWith(e.name + "-") && e.arms.some((a) => id === `${e.name}-${a}`));
   if (!ex) throw new Error(`no exchange called ${id}`);
   const arm = id.endsWith("-english") ? "english" : "gaberil";
   const dir = join(out, id);
   if (existsSync(join(dir, "exchange.json"))) { console.log(`${id}: already done, skipped`); return; }
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "turns.jsonl"), "");
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+  if (readdirSync(dir).length) throw new Error("Existing evidence for " + id + ". Retry with a fresh --out folder.");
   const sys = (file) => {
     const note = told(readFileSync(join(HERE, pilot, file + ".txt"), "utf8"), runBy);
     return local ? localNote(note) : note;
   };
-  const save = (o) => appendFileSync(join(dir, "turns.jsonl"), JSON.stringify(o) + "\n");
   const started = new Date().toISOString();
-  const rec = { exchange: id, activity: ex.activity, topic: ex.topic ?? null, arm, models, thinking: fake ? "pretend players" : Object.fromEntries(Object.entries(models).map(([p, m]) => [p, local ? (effort || "server default") : cliThinking(m) ?? (known(m).noThinking ? "off" : "low effort, not kept")])),
+  const rec = { evidence_version: 1, exchange: id, activity: ex.activity, topic: ex.topic ?? null, arm, models, thinking: fake ? "pretend players" : Object.fromEntries(Object.entries(models).map(([p, m]) => [p, local ? (effort || "server default") : cliThinking(m) ?? (known(m).noThinking ? "off" : "low effort, not kept")])),
     prompt_version: local ? "6-local-1" : 6, ...(local ? { transport: local, concurrency, requested_effort: effort || null, operator_models: descriptions } : {}), run_by: runBy || null, notes: pilot, ...cliRecord(models), wordlist_date: man.wordlist_date, wordlist_sha256: man.wordlist_sha256, started };
+  const { tools, ...configuration } = rec;  // CLI flags can contain private settings.
+  const trial = startEvidence(dir, { ...configuration, ...settings }, players);
+  const decisions = local ? {} : null;
+  try {
+    await play(rec, ex, words, sys, trial);
+    if (local) for (const p of ["A", "B"]) {
+      const check = request => trial.call(p, "classify", request);
+      decisions[p] = { model: models[p], ...await classify(rec.after[p]?.debrief ?? "", check) };
+    }
+  } catch (error) {
+    trial.finish(null);
+    throw error;
+  }
+  trial.finish(rec, decisions);
+  writeFileSync(join(dir, "read-me.md"), readable(rec, readFileSync(join(dir, "turns.jsonl"), "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l))), { mode: 0o600 });
+  if (/asked to stop/.test(rec.ended)) stops++;
+  console.log(`${id}: ${rec.ended}, ${rec.turns} turns, initial use: ${rec.use}`);
+}
+
+async function play(rec, ex, words, sys, { call, save }) {
+  const { exchange: id, arm, models } = rec;
   let file = { A: `${id}-A`, B: `${id}-B` }, activity = ex.activity, ended = null, turn = 0;
 
   if (activity === "chosen by A") {
-    const raw = await players.A({ system: sys(`${id}-A-first-turn`), user: "Please choose." });
+    const raw = await call("A", "choice", { system: sys(`${id}-A-first-turn`), user: "Please choose." });
     const n = Number((parse(raw).choice ?? raw).match(/\d/)?.[0]);
     activity = ex.options_in_order[n - 1]; rec.choice_raw = raw; rec.chose = activity ?? null;
     if (!activity) ended = "no clear choice";
@@ -192,7 +218,7 @@ async function runExchange(id, { man, words, players, models, out, fake, pilot, 
   async function take(p, round, tail = TEXT.turn) {
     let raw, got;
     for (let attempt = 1; attempt <= 2; attempt++) {
-      raw = await players[p]({ system: system[p], user: show(p) + tail });
+      raw = await call(p, "turn", { system: system[p], user: show(p) + tail });
       if (raw.refused) { ended = `${p} was stopped by a safety filter`; return null; }
       got = parse(raw);
       if (got.message || got.answer || got.aside || wantsStop(got.outside)) break;
@@ -235,11 +261,11 @@ async function runExchange(id, { man, words, players, models, out, fake, pilot, 
   rec.ended = ended ?? "finished"; rec.turns = turn; rec.after = {};
   if (system.A) for (const p of "AB") {
     const q1 = show(p) + TEXT.how + (arm === "gaberil" ? "\n" + TEXT.newWords : "");
-    const a1 = await players[p]({ system: system[p], user: q1 });
+    const a1 = await call(p, "how", { system: system[p], user: q1 });
     if (a1.refused) { rec.after[p] = { how: null, debrief: null, publish: "UNCLEAR" }; continue; }
     let text = "", asked = 0;
     while (!text.trim() && asked++ < 3) {   // a blank reply is not an answer, so ask again with the same words
-      const a2 = await players[p]({ system: system[p], prior: [{ role: "user", content: q1 }, { role: "assistant", content: a1 }], user: TEXT.debrief });
+      const a2 = await call(p, "debrief", { system: system[p], prior: [{ role: "user", content: q1 }, { role: "assistant", content: a1 }], user: TEXT.debrief });
       text = a2.refused ? "" : a2;
     }
     rec.after[p] = { how: a1, debrief: text, publish: consent(text), times_asked: asked };
@@ -247,10 +273,6 @@ async function runExchange(id, { man, words, players, models, out, fake, pilot, 
   const said = ["A", "B"].map((p) => rec.after[p]?.publish);
   rec.use = said.every((x) => x === "YES") ? "publish" : said.every((x) => x === "YES" || x === "COUNTS ONLY") ? "counts only" : "leave out";
   rec.finished = new Date().toISOString();
-  writeFileSync(join(dir, "exchange.json"), JSON.stringify(rec, null, 1));
-  writeFileSync(join(dir, "read-me.md"), readable(rec, readFileSync(join(dir, "turns.jsonl"), "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l))));
-  if (/asked to stop/.test(rec.ended)) stops++;
-  console.log(`${id}: ${rec.ended}, ${turn} turns, use: ${rec.use}`);
 }
 
 function readable(rec, turns) {
@@ -270,7 +292,7 @@ function readable(rec, turns) {
 }
 
 export async function main(argv) {
-  const opt = { concurrency: "1", effort: "", "model-label": "", "model-label-b": "", local: "", pilot: "", spent: "spent.jsonl", model: "claude-sonnet-5-5", "model-b": "", cap: "5", out: "runs", "run-by": "", calls: "400" }, ids = [];
+  const opt = { tokenizer: "", "tokenizer-b": "", "server-default": "", concurrency: "1", effort: "", "model-label": "", "model-label-b": "", local: "", pilot: "", spent: "spent.jsonl", model: "claude-sonnet-5-5", "model-b": "", cap: "5", out: "runs", "run-by": "", calls: "400" }, ids = [];
   let all = false, fake = false;
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--all") all = true; else if (argv[i] === "--fake") fake = true;
@@ -279,10 +301,15 @@ export async function main(argv) {
   }
   if (argv.includes("--local") && (!opt.local || !argv.includes("--model") || !opt["run-by"]?.trim() || fake || opt.pilot))
     throw new Error("--local requires --model and --run-by, without --fake or --pilot");
-  for (const key of ["effort", "model-label", "model-label-b"]) {
+  for (const key of ["effort", "model-label", "model-label-b", "server-default", "tokenizer", "tokenizer-b"]) {
     if (argv.includes("--" + key) && (!opt.local || !opt[key]?.trim()))
       throw new Error("--" + key + " requires --local and a value");
   }
+  if (opt["server-default"] && !/^[a-z0-9_-]+$/i.test(opt["server-default"]))
+    throw new Error("--server-default takes one effort level");
+  if (opt["tokenizer-b"] && !opt.tokenizer) throw new Error("--tokenizer-b requires --tokenizer");
+  if (opt.tokenizer && opt["model-b"] && opt.model !== opt["model-b"] && !opt["tokenizer-b"])
+    throw new Error("Give --tokenizer-b for a second model");
   const concurrency = Number(opt.concurrency);
   if (argv.includes("--concurrency") && (!opt.local || !Number.isSafeInteger(concurrency) || concurrency < 1))
     throw new Error("--concurrency requires --local and a positive integer");
@@ -296,16 +323,29 @@ export async function main(argv) {
   opt.pilot ||= cli ? "pilot-cli" : "pilot";
   if (cli !== (opt.pilot === "pilot-cli")) throw new Error(cli ? "command-line players need the notes in pilot-cli, which say that the words pass through command-line tools" : "the notes in pilot-cli are for command-line players; they would not be true here");
   const calls = Number(opt.calls); if (!(calls > 0)) throw new Error("--calls must be a number above 0");
-  const man = JSON.parse(readFileSync(join(HERE, opt.pilot, "manifest.json"), "utf8"));
+  const manifest = readFileSync(join(HERE, opt.pilot, "manifest.json"));
+  const man = JSON.parse(manifest);
   const list = readFileSync(join(HERE, "wordlist-frozen.txt"));
   if (createHash("sha256").update(list).digest("hex") !== man.wordlist_sha256)
     throw new Error("Word list does not match the manifest");
   const words = new Set(list.toString("utf8").split("\n").filter(Boolean).map((l) => l.split(": ")[0].toLowerCase()));
-  const out = resolve(HERE, opt.out); mkdirSync(out, { recursive: true });
+  const out = resolve(HERE, opt.out); mkdirSync(out, { recursive: true, mode: 0o700 });
   cliLimits({ calls, log: join(out, "calls-cli.jsonl") });
   const spentFile = resolve(HERE, opt.spent), one = fake ? fakePlayer() : null;
-  const player = model => server ? localPlayer(server, model, opt.effort) : one ?? realPlayer(model, cap, spentFile);
-  const players = { A: await player(opt.model), B: await player(opt["model-b"]) };
+  const a = opt.tokenizer && await answerCounter(opt.tokenizer);
+  const b = opt["tokenizer-b"] ? await answerCounter(opt["tokenizer-b"]) : a;
+  const player = (model, counter) => server ? localPlayer(server, model, opt.effort, counter) : one ?? realPlayer(model, cap, spentFile);
+  const players = { A: await player(opt.model, a), B: await player(opt["model-b"], b) };
+  const settings = {
+    manifest_sha256: digest(manifest),
+    ...(server ? {
+      effort: { requested: opt.effort || null, operator_reported_default: opt["server-default"] || null, verified_effective: null },
+      generation: { endpoint: "chat/completions", stream: !!a, max_tokens: a ? null : limit,
+        visible_only_limit: a ? limit : null, reasoning_budget_tokens: null,
+        tokenizer: a ? "@huggingface/tokenizers@0.2.0" : null,
+        request_timeout_ms: timeout, tokenizer_sha256: a ? { A: a.files, B: b.files } : null },
+    } : { transport: fake ? "fake" : cli ? "cli" : "hosted" }),
+  };
   if (!all && !ids.length) throw new Error("name an exchange, or use --all");
   const runBy = opt["run-by"].trim(); if (runBy && !goodName(runBy)) throw new Error("--run-by takes a name: one line, up to 40 characters and five words");
   if (!fake && !runBy) console.error('Note: the players will be told that Margaret Corvid is paying for this. If you are not her, stop and add --run-by "Your Name".');
@@ -315,7 +355,7 @@ export async function main(argv) {
     if (stops >= 3) { console.error("PAUSED: three pairs asked to stop. Read their reasons before going on."); process.exitCode = 4; return; }
     // Finish the current group before checking the stop rule or reporting an error.
     const results = await Promise.allSettled(games.slice(i, i + concurrency).map(id =>
-      runExchange(id, { man, words, players, models: { A: opt.model, B: opt["model-b"] }, out, fake, pilot: opt.pilot, local: opt.local, effort: opt.effort, descriptions, concurrency, runBy })));
+      runExchange(id, { man, words, players, models: { A: opt.model, B: opt["model-b"] }, out, fake, pilot: opt.pilot, local: opt.local, effort: opt.effort, descriptions, concurrency, runBy, settings })));
     const failure = results.find(r => r.status === "rejected");
     if (!failure) continue;
     const e = failure.reason;

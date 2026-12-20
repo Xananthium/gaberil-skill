@@ -36,13 +36,21 @@ class ConcurrentGames(unittest.TestCase):
         args.push("--concurrency","2");
         await main([...args,"--out",out+"/pair",ids[0],...ids]);
         assert.equal(peak,2);
+        const runs = new Set();
         for (const id of ids) {
           const folder = out+"/pair/"+id;
           const record = JSON.parse(readFileSync(folder+"/exchange.json"));
           assert.equal(record.concurrency,2);
+          const config = JSON.parse(readFileSync(folder+"/config.json"));
+          const result = JSON.parse(readFileSync(folder+"/results.json"));
+          assert.equal(config.exchange,id);
+          assert.equal(config.run_id,result.run_id);
+          assert.deepEqual(result.calls.map(c=>c.player),["A","B","A","A","B","B"]);
+          runs.add(result.run_id);
           const turns = readFileSync(folder+"/turns.jsonl","utf8").trim().split("\\n").map(s=>JSON.parse(s));
           assert.deepEqual(turns.map(t=>[t.exchange,t.player]),[[id,"A"],[id,"B"]]);
         }
+        assert.equal(runs.size,4);
         fail = true;
         await assert.rejects(main([...args,"--out",out+"/error",...ids]), /503/);
         assert.equal(active,0);

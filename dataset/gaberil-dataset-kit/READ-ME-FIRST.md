@@ -29,7 +29,9 @@ For servers that support it, add `--effort low` (or another supported level). Th
 
 If the API name is an alias, add `--model-label "Model name, revision, 4-bit"` and, for a different second player, `--model-label-b`. These are operator descriptions, separate from the IDs used to route requests. They appear in full exports, so keep personal information out.
 
-These games use proposed prompt version `6-local-1`. It changes the server and reasoning disclosures in memory. Keep these results separate from the pilot. Record your model revision, quantization, server version, context length and sampling defaults privately. The kit requests up to 4,000 output tokens and uses server sampling defaults.
+These games use proposed prompt version `6-local-1`. It changes the server and reasoning disclosures in memory. Keep these results separate from the pilot. Record your model revision, quantization, server version, context length and sampling defaults privately. The default request allows 4,000 generated tokens, which can include thinking. For a 4,000-token visible reply limit use `--tokenizer /path/to/model` with a suitable streaming server. You can record the operator's reported default with `--server-default medium`. See [recording and checking a game](../EVIDENCE.md).
+
+The runner records the settings and call results automatically. Local games also check counts-only answers and ambiguous decision lines with the same model after both debriefs. Keep the run folders private. Use a fresh output folder for a retry.
 
 ### Running local games together
 

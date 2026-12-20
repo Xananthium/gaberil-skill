@@ -1,3 +1,5 @@
+import { limit, measure, streamAnswer } from "./answer-limit.mjs";
+
 // Both players use one server. Never fall back to a hosted provider.
 export function localServer(name) {
   if (name === "ollama") return { url: "http://127.0.0.1:11434/v1" };
@@ -24,19 +26,26 @@ export function localNote(note) {
     .replace(thinking, "The script saves your answer. It discards separate reasoning fields returned by the server.");
 }
 
-export function localPlayer(server, model, effort) {
+export const timeout = 300_000;
+
+export function localPlayer(server, model, effort, counter) {
   if (effort && !/^[a-z0-9_-]+$/i.test(effort)) throw new Error("Use a single effort level");
   checkModel(model);
   const headers = { "Content-Type": "application/json" };
   if (server.token) headers.Authorization = "Bearer " + server.token;
-  return async ({ system, user, prior = [] }) => {
+  return async ({ system, user, prior = [] }, metrics = {}) => {
+    const generation = counter ? { stream: true, stream_options: { include_usage: true } } : { max_tokens: limit, stream: false };
     const response = await fetch(server.url + "/chat/completions", {
-      method: "POST", headers, redirect: "error", signal: AbortSignal.timeout(300_000),
-      body: JSON.stringify({ model, max_tokens: 4000, stream: false, reasoning_effort: effort || undefined,
+      method: "POST", headers, redirect: "error", signal: AbortSignal.timeout(timeout),
+      body: JSON.stringify({ model, ...generation, reasoning_effort: effort || undefined,
         messages: [{ role: "system", content: system }, ...prior, { role: "user", content: user }] }),
     });
+    metrics.http_status = response.status;
     if (!response.ok) throw new Error("Local chat returned HTTP " + response.status);
-    const choice = (await response.json()).choices?.[0];
+    if (counter) return streamAnswer(response, counter, metrics);
+    const data = await response.json();
+    measure(data, metrics);
+    const choice = data.choices?.[0];
     if (choice?.finish_reason === "content_filter" || choice?.message?.refusal) return { refused: true };
     if (choice?.finish_reason !== "stop" || typeof choice.message?.content !== "string")
       throw new Error("Incomplete local reply. Check the model and context window.");
